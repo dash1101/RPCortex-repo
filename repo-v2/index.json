@@ -125,14 +125,14 @@
     },
     {
       "name": "novad1",
-      "ver": "1.7.1",
+      "ver": "1.8.0",
       "desc": "Nova D1 - the handheld multi-tool: OLED, encoder, radios and the app system",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.24",
+      "abi": "1.27",
       "arch": "armv8m",
-      "size": 362860,
-      "sha256": "56a99584d31c296cb66e8e45e2fc5a4a5fc4a80836fcdc91c6163af158966e7e",
+      "size": 365180,
+      "sha256": "3fa7b839db17f0f59e3e47967700b820e794bcc89b6a0a5647510134794a4386",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/novad1.app"
     },
     {
