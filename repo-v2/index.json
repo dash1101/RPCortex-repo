@@ -197,14 +197,14 @@
     },
     {
       "name": "websearch",
-      "ver": "2.1",
+      "ver": "2.2",
       "desc": "Look things up over the network - instant answers and Wikipedia",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.27",
       "arch": "armv6m",
-      "size": 5632,
-      "sha256": "b9db0d1f146472121b9c54b109b05d5e6e4f0f2c4e4813ca3e7c5f4612868922",
+      "size": 5024,
+      "sha256": "8e7ebdb7b3ba4184698b5085e974759635ffd6902e24f1a333b2b9e3855bd221",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/websearch.app"
     },
     {
