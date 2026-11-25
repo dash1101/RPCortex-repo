@@ -28,6 +28,18 @@
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/bench.app"
     },
     {
+      "name": "browse",
+      "ver": "1.0",
+      "desc": "The web as text: links, forms and search on the console",
+      "kind": "app",
+      "author": "dash1101",
+      "abi": "1.28",
+      "arch": "armv6m",
+      "size": 26812,
+      "sha256": "1ed9047b7307eec6442d7099e27396be69d4ac3362d400b98becc1f85dcbcbab",
+      "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/browse.app"
+    },
+    {
       "name": "calc",
       "ver": "1.0",
       "desc": "Shell calculator - arithmetic, math functions and base conversion",
@@ -197,14 +209,14 @@
     },
     {
       "name": "websearch",
-      "ver": "2.2",
+      "ver": "2.3",
       "desc": "Look things up over the network - instant answers and Wikipedia",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.27",
+      "abi": "1.28",
       "arch": "armv6m",
-      "size": 5024,
-      "sha256": "8e7ebdb7b3ba4184698b5085e974759635ffd6902e24f1a333b2b9e3855bd221",
+      "size": 5048,
+      "sha256": "0c0d74bc84180af55db6406e6d89a36b5782d210c260446938bd9ddf7bcb0596",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/websearch.app"
     },
     {

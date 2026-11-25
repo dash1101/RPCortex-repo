@@ -78,5 +78,9 @@
     "desc": "Attacks the ABI from inside the sandbox - checks that bad input fails safely",
     "author": "dash1101",
     "kind": "diagnostic"
+  },
+  "browse": {
+    "desc": "The web as text: links, forms and search on the console",
+    "author": "dash1101"
   }
 }
