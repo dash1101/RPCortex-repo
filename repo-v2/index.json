@@ -29,14 +29,14 @@
     },
     {
       "name": "browse",
-      "ver": "1.0",
+      "ver": "1.1",
       "desc": "The web as text: links, forms and search on the console",
       "kind": "app",
       "author": "dash1101",
       "abi": "1.28",
       "arch": "armv6m",
-      "size": 26812,
-      "sha256": "1ed9047b7307eec6442d7099e27396be69d4ac3362d400b98becc1f85dcbcbab",
+      "size": 27716,
+      "sha256": "15ae91668e2a71f78c93bb4f4225d48f41f87779e19e6b4d0dcc71a46325664a",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/browse.app"
     },
     {
