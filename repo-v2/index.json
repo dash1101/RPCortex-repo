@@ -160,6 +160,18 @@
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/probe.app"
     },
     {
+      "name": "selftest",
+      "ver": "1.0",
+      "desc": "Checks this board and prints readings: memory, files, timers, shell, network and TLS",
+      "kind": "diagnostic",
+      "author": "dash1101",
+      "abi": "1.28",
+      "arch": "armv6m",
+      "size": 6756,
+      "sha256": "6de30750975dcf05d821f52bdd1524821e0f365dcd89d646b0f5bd69e3913ff6",
+      "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/selftest.app"
+    },
+    {
       "name": "speedtest",
       "ver": "2.0",
       "desc": "Measure network latency and download throughput",

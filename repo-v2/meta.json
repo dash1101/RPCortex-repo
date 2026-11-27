@@ -82,5 +82,10 @@
   "browse": {
     "desc": "The web as text: links, forms and search on the console",
     "author": "dash1101"
+  },
+  "selftest": {
+    "desc": "Checks this board and prints readings: memory, files, timers, shell, network and TLS",
+    "author": "dash1101",
+    "kind": "diagnostic"
   }
 }
