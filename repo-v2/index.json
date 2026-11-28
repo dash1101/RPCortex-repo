@@ -41,14 +41,14 @@
     },
     {
       "name": "calc",
-      "ver": "1.0",
+      "ver": "1.1",
       "desc": "Shell calculator - arithmetic, math functions and base conversion",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.28",
       "arch": "armv6m",
-      "size": 7968,
-      "sha256": "2c4040d6f85c036c9e2fb928aae5fbe8ec6f3034452e242b45598ebc47d58954",
+      "size": 10636,
+      "sha256": "787fc25076d12190672a916349f9a3fc4d72fba6f672b0196a65a1919b6c2ffd",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/calc.app"
     },
     {
@@ -77,14 +77,14 @@
     },
     {
       "name": "gpio",
-      "ver": "2.0",
+      "ver": "2.1",
       "desc": "Drive and read GPIO pins, plus the ADC and the die temperature",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.28",
       "arch": "armv6m",
-      "size": 4948,
-      "sha256": "dc5b3b21add7a383c4960d5f3201e11f3aaef3af0ebb900428911e7d1bd72eb1",
+      "size": 4604,
+      "sha256": "63f2d6bc40934ff2f59a6657b94a977adb732f4b16deab6f423fe64c5f48c940",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/gpio.app"
     },
     {
@@ -125,14 +125,14 @@
     },
     {
       "name": "i2cscan",
-      "ver": "2.1",
+      "ver": "2.2",
       "desc": "Scan the I2C bus and name what answers",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.28",
       "arch": "armv6m",
-      "size": 4236,
-      "sha256": "f263578e20ec739b20d44e60e17d1d957922552dc5012d2d2460c660421e2377",
+      "size": 4112,
+      "sha256": "83c8af4bc5e4d6f44015502f4371ff0ae4e764c899cc2ec66bc85962f47c5265",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/i2cscan.app"
     },
     {
@@ -173,14 +173,14 @@
     },
     {
       "name": "speedtest",
-      "ver": "2.0",
+      "ver": "2.1",
       "desc": "Measure network latency and download throughput",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.28",
       "arch": "armv6m",
-      "size": 4956,
-      "sha256": "65699cde98b56091a6d96388f24823b98df82e55bf50e004167601376ef39c47",
+      "size": 4512,
+      "sha256": "0154e610369ce1c5e145167ce341f36c12a20be05c0bf917d30da5d3cf7d357a",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/speedtest.app"
     },
     {
@@ -221,14 +221,14 @@
     },
     {
       "name": "websearch",
-      "ver": "2.3",
+      "ver": "2.4",
       "desc": "Look things up over the network - instant answers and Wikipedia",
       "kind": "app",
       "author": "dash1101",
       "abi": "1.28",
       "arch": "armv6m",
-      "size": 5048,
-      "sha256": "0c0d74bc84180af55db6406e6d89a36b5782d210c260446938bd9ddf7bcb0596",
+      "size": 5148,
+      "sha256": "9795b417082e5b8b6f57d62eb9571ff08727d2caecd315fee63b2d05cdabd935",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/websearch.app"
     },
     {
