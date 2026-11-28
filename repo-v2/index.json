@@ -29,14 +29,14 @@
     },
     {
       "name": "browse",
-      "ver": "1.1",
-      "desc": "The web as text: links, forms and search on the console",
+      "ver": "1.2",
+      "desc": "The web as text - links, forms and search - and ask, to talk to Claude from the console",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.28",
+      "abi": "1.30",
       "arch": "armv6m",
-      "size": 27716,
-      "sha256": "15ae91668e2a71f78c93bb4f4225d48f41f87779e19e6b4d0dcc71a46325664a",
+      "size": 34248,
+      "sha256": "5fc36479a87e2fdeeaf1bb0637439f0ffa86a6b747acb466cd021ba7c42d3f30",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/browse.app"
     },
     {
@@ -113,14 +113,14 @@
     },
     {
       "name": "htop",
-      "ver": "1.0",
+      "ver": "1.1",
       "desc": "Interactive process viewer, like htop - per-core meters, a sortable task list, stop a task",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.29",
+      "abi": "1.30",
       "arch": "armv6m",
-      "size": 9488,
-      "sha256": "2ee50e4057159e1dfba0ca7d105a5ae242bb02a34ec3cf90be35af3f8c7a1dd7",
+      "size": 9580,
+      "sha256": "4717f9086b8ffcd5c3cc6166dd5695e7d4a2146abe6a113c4c1f057d8eb296bf",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/htop.app"
     },
     {
@@ -161,14 +161,14 @@
     },
     {
       "name": "probe",
-      "ver": "1.1",
+      "ver": "1.2",
       "desc": "Measures what a host test cannot - syscall cost, timing accuracy, jitter, PIO",
       "kind": "diagnostic",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.30",
       "arch": "armv6m",
-      "size": 7780,
-      "sha256": "b00dbf0492580f399f3e71ce9e2bba32d061a0f1fff9bc6e6cb43ef2a5ac0ec3",
+      "size": 7992,
+      "sha256": "6f25a94ff94a98f658a2547178e432235f75f20bb86b71f8601606a09bb5c7b9",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/probe.app"
     },
     {

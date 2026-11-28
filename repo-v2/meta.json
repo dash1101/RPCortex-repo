@@ -80,7 +80,7 @@
     "kind": "diagnostic"
   },
   "browse": {
-    "desc": "The web as text: links, forms and search on the console",
+    "desc": "The web as text - links, forms and search - and ask, to talk to Claude from the console",
     "author": "dash1101"
   },
   "selftest": {
