@@ -87,5 +87,9 @@
     "desc": "Checks this board and prints readings: memory, files, timers, shell, network and TLS",
     "author": "dash1101",
     "kind": "diagnostic"
+  },
+  "htop": {
+    "desc": "Interactive process viewer, like htop - per-core meters, a sortable task list, stop a task",
+    "author": "dash1101"
   }
 }

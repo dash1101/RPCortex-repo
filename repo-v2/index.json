@@ -5,14 +5,14 @@
   "packages": [
     {
       "name": "backup",
-      "ver": "2.2",
+      "ver": "2.3",
       "desc": "Named snapshots of this device's configuration, and a way back to any of them",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.23",
+      "abi": "1.29",
       "arch": "armv6m",
-      "size": 7368,
-      "sha256": "43c76c3127046dd080d9721ea3e8c01f71fffc95046f6cc642b639a5866d5d56",
+      "size": 6732,
+      "sha256": "419ef803f93683293e9e39a45e61c860fbf05d50ed91e43c064b5f4714e56fb7",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/backup.app"
     },
     {
@@ -41,50 +41,50 @@
     },
     {
       "name": "calc",
-      "ver": "1.1",
+      "ver": "1.2",
       "desc": "Shell calculator - arithmetic, math functions and base conversion",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.28",
+      "abi": "1.29",
       "arch": "armv6m",
-      "size": 10636,
-      "sha256": "787fc25076d12190672a916349f9a3fc4d72fba6f672b0196a65a1919b6c2ffd",
+      "size": 10936,
+      "sha256": "2a3723cccf746994b1462aac4c6cf4be855a3a3fea583728d5c0db3ccfec8d2d",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/calc.app"
     },
     {
       "name": "dht",
-      "ver": "2.0",
+      "ver": "2.1",
       "desc": "Read DHT11 and DHT22 temperature and humidity sensors",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.29",
       "arch": "armv6m",
-      "size": 3644,
-      "sha256": "1da8e7738ce09daae37003d7d3a5412e0a05fd5eeeb8ee3571695e8e28ea8b05",
+      "size": 3284,
+      "sha256": "7c1cccfb6e768df80a69ea60660d1480a89b7930c0711860278ea356e424b400",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/dht.app"
     },
     {
       "name": "fileexp",
-      "ver": "2.1",
+      "ver": "2.2",
       "desc": "A full-screen file browser - arrows to move, Enter to open, copy, rename and edit",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.23",
+      "abi": "1.29",
       "arch": "armv6m",
-      "size": 11368,
-      "sha256": "24cc1ceb424cc892d1805149a7640cc605457985c2d64e10beddc105c571ebbf",
+      "size": 10748,
+      "sha256": "6d04b332dab065cb5d8217fabd3b8e6934c7b6c9eb61ea364e426f2a7ce1f009",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/fileexp.app"
     },
     {
       "name": "gpio",
-      "ver": "2.1",
+      "ver": "2.2",
       "desc": "Drive and read GPIO pins, plus the ADC and the die temperature",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.28",
+      "abi": "1.29",
       "arch": "armv6m",
       "size": 4604,
-      "sha256": "63f2d6bc40934ff2f59a6657b94a977adb732f4b16deab6f423fe64c5f48c940",
+      "sha256": "cf2c60dcb9f4b5f3d255ed74585697d78a27334575959591cd49237cefed77bc",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/gpio.app"
     },
     {
@@ -112,6 +112,18 @@
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/havoc.app"
     },
     {
+      "name": "htop",
+      "ver": "1.0",
+      "desc": "Interactive process viewer, like htop - per-core meters, a sortable task list, stop a task",
+      "kind": "app",
+      "author": "dash1101",
+      "abi": "1.29",
+      "arch": "armv6m",
+      "size": 9488,
+      "sha256": "2ee50e4057159e1dfba0ca7d105a5ae242bb02a34ec3cf90be35af3f8c7a1dd7",
+      "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/htop.app"
+    },
+    {
       "name": "httpd",
       "ver": "2.2",
       "desc": "Serve a status page and the filesystem over WiFi",
@@ -125,14 +137,14 @@
     },
     {
       "name": "i2cscan",
-      "ver": "2.2",
+      "ver": "2.3",
       "desc": "Scan the I2C bus and name what answers",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.28",
+      "abi": "1.29",
       "arch": "armv6m",
       "size": 4112,
-      "sha256": "83c8af4bc5e4d6f44015502f4371ff0ae4e764c899cc2ec66bc85962f47c5265",
+      "sha256": "e7c2fa672abdc9f26cd67b3e943323a95ac659012fd3e66e80d21239271b19db",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/i2cscan.app"
     },
     {
@@ -161,26 +173,26 @@
     },
     {
       "name": "selftest",
-      "ver": "1.0",
+      "ver": "1.1",
       "desc": "Checks this board and prints readings: memory, files, timers, shell, network and TLS",
       "kind": "diagnostic",
       "author": "dash1101",
-      "abi": "1.28",
+      "abi": "1.29",
       "arch": "armv6m",
-      "size": 6756,
-      "sha256": "6de30750975dcf05d821f52bdd1524821e0f365dcd89d646b0f5bd69e3913ff6",
+      "size": 6864,
+      "sha256": "f741363a1a78b7f7f94d372a86c16eea40b3d971f211ceb47477d0ae1fcc113b",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/selftest.app"
     },
     {
       "name": "speedtest",
-      "ver": "2.1",
+      "ver": "2.2",
       "desc": "Measure network latency and download throughput",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.28",
+      "abi": "1.29",
       "arch": "armv6m",
       "size": 4512,
-      "sha256": "0154e610369ce1c5e145167ce341f36c12a20be05c0bf917d30da5d3cf7d357a",
+      "sha256": "b0fca701f4283e3168ef3cc7c640e3262e2b033680264e94c6acedf077ae86e5",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/speedtest.app"
     },
     {
@@ -197,14 +209,14 @@
     },
     {
       "name": "sysmon",
-      "ver": "2.1",
+      "ver": "2.2",
       "desc": "Live system monitor - CPU load, memory, die temperature and the log tail",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.24",
+      "abi": "1.29",
       "arch": "armv6m",
-      "size": 9336,
-      "sha256": "ba7c996fa0a8a642e41e3a9310e2c6d2661f6c179cdc739d607918331ea41c1b",
+      "size": 8700,
+      "sha256": "583400750d348ebdc33dd44d9801de084215276e45a02f1eab6de202d05596f7",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/sysmon.app"
     },
     {
@@ -221,26 +233,26 @@
     },
     {
       "name": "websearch",
-      "ver": "2.4",
+      "ver": "2.5",
       "desc": "Look things up over the network - instant answers and Wikipedia",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.28",
+      "abi": "1.29",
       "arch": "armv6m",
       "size": 5148,
-      "sha256": "9795b417082e5b8b6f57d62eb9571ff08727d2caecd315fee63b2d05cdabd935",
+      "sha256": "6c8ad1b589a7de6d3e20693d35541eeec21b8418b823e23872d5f99bf9e9d42d",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/websearch.app"
     },
     {
       "name": "ws2812",
-      "ver": "1.1",
+      "ver": "1.2",
       "desc": "Addressable LED strips, driven through PIO for exact timing",
       "kind": "example",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.29",
       "arch": "armv6m",
-      "size": 5664,
-      "sha256": "95d4c10eefa471ed83d198bb30322330ce9668e070f424fc1e5021412e12c9da",
+      "size": 5260,
+      "sha256": "52c9b2b2e309886b39e34a7881df5389504189576cf46ee7ffc8ee4fe15f317a",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/ws2812.app"
     }
   ]
