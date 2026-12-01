@@ -29,14 +29,14 @@
     },
     {
       "name": "browse",
-      "ver": "1.2",
+      "ver": "1.3",
       "desc": "The web as text - links, forms and search - and ask, to talk to Claude from the console",
       "kind": "app",
       "author": "dash1101",
       "abi": "1.30",
       "arch": "armv6m",
-      "size": 34248,
-      "sha256": "5fc36479a87e2fdeeaf1bb0637439f0ffa86a6b747acb466cd021ba7c42d3f30",
+      "size": 34688,
+      "sha256": "72426b89c09f0af8bb654ef03624429791d61efc72519b4423890a17e6b1e513",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/browse.app"
     },
     {
@@ -65,14 +65,14 @@
     },
     {
       "name": "fileexp",
-      "ver": "2.2",
+      "ver": "2.3",
       "desc": "A full-screen file browser - arrows to move, Enter to open, copy, rename and edit",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.29",
+      "abi": "1.30",
       "arch": "armv6m",
-      "size": 10748,
-      "sha256": "6d04b332dab065cb5d8217fabd3b8e6934c7b6c9eb61ea364e426f2a7ce1f009",
+      "size": 10808,
+      "sha256": "c4f930abb916c374202ab619d807531125fa5ab604b67a072f7687446b167997",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/fileexp.app"
     },
     {
@@ -113,14 +113,14 @@
     },
     {
       "name": "htop",
-      "ver": "1.1",
+      "ver": "1.2",
       "desc": "Interactive process viewer, like htop - per-core meters, a sortable task list, stop a task",
       "kind": "app",
       "author": "dash1101",
       "abi": "1.30",
       "arch": "armv6m",
-      "size": 9580,
-      "sha256": "4717f9086b8ffcd5c3cc6166dd5695e7d4a2146abe6a113c4c1f057d8eb296bf",
+      "size": 9600,
+      "sha256": "92c122dca1c78ba27d7ca0ca92e77ad560c5f4b89e4038b66627080a747c6f18",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/htop.app"
     },
     {
@@ -209,26 +209,26 @@
     },
     {
       "name": "sysmon",
-      "ver": "2.2",
+      "ver": "2.3",
       "desc": "Live system monitor - CPU load, memory, die temperature and the log tail",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.29",
+      "abi": "1.30",
       "arch": "armv6m",
-      "size": 8700,
-      "sha256": "583400750d348ebdc33dd44d9801de084215276e45a02f1eab6de202d05596f7",
+      "size": 8740,
+      "sha256": "7fd82e33e05451cdff4af16693f0ddd03b018cdaf43597284cc0fca42f00d565",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/sysmon.app"
     },
     {
       "name": "tuidemo",
-      "ver": "1.0",
+      "ver": "1.1",
       "desc": "Worked example of a full-screen package - lists, colour, keys and mouse",
       "kind": "example",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.30",
       "arch": "armv6m",
-      "size": 4428,
-      "sha256": "6b5c3efb65a146413cfa672a15c3ade2c3122528232612731ed516bf4a424ce9",
+      "size": 4004,
+      "sha256": "322b18f1daee3fb5498abd6be4b762fcf787692044dcb82f7a0f0aa3b03fc2ec",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/tuidemo.app"
     },
     {
