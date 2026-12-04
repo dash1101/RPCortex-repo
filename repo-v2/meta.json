@@ -80,7 +80,7 @@
     "kind": "diagnostic"
   },
   "browse": {
-    "desc": "The web as text - links, forms and search - and ask, to talk to Claude from the console",
+    "desc": "The web as text - links, forms and search",
     "author": "dash1101"
   },
   "selftest": {
@@ -90,6 +90,10 @@
   },
   "htop": {
     "desc": "Interactive process viewer, like htop - per-core meters, a sortable task list, stop a task",
+    "author": "dash1101"
+  },
+  "ask": {
+    "desc": "Talk to Claude from the console (ask key, then ask <question>)",
     "author": "dash1101"
   }
 }
