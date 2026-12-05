@@ -41,14 +41,14 @@
     },
     {
       "name": "browse",
-      "ver": "1.4",
+      "ver": "1.5",
       "desc": "The web as text - links, forms and search",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.30",
+      "abi": "1.31",
       "arch": "armv6m",
-      "size": 28156,
-      "sha256": "df96bb50804fbbe2b469afc0afc76525e54150786864f010b1f2c9de92a2ec19",
+      "size": 28540,
+      "sha256": "429be0dde2a87733d8facf81867656850d0b3ff55f622023bcd14e4f278543e6",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/browse.app"
     },
     {
@@ -185,14 +185,14 @@
     },
     {
       "name": "selftest",
-      "ver": "1.1",
+      "ver": "1.2",
       "desc": "Checks this board and prints readings: memory, files, timers, shell, network and TLS",
       "kind": "diagnostic",
       "author": "dash1101",
-      "abi": "1.29",
+      "abi": "1.31",
       "arch": "armv6m",
-      "size": 6864,
-      "sha256": "f741363a1a78b7f7f94d372a86c16eea40b3d971f211ceb47477d0ae1fcc113b",
+      "size": 7576,
+      "sha256": "e6f0c63d5cdcaf640bfa4c948815b9198bc1371f5a79f9fdef0dd0104dd5bc0b",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/selftest.app"
     },
     {
