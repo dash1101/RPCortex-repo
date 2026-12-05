@@ -104,7 +104,27 @@ def read_arch(path):
     return 'unknown'
 
 
-def build(check_only=False):
+def pkgcheck_all(paths, checker):
+    """Every package through the firmware tree's checker (tools/pkgcheck.py): nothing
+    reaches past the ABI. Returns the problems, one line per refused package."""
+    if not checker or not os.path.exists(checker):
+        return ['tools/pkgcheck.py not found (looked at %s); the packages were not checked. '
+                'Pass --pkgcheck <path> or keep the RPCortex-v2 checkout beside this one.'
+                % (checker or '?')]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(checker)))
+    import pkgcheck
+    abi = pkgcheck.load_abi()
+    out = []
+    for path in paths:
+        found = pkgcheck.check(path, abi)
+        errors = [m for sev, _w, m in found if sev == 'error']
+        stem = os.path.splitext(os.path.basename(path))[0]
+        if errors and stem not in pkgcheck.DELIBERATE:
+            out.append('%s: refused by pkgcheck: %s' % (os.path.basename(path), '; '.join(errors[:3])))
+    return out
+
+
+def build(check_only=False, checker=None):
     if not os.path.isdir(PKG_DIR):
         sys.exit('no packages/ directory at %s' % PKG_DIR)
 
@@ -162,6 +182,11 @@ def build(check_only=False):
         if not info.get('desc'):
             problems.append('%s: no description in meta.json' % name)
 
+    # Nothing is published that reaches past the ABI: on an RP2040 a package runs
+    # with the OS's own privileges, so this check is what stands in for the sandbox.
+    problems += pkgcheck_all([os.path.join(PKG_DIR, f) for f in sorted(os.listdir(PKG_DIR))
+                              if f.endswith('.app')], checker)
+
     index = {
         'name':       'RPCortex Package Repository',
         'format':     2,
@@ -194,4 +219,8 @@ if __name__ == '__main__':
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--check', action='store_true',
                     help='verify index.json is current; do not write it')
-    sys.exit(build(ap.parse_args().check))
+    ap.add_argument('--pkgcheck', default=os.path.join(HERE, '..', '..', 'RPCortex-v2', 'tools',
+                                                       'pkgcheck.py'),
+                    help='the package checker (default: a RPCortex-v2 checkout beside this repo)')
+    a = ap.parse_args()
+    sys.exit(build(a.check, a.pkgcheck))
