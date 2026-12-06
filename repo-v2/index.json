@@ -29,14 +29,14 @@
     },
     {
       "name": "bench",
-      "ver": "1.0",
+      "ver": "1.1",
       "desc": "RPCMark - the same workload as the MicroPython build, so scores compare",
       "kind": "diagnostic",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.31",
       "arch": "armv6m",
-      "size": 3412,
-      "sha256": "8d60b7c0ddf7902dd641b495aa01ee724bb1e1f1359f26f6b8ce98015899d827",
+      "size": 3044,
+      "sha256": "50553d7926ee765f2cbd3195730cab5672ac1ecfe9119c424f70208a13d2ae95",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/bench.app"
     },
     {
@@ -101,26 +101,26 @@
     },
     {
       "name": "greet",
-      "ver": "1.0",
+      "ver": "1.1",
       "desc": "Worked example package - registers a 'greet' shell command",
       "kind": "example",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.31",
       "arch": "armv6m",
-      "size": 1436,
-      "sha256": "f9c97058b0e1c3b1229cace7e6a4bf19ddc5e21fc3f8ae0a1c4dbd395e180069",
+      "size": 1076,
+      "sha256": "54916320dd24c8a63e9b9433af726068306ac27603db284c2710dc66f470dae2",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/greet.app"
     },
     {
       "name": "havoc",
-      "ver": "1.0",
+      "ver": "1.1",
       "desc": "Attacks the ABI from inside the sandbox - checks that bad input fails safely",
       "kind": "diagnostic",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.31",
       "arch": "armv6m",
-      "size": 13120,
-      "sha256": "452344df58c341f72a17d05fbdd4672c481288bc8427e84b3ae2d6467a5a34b0",
+      "size": 13396,
+      "sha256": "3d8ae86185accd0139aa2ae532ba5fa7c843a0fd8a8b1f9ac56e37f29402258b",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/havoc.app"
     },
     {
@@ -161,14 +161,14 @@
     },
     {
       "name": "httpd",
-      "ver": "2.2",
+      "ver": "2.3",
       "desc": "Serve a status page and the filesystem over WiFi",
       "kind": "app",
       "author": "dash1101",
-      "abi": "1.28",
+      "abi": "1.31",
       "arch": "armv6m",
       "size": 12556,
-      "sha256": "7758c3087c8cce072c4c69c9137f6fe8bf5cef73e7e1128c64b77daa60cf9737",
+      "sha256": "3330276b06ccd708aef2f7498addf17e5ad96eb45a667173c6d3e12569161fe3",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/httpd.app"
     },
     {
@@ -197,14 +197,14 @@
     },
     {
       "name": "probe",
-      "ver": "1.2",
+      "ver": "1.3",
       "desc": "Measures what a host test cannot - syscall cost, timing accuracy, jitter, PIO",
       "kind": "diagnostic",
       "author": "dash1101",
-      "abi": "1.30",
+      "abi": "1.31",
       "arch": "armv6m",
       "size": 7992,
-      "sha256": "6f25a94ff94a98f658a2547178e432235f75f20bb86b71f8601606a09bb5c7b9",
+      "sha256": "276720c877f3d3ff5a7bc0722a2df33d18a011c572f04a3c0df9e179f1fc24f9",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/probe.app"
     },
     {
@@ -233,14 +233,14 @@
     },
     {
       "name": "stress",
-      "ver": "1.1",
+      "ver": "1.2",
       "desc": "On-board self-test - two cores, concurrent filesystem writers, the allocator",
       "kind": "diagnostic",
       "author": "dash1101",
-      "abi": "1.19",
+      "abi": "1.31",
       "arch": "armv6m",
-      "size": 8856,
-      "sha256": "63742a0c9250dc573dfb9dc1822f46ef9cf4338243b08f754234b1437f7230d4",
+      "size": 8128,
+      "sha256": "55ad746b6ca753b535802c13dfe24022103a743af87696ea01e1b68af8d13487",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/stress.app"
     },
     {
@@ -257,14 +257,14 @@
     },
     {
       "name": "tuidemo",
-      "ver": "1.2",
+      "ver": "1.3",
       "desc": "Worked example of a full-screen package - lists, colour, keys and mouse",
       "kind": "example",
       "author": "dash1101",
       "abi": "1.31",
       "arch": "armv6m",
       "size": 7716,
-      "sha256": "5ac219b23e23b64d4955ded347b80dcb586417ccbf71ed7d6adec266c1789e9e",
+      "sha256": "94d5c8a34e6020ebfb1799ae1331b99dd2a2c56d6a93b076db67fe08963446f9",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/tuidemo.app"
     },
     {
