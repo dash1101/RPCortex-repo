@@ -10,6 +10,11 @@ There is no second place for the version to be wrong.
     ./make_index.py                 rebuild index.json from packages/
     ./make_index.py --check         verify the index matches, change nothing
 
+A WebAssembly app (.wasm) is a package too: one file for every board, run by the
+`wasm` package. Its name, version and help line come from its rpc_app section,
+it is listed with "arch": "wasm", and it is checked by the firmware tree's
+tools/wasmcheck.py (beside pkgcheck.py) instead of pkgcheck.
+
 Descriptions come from meta.json, keyed by package name — the one thing that is
 not derivable from the binary.
 """
@@ -124,6 +129,48 @@ def pkgcheck_all(paths, checker):
     return out
 
 
+def wasm_checker(checker):
+    """tools/wasmcheck.py from the same firmware checkout as pkgcheck, or None."""
+    if not checker:
+        return None
+    path = os.path.join(os.path.dirname(os.path.abspath(checker)), 'wasmcheck.py')
+    if not os.path.exists(path):
+        return None
+    sys.path.insert(0, os.path.dirname(path))
+    import wasmcheck
+    return wasmcheck
+
+
+def wasm_entry(path, fname, meta, wasmcheck):
+    """(index entry or None, [problems]) for one .wasm."""
+    if wasmcheck is None:
+        return None, ['%s: tools/wasmcheck.py not found beside pkgcheck.py; not checked' % fname]
+    res = wasmcheck.check(path, wasmcheck.load_api())
+    if res['errors']:
+        return None, ['%s: refused by wasmcheck: %s' % (fname, '; '.join(res['errors'][:3]))]
+    app = res['app']
+    if fname != app['name'] + '.wasm':
+        return None, ['%s: names itself %s; the file must be %s.wasm' % (fname, app['name'], app['name'])]
+    blob = open(path, 'rb').read()
+    info = meta.get(app['name'], {})
+    entry = {
+        'name':   app['name'],
+        'ver':    app['version'],
+        'desc':   info.get('desc', app['help']),
+        'kind':   info.get('kind', 'app'),
+        'author': info.get('author', 'dash1101'),
+        # The rpc import module's version it was checked against, not the
+        # native ABI: a WebAssembly app never calls the firmware directly.
+        'abi':    'rpc 1.0',
+        # Every board runs it, through the wasm package.
+        'arch':   'wasm',
+        'size':   len(blob),
+        'sha256': hashlib.sha256(blob).hexdigest(),
+        'url':    BASE_URL + fname,
+    }
+    return entry, ['%s: warning: %s' % (fname, w) for w in res['warnings']]
+
+
 def build(check_only=False, checker=None):
     if not os.path.isdir(PKG_DIR):
         sys.exit('no packages/ directory at %s' % PKG_DIR)
@@ -134,7 +181,14 @@ def build(check_only=False, checker=None):
             meta = json.load(f)
 
     packages, problems = [], []
+    wasmchecker = wasm_checker(checker)
     for fname in sorted(os.listdir(PKG_DIR)):
+        if fname.endswith('.wasm'):
+            entry, why = wasm_entry(os.path.join(PKG_DIR, fname), fname, meta, wasmchecker)
+            if entry:
+                packages.append(entry)
+            problems += why
+            continue
         if not fname.endswith('.app'):
             continue
         path = os.path.join(PKG_DIR, fname)

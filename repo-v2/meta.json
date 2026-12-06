@@ -95,5 +95,19 @@
   "ask": {
     "desc": "Talk to Claude from the console (ask key, then ask <question>)",
     "author": "dash1101"
+  },
+  "wasm": {
+    "desc": "Runs WebAssembly apps (.wasm): one file for every board, checked against its own memory",
+    "author": "dash1101"
+  },
+  "hello": {
+    "desc": "Worked example of a WebAssembly app in C - prints a greeting, the board and its arguments",
+    "author": "dash1101",
+    "kind": "example"
+  },
+  "hello-rs": {
+    "desc": "Worked example of a WebAssembly app in Rust - the C hello, in Rust",
+    "author": "dash1101",
+    "kind": "example"
   }
 }

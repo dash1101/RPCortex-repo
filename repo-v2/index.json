@@ -124,6 +124,30 @@
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/havoc.app"
     },
     {
+      "name": "hello-rs",
+      "ver": "1.0",
+      "desc": "Worked example of a WebAssembly app in Rust - the C hello, in Rust",
+      "kind": "example",
+      "author": "dash1101",
+      "abi": "rpc 1.0",
+      "arch": "wasm",
+      "size": 4820,
+      "sha256": "7a3365bbcfbc0a3d3c56d2ce7bec70a5e0686e2ef04a74fb5ffc1c8b7cd41f4e",
+      "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/hello-rs.wasm"
+    },
+    {
+      "name": "hello",
+      "ver": "1.0",
+      "desc": "Worked example of a WebAssembly app in C - prints a greeting, the board and its arguments",
+      "kind": "example",
+      "author": "dash1101",
+      "abi": "rpc 1.0",
+      "arch": "wasm",
+      "size": 674,
+      "sha256": "05e0ee72c1c280a26e4d83ba6c5febff746c006d186c8ae3d1ebe59f66db80ab",
+      "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/hello.wasm"
+    },
+    {
       "name": "htop",
       "ver": "1.2",
       "desc": "Interactive process viewer, like htop - per-core meters, a sortable task list, stop a task",
@@ -242,6 +266,18 @@
       "size": 7716,
       "sha256": "5ac219b23e23b64d4955ded347b80dcb586417ccbf71ed7d6adec266c1789e9e",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/tuidemo.app"
+    },
+    {
+      "name": "wasm",
+      "ver": "1.0",
+      "desc": "Runs WebAssembly apps (.wasm): one file for every board, checked against its own memory",
+      "kind": "app",
+      "author": "dash1101",
+      "abi": "1.31",
+      "arch": "armv6m",
+      "size": 119040,
+      "sha256": "3851ead727209b8d558a56519f85d585fa169e871fac66cd5e33d42c232d112d",
+      "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/wasm.app"
     },
     {
       "name": "websearch",
