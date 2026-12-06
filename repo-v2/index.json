@@ -233,14 +233,14 @@
     },
     {
       "name": "tuidemo",
-      "ver": "1.1",
+      "ver": "1.2",
       "desc": "Worked example of a full-screen package - lists, colour, keys and mouse",
       "kind": "example",
       "author": "dash1101",
-      "abi": "1.30",
+      "abi": "1.31",
       "arch": "armv6m",
-      "size": 4004,
-      "sha256": "322b18f1daee3fb5498abd6be4b762fcf787692044dcb82f7a0f0aa3b03fc2ec",
+      "size": 7716,
+      "sha256": "5ac219b23e23b64d4955ded347b80dcb586417ccbf71ed7d6adec266c1789e9e",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/tuidemo.app"
     },
     {
