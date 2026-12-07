@@ -238,8 +238,9 @@ def build(check_only=False, checker=None):
 
     # Nothing is published that reaches past the ABI: on an RP2040 a package runs
     # with the OS's own privileges, so this check is what stands in for the sandbox.
-    problems += pkgcheck_all([os.path.join(PKG_DIR, f) for f in sorted(os.listdir(PKG_DIR))
-                              if f.endswith('.app')], checker)
+    refused = pkgcheck_all([os.path.join(PKG_DIR, f) for f in sorted(os.listdir(PKG_DIR))
+                            if f.endswith('.app')], checker)
+    problems += refused
 
     index = {
         'name':       'RPCortex Package Repository',
@@ -260,6 +261,12 @@ def build(check_only=False, checker=None):
         print('index.json is up to date (%d package(s))' % len(packages))
         return 1 if problems else 0
 
+    # A refused package (or no checker to ask) leaves index.json as it was. It used
+    # to be written anyway with only the exit status saying no, so a run whose
+    # warnings nobody read listed tailnet 0.1 while the checker was refusing it.
+    if refused:
+        print('index.json NOT written: fix or remove the refused package(s) above', file=sys.stderr)
+        return 1
     with open(INDEX, 'w') as f:
         f.write(text)
     print('wrote index.json — %d package(s)' % len(packages))

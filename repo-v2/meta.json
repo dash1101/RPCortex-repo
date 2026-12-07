@@ -109,5 +109,10 @@
     "desc": "Worked example of a WebAssembly app in Rust - the C hello, in Rust",
     "author": "dash1101",
     "kind": "example"
+  },
+  "tailnet": {
+    "desc": "Join a Tailscale network (tailscale.com or Headscale): a 100.x address, SSH from anywhere on the tailnet. Pico 2 W",
+    "author": "dash1101",
+    "arch": "armv8m"
   }
 }
