@@ -17,41 +17,58 @@ version and the ABI it was built against travel inside the binary, in an
 
 ## Architecture
 
-Packages are built for **ARMv6-M** (`-mcpu=cortex-m0plus`) and one binary runs on
-every supported board. ARMv6-M is a strict subset of ARMv8-M Mainline, so an M0+
-binary executes on an RP2350's M33 — the reverse is not true.
+Every package is built from one source for two processors (the firmware tree's
+`tools/pkgbuild.py` does both at once):
 
-The alternative was a package per architecture, which means two builds per
-release, two things to get wrong at install time, and a wrong-architecture
-package that hard-faults rather than failing cleanly. `make_index.py` refuses
-anything that is not ARMv6-M for exactly that reason, and refuses an unreadable
-architecture too: failing closed is the only safe default when the cost of being
-wrong is a fault on someone's device.
+| Build | Where it is | Runs on |
+|---|---|---|
+| armv6m (Cortex-M0+) | `packages/<name>.app` | every board: ARMv8-M runs ARMv6-M code |
+| armv8m (Cortex-M33) | `packages/armv8m/<name>.app` | the RP2350 boards, faster (Thumb-2, hardware divide, the FPU) |
 
-The `arch` field in the index is a separate question from what the binary
-contains: it is which boards the package is **offered** to. It defaults to
-`armv6m` — a portable binary runs on every board — and a package narrows it in
-`meta.json` when it should not be offered everywhere. Nova D1 is the case that
-needs it: its binary is ARMv6-M like the rest, but it is position-independent and
-loads from a flash slot only the RP2350 has, so it is published as `armv8m` and
-the index keeps it off the RP2040 boards it could never run on. "Is this binary
-ARMv6-M" and "who do we offer it to" are read from two different places — the
-binary and `meta.json` — because they are two different facts.
+A package is still ONE entry in the index. Its `url`, `sha256` and `size` are the
+armv6m build, which is what firmware from before per-target builds installs, so
+nothing changes for it. The others are listed in a `builds` string,
+`"armv8m:<sha256>:<size>"`, each at `<directory of url>/<target>/<file name>`, and
+a board running firmware that reads it downloads only the build it runs best: an
+RP2350 the armv8m one, an RP2040 the armv6m one. A plain string rather than nested
+objects on purpose: older firmware reads every key and value inside an entry as
+the entry's own, nested ones included, so a nested `url` or `sha256` would
+replace the real one there.
+
+An armv8m build is stamped with package API 1.34 or later and is refused by
+older firmware, and an RP2040 refuses one from its header. `make_index.py`
+checks each: the same name and version as the portable build, code that is
+ARMv8-M Mainline, and a header that says armv8m. The portable build must be
+ARMv6-M, as before; an unreadable architecture is refused (failing closed is the
+only safe default when the cost of being wrong is a fault on someone's device).
+
+The `arch` field is a separate question from what a binary contains: it is
+which boards the package is **offered** to. It defaults to `armv6m` (a portable
+binary runs on every board), and a package narrows it in `meta.json` when it
+should not be offered everywhere. Nova D1 is the case that needs it: it is
+position-independent and loads from a flash slot only the RP2350 has, so it is
+published as `armv8m` and kept off the RP2040 boards.
+
+The index is written one package per line rather than indented: older firmware
+reads at most 16383 bytes of it, and `make_index.py` refuses to write one over
+15000.
 
 ## Layout
 
 ```
 index.json      generated — the package list devices fetch
 meta.json       hand-written — descriptions and authors, keyed by package name
-packages/       the .app files
+packages/       the .app files (armv6m), and the .wasm apps
+packages/armv8m the same packages built for the RP2350
 make_index.py   rebuilds index.json from packages/
 ```
 
 ## Adding a package
 
-1. Build it against `os/include/rpc_app.h` with the app flags in the OS
-   `CMakeLists.txt` (or add it there via `rpc_add_app`).
-2. Copy the `.app` into `packages/`.
+1. Build it with the firmware tree's `tools/pkgbuild.py <app dir>` (or add it
+   there via `rpc_add_app`), which makes both builds.
+2. Copy the armv6m `.app` into `packages/` and the armv8m one into
+   `packages/armv8m/`.
 3. Add its description to `meta.json` — and, for a package that only runs on the
    RP2350 (position-independent, loaded from a flash slot), an `"arch": "armv8m"`
    there too, so it is not offered to the RP2040 boards.

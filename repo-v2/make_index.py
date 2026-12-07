@@ -17,6 +17,20 @@ tools/wasmcheck.py (beside pkgcheck.py) instead of pkgcheck.
 
 Descriptions come from meta.json, keyed by package name — the one thing that is
 not derivable from the binary.
+
+ONE PACKAGE, A BUILD PER TARGET. packages/<name>.app is the portable armv6m build
+(Cortex-M0+, runs on every Pico): it is the entry's own url, sha256 and size, and
+the build firmware from before targets installs. packages/armv8m/<name>.app, when
+there is one, is the same package built for the RP2350's Cortex-M33 (the firmware
+tree's tools/pkgbuild.py makes both). It is listed in the entry's "builds" string,
+"armv8m:<sha256>:<size>", and its URL is <directory of url>/armv8m/<file name>.
+A board downloads only the build it runs best (os/core/repoindex.cpp,
+repo_pick_build). "builds" is a plain string on purpose: older firmware reads every
+key/value pair inside an entry as the entry's own, nested ones included, so a
+nested "url" or "sha256" would replace the real one there.
+
+The index is written one package per line, not indented: older firmware reads at
+most 16383 bytes of it, and this refuses to write one larger than INDEX_LIMIT.
 """
 
 import argparse
@@ -42,6 +56,14 @@ HEADER_SECTION = '.rpc_app_header'
 # board. An ARMv7/v8-M package would hard-fault on an M0+ rather than fail
 # cleanly, so it is rejected here instead of at install time on someone's device.
 PORTABLE_ARCH = 'v6S-M'
+
+# Per-target builds beside the portable one: directory -> the Tag_CPU_name it must
+# carry and the target the header must claim (RpcAppHeader.flags bits 16-19).
+TARGET_DIRS = {'armv8m': ('v8-M.MAIN', 1)}
+
+# Older firmware reads 16383 bytes of the index (INDEX_MAX in os/shell/pkgrepo.h);
+# what is past that is not there for it. Kept well short so packages can be added.
+INDEX_LIMIT = 15000
 
 
 def _elf_sections(data):
@@ -82,6 +104,16 @@ def read_app_header(path):
         app_name = blob[8:32].split(b'\0')[0].decode('utf-8', 'replace')
         version  = blob[32:44].split(b'\0')[0].decode('utf-8', 'replace')
         return app_name, version, major, minor
+
+
+def read_target_bits(path):
+    """The target the header claims (RpcAppHeader.flags bits 16-19; 0 = armv6m)."""
+    data = open(path, 'rb').read()
+    for name, offset, size in _elf_sections(data):
+        if name == HEADER_SECTION and size >= 48:
+            flags, = struct.unpack_from('<I', data, offset + 44)
+            return (flags >> 16) & 0xF
+    return None
     raise ValueError('no %s section — was this built against rpc_app.h?' % HEADER_SECTION)
 
 
@@ -171,6 +203,42 @@ def wasm_entry(path, fname, meta, wasmcheck):
     return entry, ['%s: warning: %s' % (fname, w) for w in res['warnings']]
 
 
+def target_builds(name, version, fname):
+    """("armv8m:<sha>:<size>,...", [problems]) for the per-target builds of one
+    package: each the same name and version as the portable build, its code the
+    target's, its header saying so."""
+    out, problems = [], []
+    for target, (cpu, bits) in sorted(TARGET_DIRS.items()):
+        path = os.path.join(PKG_DIR, target, fname)
+        if not os.path.exists(path):
+            continue
+        try:
+            n, v, _major, _minor = read_app_header(path)
+        except ValueError as e:
+            problems.append('%s/%s: %s' % (target, fname, e))
+            continue
+        if (n, v) != (name, version):
+            problems.append('%s/%s: is %s %s, but the portable build is %s %s'
+                            % (target, fname, n, v, name, version))
+            continue
+        arch, claimed = read_arch(path), read_target_bits(path)
+        if arch != cpu or claimed != bits:
+            problems.append('%s/%s: built for %s (header target %s), not %s'
+                            % (target, fname, arch, claimed, target))
+            continue
+        blob = open(path, 'rb').read()
+        out.append('%s:%s:%d' % (target, hashlib.sha256(blob).hexdigest(), len(blob)))
+    return ','.join(out), problems
+
+
+def render(index):
+    """One package per line: readable in a diff, and a fraction of the indented size."""
+    head = {k: v for k, v in index.items() if k != 'packages'}
+    lines = [json.dumps(p, separators=(',', ':'), ensure_ascii=False) for p in index['packages']]
+    body = json.dumps(head, separators=(',', ':'))[:-1]
+    return body + ',"packages":[\n' + ',\n'.join(lines) + '\n]}\n'
+
+
 def build(check_only=False, checker=None):
     if not os.path.isdir(PKG_DIR):
         sys.exit('no packages/ directory at %s' % PKG_DIR)
@@ -208,7 +276,9 @@ def build(check_only=False, checker=None):
 
         blob = open(path, 'rb').read()
         info = meta.get(name, {})
-        packages.append({
+        builds, why = target_builds(name, version, fname)
+        problems += why
+        entry = {
             'name':   name,
             'ver':    version,
             'desc':   info.get('desc', ''),
@@ -232,23 +302,34 @@ def build(check_only=False, checker=None):
             'size':   len(blob),
             'sha256': hashlib.sha256(blob).hexdigest(),
             'url':    BASE_URL + fname,
-        })
+        }
+        if builds:
+            entry['builds'] = builds
+        packages.append(entry)
         if not info.get('desc'):
             problems.append('%s: no description in meta.json' % name)
 
     # Nothing is published that reaches past the ABI: on an RP2040 a package runs
     # with the OS's own privileges, so this check is what stands in for the sandbox.
-    refused = pkgcheck_all([os.path.join(PKG_DIR, f) for f in sorted(os.listdir(PKG_DIR))
-                            if f.endswith('.app')], checker)
+    checked = [os.path.join(PKG_DIR, f) for f in sorted(os.listdir(PKG_DIR)) if f.endswith('.app')]
+    for target in sorted(TARGET_DIRS):
+        d = os.path.join(PKG_DIR, target)
+        if os.path.isdir(d):
+            checked += [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith('.app')]
+    refused = pkgcheck_all(checked, checker)
     problems += refused
 
     index = {
         'name':       'RPCortex Package Repository',
-        'format':     2,
+        'format':     3,
         'maintainer': 'dash1101',
         'packages':   packages,
     }
-    text = json.dumps(index, indent=2) + '\n'
+    text = render(index)
+    if len(text.encode()) > INDEX_LIMIT:
+        problems.append('index.json would be %d bytes; older firmware reads 16383 of it and '
+                        'this keeps it under %d' % (len(text.encode()), INDEX_LIMIT))
+        refused = refused + ['too big']
 
     for p in problems:
         print('  ! ' + p, file=sys.stderr)
@@ -271,7 +352,9 @@ def build(check_only=False, checker=None):
         f.write(text)
     print('wrote index.json — %d package(s)' % len(packages))
     for p in packages:
-        print('  %-16s %-8s %6d B  %s' % (p['name'], p['ver'], p['size'], p['arch']))
+        print('  %-16s %-8s %6d B  %-7s %s' % (p['name'], p['ver'], p['size'], p['arch'],
+                                            ' '.join(b.split(':')[0] for b in p.get('builds', '').split(',') if b)))
+    print('  %d bytes' % len(text.encode()))
     return 1 if problems else 0
 
 
