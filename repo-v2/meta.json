@@ -114,5 +114,15 @@
     "desc": "Join a Tailscale network (tailscale.com or Headscale): a 100.x address, SSH from anywhere on the tailnet. Pico 2 W",
     "author": "dash1101",
     "arch": "armv8m"
+  },
+  "oled": {
+    "desc": "Display driver for SSD1306, SSD1309 and SH1106 OLED panels over I2C",
+    "author": "dash1101",
+    "kind": "driver",
+    "class": "display"
+  },
+  "pnp": {
+    "desc": "Hardware scan: says what is on an I2C bus and which driver goes with it (driver scan)",
+    "author": "dash1101"
   }
 }
