@@ -1,0 +1,29 @@
+name: Package idea
+description: A package that does not exist yet, or a change to one that does.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. A new package needs no firmware release, so it is often the quickest way to get something onto a board. Writing one is covered in [PACKAGES.md](https://github.com/dash1101/RPCortex/blob/main/PACKAGES.md) for v2.
+  - type: dropdown
+    id: line
+    attributes:
+      label: Which line
+      options:
+        - v2, Vela II
+        - v1, Vela
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it would do
+      description: The commands it would add, or the change to an existing package, and what it is for.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware
+      description: Boards, sensors, displays or radios involved, with links to datasheets if there are any.

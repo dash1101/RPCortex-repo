@@ -1,0 +1,72 @@
+name: Package problem
+description: A package that will not install, fails its checksum, is missing from the index, or misbehaves once installed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. The package's name and version, the board and its `ver` are what make it fixable.
+
+        - A security problem (a package doing something it should not, an index that could be tampered with) goes to support@novalabs.app instead of an issue (SECURITY.md).
+        - A problem with the OS itself belongs in [RPCortex](https://github.com/dash1101/RPCortex/issues), and one with `rpc install` or the browser tool in [RPCortex Studio](https://github.com/dash1101/rpcortex-studio/issues).
+        - Questions are quicker on [Discord](https://discord.gg/hcEWwSNDBa).
+  - type: dropdown
+    id: line
+    attributes:
+      label: Which line
+      options:
+        - v2, Vela II (C++, repo-v2/)
+        - v1, Vela (MicroPython, repo/)
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package and version
+      description: The name, and the version `pkg list` shows for it (or the one `pkg search` offers, when it will not install).
+      placeholder: htop 1.4
+    validations:
+      required: true
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      options:
+        - Pico 2 W
+        - Pico 2
+        - Pico W
+        - Pico
+        - ESP32-S3
+        - Other (say which below)
+    validations:
+      required: true
+  - type: textarea
+    id: ver
+    attributes:
+      label: Output of `ver`
+      description: From the board's console.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How it was installed
+      options:
+        - "`pkg install` on the board"
+        - "`rpc install` or RPC Studio"
+        - The browser installer at rpc.novalabs.app/packages
+        - A file copied by hand
+  - type: textarea
+    id: steps
+    attributes:
+      label: What was done, and what happened
+      description: The commands, in order, and their exact output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: What is attached to the board, whether an earlier version of the package worked.

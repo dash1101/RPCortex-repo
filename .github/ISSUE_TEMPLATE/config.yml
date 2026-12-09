@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://discord.gg/hcEWwSNDBa
+    about: Installing a package, writing one, or whether something is a bug. Ask on Discord.
+  - name: Browse the packages
+    url: https://rpc.novalabs.app/packages
+    about: Every package in the index, with an installer that works from the browser.
+  - name: Security problems
+    url: https://github.com/dash1101/RPCortex-repo/blob/main/SECURITY.md
+    about: Report these privately by email, not as an issue. SECURITY.md says how.
+  - name: The OS (RPCortex)
+    url: https://github.com/dash1101/RPCortex/issues
+    about: Problems with the OS itself, or with a package's source in os/apps.
