@@ -305,6 +305,10 @@ def build(check_only=False, checker=None):
         }
         if builds:
             entry['builds'] = builds
+        # A driver's class ("display", "sensor"...): `driver list` groups the
+        # repository's drivers by it, and showed an empty column without it.
+        if info.get('class'):
+            entry['class'] = info['class']
         packages.append(entry)
         if not info.get('desc'):
             problems.append('%s: no description in meta.json' % name)
