@@ -124,5 +124,9 @@
   "pnp": {
     "desc": "Hardware scan: says what is on an I2C bus and which driver goes with it (driver scan)",
     "author": "dash1101"
+  },
+  "gzip": {
+    "desc": "Compressed files: gzip, gunzip, zcat, and tar for folders (.tar.gz)",
+    "author": "dash1101"
   }
 }
