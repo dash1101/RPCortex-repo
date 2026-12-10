@@ -71,7 +71,8 @@ make_index.py   rebuilds index.json from packages/
    `packages/armv8m/`.
 3. Add its description to `meta.json` — and, for a package that only runs on the
    RP2350 (position-independent, loaded from a flash slot), an `"arch": "armv8m"`
-   there too, so it is not offered to the RP2040 boards.
+   there too, so it is not offered to the RP2040 boards. `minos` and `needs` go
+   there as well (below).
 4. Run `./make_index.py`.
 5. Commit both the `.app` and the regenerated `index.json`.
 
@@ -83,7 +84,7 @@ writing anything, and exits non-zero if it does not — suitable for CI.
 ```json
 {
   "name": "RPCortex Package Repository",
-  "format": 2,
+  "format": 3,
   "maintainer": "dash1101",
   "packages": [
     {
@@ -101,10 +102,34 @@ writing anything, and exits non-zero if it does not — suitable for CI.
 }
 ```
 
-`format: 2` distinguishes this from the v1 index at `repo/index.json`, so a
-client that fetches the wrong one can say so rather than misparse it.
+`format` distinguishes this from the v1 index at `repo/index.json`. Format 3
+adds `builds`, a build per processor (`target:sha256:size`, comma-separated).
+Firmware from the v2.0 stable release on reads the number and says so at `pkg update` when a
+list is newer than it understands; older firmware ignores it.
 
 `abi` is the API major.minor the package was built against. The OS refuses a
 package whose major differs from its own, and refuses a newer minor — that one
 may want a symbol the running firmware does not export. `sha256` is over the
 whole file, so a truncated download is caught before anything is installed.
+
+### What a package needs of the firmware
+
+Two optional keys say what a package needs beyond a processor it runs on. They
+come from `meta.json` and are written only when set:
+
+| Key | Example | Meaning |
+|---|---|---|
+| `minos` | `"2.0.1130"` | The oldest RPCortex it runs on: MAJOR.MINOR or MAJOR.MINOR.BUILD, as `ver` shows it without the `v` and the label. |
+| `needs` | `"tunnel"` | Firmware features it cannot work without, by the names `features` uses, comma-separated (at most 39 characters). `wifi` is refused: a board without Wi-Fi still reaches the network through the bridge. |
+
+Firmware from the v2.0 stable release on checks both, and `abi` too, before downloading:
+`pkg install` says what is missing and how to get it, `pkg upgrade` leaves a
+newer version it cannot run where it is, and `pkg search` and `pkg info` show the
+requirement. Every v2 firmware skips a key it does not know, so an older board
+still reads the entry and installs it as before; that is why both are plain
+strings. A requirement too long for the board to hold hides the entry rather
+than being ignored.
+
+Raise `minos` when a package starts to depend on a fix or a behaviour of a later
+build that the package API does not show (a new call is already covered by
+`abi`).

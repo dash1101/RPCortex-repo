@@ -35,6 +35,7 @@ most 16383 bytes of it, and this refuses to write one larger than INDEX_LIMIT.
 
 import argparse
 import hashlib
+import re
 import json
 import os
 import struct
@@ -200,7 +201,51 @@ def wasm_entry(path, fname, meta, wasmcheck):
         'sha256': hashlib.sha256(blob).hexdigest(),
         'url':    BASE_URL + fname,
     }
+    probs = compat_fields(app['name'], info, entry)
+    if probs:
+        return None, probs
     return entry, ['%s: warning: %s' % (fname, w) for w in res['warnings']]
+
+
+# What a package needs of the firmware, from meta.json, written only when set.
+# Plain strings: every v2 firmware skips a key it does not know, so boards from
+# before these keys still read the entry (and install it, as before).
+#   "minos": "2.0.1130"   the oldest RPCortex it runs on (MAJOR.MINOR or MAJOR.MINOR.BUILD)
+#   "needs": "tunnel"     firmware features by their `features` names, comma-separated
+FEATURES = ('wifi', 'bluetooth', 'btclassic', 'btaudio', 'ssh', 'tunnel', 'sd',
+            'peripherals', 'tabs', 'drivers')
+NEEDS_MAX = 39          # RepoEntry.needs holds 40 bytes; longer and the entry is not offered
+
+
+def compat_fields(name, info, entry):
+    """Copy minos and needs from meta.json into the entry; problems with them."""
+    problems = []
+    minos = info.get('minos')
+    if minos is not None:
+        if not isinstance(minos, str) or not re.fullmatch(r'\d+\.\d+(\.\d+)?', minos):
+            problems.append('%s: minos %r is not MAJOR.MINOR or MAJOR.MINOR.BUILD' % (name, minos))
+        else:
+            entry['minos'] = minos
+    needs = info.get('needs')
+    if needs is not None:
+        names = [n.strip() for n in needs.split(',')] if isinstance(needs, str) else []
+        if not names or not all(names):
+            problems.append('%s: needs %r is not a comma-separated list of features' % (name, needs))
+        else:
+            for n in names:
+                if n == 'wifi':
+                    # A board without Wi-Fi still has a network, through the bridge
+                    # of the computer it is plugged into; packages use fw_http_* either way.
+                    problems.append('%s: needs wifi would hide it from boards that reach the '
+                                    'network through the bridge; leave it out' % name)
+                elif n not in FEATURES:
+                    problems.append('%s: needs %r, which is not a feature (%s)' % (name, n, ', '.join(FEATURES)))
+            joined = ','.join(names)
+            if len(joined) > NEEDS_MAX:
+                problems.append('%s: needs is %d characters; at most %d fit' % (name, len(joined), NEEDS_MAX))
+            if not problems:
+                entry['needs'] = joined
+    return problems
 
 
 def target_builds(name, version, fname):
@@ -309,6 +354,7 @@ def build(check_only=False, checker=None):
         # repository's drivers by it, and showed an empty column without it.
         if info.get('class'):
             entry['class'] = info['class']
+        problems += compat_fields(name, info, entry)
         packages.append(entry)
         if not info.get('desc'):
             problems.append('%s: no description in meta.json' % name)
