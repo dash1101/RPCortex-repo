@@ -212,13 +212,14 @@ def wasm_entry(path, fname, meta, wasmcheck):
 # before these keys still read the entry (and install it, as before).
 #   "minos": "2.0.1130"   the oldest RPCortex it runs on (MAJOR.MINOR or MAJOR.MINOR.BUILD)
 #   "needs": "tunnel"     firmware features by their `features` names, comma-separated
+#   "replaces": "browse"  packages this one takes the place of; `pkg upgrade` moves a board over
 FEATURES = ('wifi', 'bluetooth', 'btclassic', 'btaudio', 'ssh', 'tunnel', 'sd',
             'peripherals', 'tabs', 'drivers')
 NEEDS_MAX = 39          # RepoEntry.needs holds 40 bytes; longer and the entry is not offered
 
 
 def compat_fields(name, info, entry):
-    """Copy minos and needs from meta.json into the entry; problems with them."""
+    """Copy minos, needs and replaces from meta.json into the entry; problems with them."""
     problems = []
     minos = info.get('minos')
     if minos is not None:
@@ -226,6 +227,20 @@ def compat_fields(name, info, entry):
             problems.append('%s: minos %r is not MAJOR.MINOR or MAJOR.MINOR.BUILD' % (name, minos))
         else:
             entry['minos'] = minos
+    replaces = info.get('replaces')
+    if replaces is not None:
+        # The packages this one takes the place of: `pkg upgrade` installs it on a board
+        # that has any of them, then removes those.
+        names = [n.strip() for n in replaces.split(',')] if isinstance(replaces, str) else []
+        joined = ','.join(names)
+        if not names or not all(re.fullmatch(r'[a-z0-9_-]+', n) for n in names):
+            problems.append('%s: replaces %r is not a comma-separated list of package names' % (name, replaces))
+        elif name in names:
+            problems.append('%s: replaces itself' % name)
+        elif len(joined) > NEEDS_MAX:
+            problems.append('%s: replaces is %d characters; at most %d fit' % (name, len(joined), NEEDS_MAX))
+        else:
+            entry['replaces'] = joined
     needs = info.get('needs')
     if needs is not None:
         names = [n.strip() for n in needs.split(',')] if isinstance(needs, str) else []

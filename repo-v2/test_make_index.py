@@ -45,6 +45,14 @@ class CompatFields(unittest.TestCase):
         self.assertEqual(entry, {})
         self.assertTrue(any('at most' in p for p in probs))
 
+    def test_replaces(self):
+        entry, probs = self.run_one({'replaces': 'browse, ask,websearch'})
+        self.assertEqual((entry, probs), ({'replaces': 'browse,ask,websearch'}, []))
+        for v in ('', ',', 'a,,b', 'Browse', 'pkg', 'has space', 5, 'x' * 40):
+            entry, probs = self.run_one({'replaces': v})
+            self.assertEqual(entry, {}, repr(v))
+            self.assertTrue(probs, repr(v))
+
 
 if __name__ == '__main__':
     unittest.main()
