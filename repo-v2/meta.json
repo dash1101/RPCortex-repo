@@ -13,27 +13,6 @@
     "desc": "Shell calculator - arithmetic, math functions and base conversion",
     "author": "dash1101"
   },
-  "gpio": {
-    "desc": "Drive and read GPIO pins, plus the ADC and the die temperature",
-    "author": "dash1101"
-  },
-  "i2cscan": {
-    "desc": "Scan the I2C bus and name what answers",
-    "author": "dash1101"
-  },
-  "dht": {
-    "desc": "Read DHT11 and DHT22 temperature and humidity sensors",
-    "author": "dash1101"
-  },
-  "ws2812": {
-    "desc": "Addressable LED strips, driven through PIO for exact timing",
-    "author": "dash1101",
-    "kind": "example"
-  },
-  "websearch": {
-    "desc": "Look things up over the network - instant answers and Wikipedia",
-    "author": "dash1101"
-  },
   "speedtest": {
     "desc": "Measure network latency and download throughput",
     "author": "dash1101"
@@ -59,11 +38,6 @@
     "author": "dash1101",
     "arch": "armv8m"
   },
-  "bench": {
-    "desc": "RPCMark - the same workload as the MicroPython build, so scores compare",
-    "author": "dash1101",
-    "kind": "diagnostic"
-  },
   "probe": {
     "desc": "Measures what a host test cannot - syscall cost, timing accuracy, jitter, PIO",
     "author": "dash1101",
@@ -79,10 +53,6 @@
     "author": "dash1101",
     "kind": "diagnostic"
   },
-  "browse": {
-    "desc": "The web as text - links, forms and search",
-    "author": "dash1101"
-  },
   "selftest": {
     "desc": "Checks this board and prints readings: memory, files, timers, shell, network and TLS",
     "author": "dash1101",
@@ -90,10 +60,6 @@
   },
   "htop": {
     "desc": "Interactive process viewer, like htop - per-core meters, a sortable task list, stop a task",
-    "author": "dash1101"
-  },
-  "ask": {
-    "desc": "Talk to Claude from the console (ask key, then ask <question>)",
     "author": "dash1101"
   },
   "wasm": {
@@ -122,12 +88,24 @@
     "kind": "driver",
     "class": "display"
   },
-  "pnp": {
-    "desc": "Hardware scan: says what is on an I2C bus and which driver goes with it (driver scan)",
-    "author": "dash1101"
-  },
   "gzip": {
     "desc": "Compressed files: gzip, gunzip, zcat, and tar for folders (.tar.gz)",
     "author": "dash1101"
+  },
+  "comet": {
+    "desc": "The web from the shell: pages as text, instant answers, Wikipedia, and Claude (browse, search, wiki, ask)",
+    "author": "dash1101",
+    "replaces": "browse,ask,websearch"
+  },
+  "hwkit": {
+    "desc": "Hardware tools: gpio, i2cscan, ws2812, dht and the pnp scan behind driver scan",
+    "author": "dash1101",
+    "replaces": "gpio,i2cscan,ws2812,dht,pnp"
+  },
+  "rpcmark": {
+    "desc": "RPCMark - the same workload as the MicroPython build, so scores compare",
+    "author": "dash1101",
+    "kind": "diagnostic",
+    "replaces": "bench"
   }
 }
