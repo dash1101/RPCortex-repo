@@ -104,23 +104,23 @@
     "replaces": "bench"
   },
   "comet-web": {
-    "desc": "comet: the web from the shell as text (comet, browse, www)",
+    "desc": "comet: the web from the shell as text (comet <address or words>)",
     "author": "dash1101",
     "replaces": "browse"
   },
   "comet-search": {
-    "desc": "comet: instant answers and Wikipedia (search, wiki)",
+    "desc": "comet: instant answers and Wikipedia (comet search, comet wiki)",
     "author": "dash1101",
     "replaces": "websearch"
   },
   "comet-ask": {
-    "desc": "comet: talk to Claude from the shell (ask)",
+    "desc": "comet: talk to Claude from the shell (comet ask)",
     "author": "dash1101",
     "replaces": "ask"
   },
   "_groups": {
     "comet": {
-      "desc": "The web from the shell: pages as text, instant answers, Wikipedia and Claude. Installs comet-web, comet-search and comet-ask, which load on their own",
+      "desc": "The web from the shell as one command: comet <address>, comet search, comet wiki, comet ask. Installs comet-web, comet-search and comet-ask, which load on their own",
       "parts": [
         "comet-web",
         "comet-search",
