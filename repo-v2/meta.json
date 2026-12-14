@@ -127,5 +127,10 @@
         "comet-ask"
       ]
     }
+  },
+  "tunes": {
+    "desc": "tunes: a music player for a 128x64 display, an EC11 knob and buttons; WAVs to a Bluetooth speaker",
+    "author": "dash1101",
+    "needs": "btaudio"
   }
 }
