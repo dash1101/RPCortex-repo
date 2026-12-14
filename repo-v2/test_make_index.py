@@ -54,5 +54,28 @@ class CompatFields(unittest.TestCase):
             self.assertTrue(probs, repr(v))
 
 
+class Groups(unittest.TestCase):
+    PKGS = [{'name': 'a-web', 'ver': '2.0', 'url': 'u/a-web.app', 'sha256': 'x', 'size': 1, 'replaces': 'web'},
+            {'name': 'a-ask', 'ver': '2.0', 'url': 'u/a-ask.app', 'sha256': 'y', 'size': 2}]
+
+    def test_a_group_carries_its_first_part_and_names_all_of_them(self):
+        e, probs = make_index.group_entries({'a': {'desc': 'both', 'parts': ['a-web', 'a-ask']}}, self.PKGS)
+        self.assertEqual(probs, [])
+        self.assertEqual(len(e), 1)
+        self.assertEqual((e[0]['name'], e[0]['parts'], e[0]['url'], e[0]['desc']), ('a', 'a-web,a-ask', 'u/a-web.app', 'both'))
+        self.assertNotIn('replaces', e[0])          # the part's, not the group's
+
+    def test_problems(self):
+        for g in ({'parts': ['a-web'], 'desc': ''}, {'parts': [], 'desc': 'd'}, {'parts': 'a-web', 'desc': 'd'},
+                  {'parts': ['a-web', 'nope'], 'desc': 'd'}, {'parts': ['g'], 'desc': 'd'},
+                  {'parts': ['a-web', 'a-ask', 'x' * 30], 'desc': 'd'}):
+            e, probs = make_index.group_entries({'g': g}, self.PKGS)
+            self.assertEqual(e, [], repr(g))
+            self.assertTrue(probs, repr(g))
+        e, probs = make_index.group_entries({'a-web': {'parts': ['a-ask'], 'desc': 'd'}}, self.PKGS)
+        self.assertEqual(e, [])
+        self.assertTrue(any('name of a package' in p for p in probs))
+
+
 if __name__ == '__main__':
     unittest.main()

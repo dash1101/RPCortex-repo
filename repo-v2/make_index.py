@@ -299,6 +299,45 @@ def render(index):
     return body + ',"packages":[\n' + ',\n'.join(lines) + '\n]}\n'
 
 
+def group_entries(groups, packages):
+    """Entries for the groups in meta.json's "_groups": a name that installs several packages.
+
+    {"comet": {"desc": "...", "parts": ["comet-web", "comet-search", "comet-ask"]}}
+
+    The entry has no file of its own, but an entry needs a url, so it carries the first
+    part's (a firmware from before groups installs that one part and no more). Returns
+    the entries and the problems."""
+    entries, problems = [], []
+    by_name = {p['name']: p for p in packages}
+    for gname in sorted(groups):
+        g = groups[gname]
+        parts = g.get('parts')
+        if not isinstance(parts, list) or not parts or not all(isinstance(x, str) for x in parts):
+            problems.append('%s: a group needs a list of parts' % gname)
+            continue
+        missing = [x for x in parts if x not in by_name]
+        joined = ','.join(parts)
+        if gname in by_name:
+            problems.append('%s: a group has the name of a package' % gname)
+        elif gname in parts:
+            problems.append('%s: a group cannot contain itself' % gname)
+        elif missing:
+            problems.append('%s: parts not in the repository: %s' % (gname, ', '.join(missing)))
+        elif len(joined) > NEEDS_MAX:
+            problems.append('%s: parts is %d characters; at most %d fit' % (gname, len(joined), NEEDS_MAX))
+        elif not g.get('desc'):
+            problems.append('%s: no description in meta.json' % gname)
+        else:
+            e = dict(by_name[parts[0]])
+            e['name'] = gname
+            e['desc'] = g['desc']
+            e['parts'] = joined
+            for k in ('replaces', 'minos', 'needs', 'class'):
+                e.pop(k, None)
+            entries.append(e)
+    return entries, problems
+
+
 def build(check_only=False, checker=None):
     if not os.path.isdir(PKG_DIR):
         sys.exit('no packages/ directory at %s' % PKG_DIR)
@@ -373,6 +412,10 @@ def build(check_only=False, checker=None):
         packages.append(entry)
         if not info.get('desc'):
             problems.append('%s: no description in meta.json' % name)
+
+    gentries, gprobs = group_entries(meta.get('_groups', {}), packages)
+    packages += gentries
+    problems += gprobs
 
     # Nothing is published that reaches past the ABI: on an RP2040 a package runs
     # with the OS's own privileges, so this check is what stands in for the sandbox.

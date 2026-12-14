@@ -92,11 +92,6 @@
     "desc": "Compressed files: gzip, gunzip, zcat, and tar for folders (.tar.gz)",
     "author": "dash1101"
   },
-  "comet": {
-    "desc": "The web from the shell: pages as text, instant answers, Wikipedia, and Claude (browse, search, wiki, ask)",
-    "author": "dash1101",
-    "replaces": "browse,ask,websearch"
-  },
   "hwkit": {
     "desc": "Hardware tools: gpio, i2cscan, ws2812, dht and the pnp scan behind driver scan",
     "author": "dash1101",
@@ -107,5 +102,30 @@
     "author": "dash1101",
     "kind": "diagnostic",
     "replaces": "bench"
+  },
+  "comet-web": {
+    "desc": "comet: the web from the shell as text (comet, browse, www)",
+    "author": "dash1101",
+    "replaces": "browse"
+  },
+  "comet-search": {
+    "desc": "comet: instant answers and Wikipedia (search, wiki)",
+    "author": "dash1101",
+    "replaces": "websearch"
+  },
+  "comet-ask": {
+    "desc": "comet: talk to Claude from the shell (ask)",
+    "author": "dash1101",
+    "replaces": "ask"
+  },
+  "_groups": {
+    "comet": {
+      "desc": "The web from the shell: pages as text, instant answers, Wikipedia and Claude. Installs comet-web, comet-search and comet-ask, which load on their own",
+      "parts": [
+        "comet-web",
+        "comet-search",
+        "comet-ask"
+      ]
+    }
   }
 }
