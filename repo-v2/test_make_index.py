@@ -79,3 +79,55 @@ class Groups(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+FW = os.environ.get('RPCORTEX_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'RPCortex-v2'))
+BUILT = os.path.join(FW, 'os', 'build_pico', 'apps')
+
+
+@unittest.skipUnless(os.path.exists(os.path.join(BUILT, 'calc.app')) and
+                     os.path.exists(os.path.join(FW, 'os', 'build_pico2_w', 'apps', 'wasm', 'calc.wasm')),
+                     'needs a firmware checkout with built packages and their wasm builds')
+class WasmBuilds(unittest.TestCase):
+    """packages/wasm/<name>.wasm is listed in "builds" as wasm:<sha>:<size>."""
+
+    def setUp(self):
+        import hashlib
+        import shutil
+        import tempfile
+        self.hashlib = hashlib
+        self.dir = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.dir)
+        os.mkdir(os.path.join(self.dir, 'wasm'))
+        shutil.copy(os.path.join(BUILT, 'calc.app'), self.dir)
+        self.wasm = os.path.join(FW, 'os', 'build_pico2_w', 'apps', 'wasm', 'calc.wasm')
+        self.old = make_index.PKG_DIR
+        make_index.PKG_DIR = self.dir
+        self.addCleanup(setattr, make_index, 'PKG_DIR', self.old)
+        self.checker = make_index.wasm_checker(os.path.join(FW, 'tools', 'pkgcheck.py'))
+        self.name, self.ver, _, _ = make_index.read_app_header(os.path.join(self.dir, 'calc.app'))
+
+    def test_listed(self):
+        import shutil
+        shutil.copy(self.wasm, os.path.join(self.dir, 'wasm', 'calc.wasm'))
+        builds, probs = make_index.target_builds(self.name, self.ver, 'calc.app', self.checker)
+        blob = open(self.wasm, 'rb').read()
+        self.assertEqual(probs, [])
+        self.assertIn('wasm:%s:%d' % (self.hashlib.sha256(blob).hexdigest(), len(blob)), builds)
+
+    def test_another_version_is_refused(self):
+        import shutil
+        shutil.copy(self.wasm, os.path.join(self.dir, 'wasm', 'calc.wasm'))
+        builds, probs = make_index.target_builds(self.name, '0.0', 'calc.app', self.checker)
+        self.assertNotIn('wasm:', builds)
+        self.assertTrue(any('portable build is' in p for p in probs), probs)
+
+    def test_not_a_module_is_refused(self):
+        open(os.path.join(self.dir, 'wasm', 'calc.wasm'), 'wb').write(b'not wasm at all')
+        builds, probs = make_index.target_builds(self.name, self.ver, 'calc.app', self.checker)
+        self.assertNotIn('wasm:', builds)
+        self.assertTrue(any('wasmcheck' in p for p in probs), probs)
+
+    def test_none_is_fine(self):
+        builds, probs = make_index.target_builds(self.name, self.ver, 'calc.app', self.checker)
+        self.assertEqual((builds, probs), ('', []))

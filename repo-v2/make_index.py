@@ -263,10 +263,16 @@ def compat_fields(name, info, entry):
     return problems
 
 
-def target_builds(name, version, fname):
+def target_builds(name, version, fname, wasmcheck=None):
     """("armv8m:<sha>:<size>,...", [problems]) for the per-target builds of one
     package: each the same name and version as the portable build, its code the
-    target's, its header saying so."""
+    target's, its header saying so.
+
+    packages/wasm/<name>.wasm, when there is one, is the same package built as a
+    WebAssembly app (the firmware tree's tools/pkgwasm.py), for the boards that run
+    no ARM code: the ESP32-S3. A board ranks it below any native build, so the
+    Picos keep theirs. Checked by tools/wasmcheck.py, and its name and version must
+    be the portable build's."""
     out, problems = [], []
     for target, (cpu, bits) in sorted(TARGET_DIRS.items()):
         path = os.path.join(PKG_DIR, target, fname)
@@ -288,6 +294,22 @@ def target_builds(name, version, fname):
             continue
         blob = open(path, 'rb').read()
         out.append('%s:%s:%d' % (target, hashlib.sha256(blob).hexdigest(), len(blob)))
+    wname = os.path.splitext(fname)[0] + '.wasm'
+    wpath = os.path.join(PKG_DIR, 'wasm', wname)
+    if os.path.exists(wpath):
+        if wasmcheck is None:
+            problems.append('wasm/%s: tools/wasmcheck.py not found beside pkgcheck.py; not listed' % wname)
+        else:
+            res = wasmcheck.check(wpath, wasmcheck.load_api())
+            app = res.get('app') or {}
+            if res['errors']:
+                problems.append('wasm/%s: refused by wasmcheck: %s' % (wname, '; '.join(res['errors'][:3])))
+            elif (app.get('name'), app.get('version')) != (name, version):
+                problems.append('wasm/%s: is %s %s, but the portable build is %s %s'
+                                % (wname, app.get('name'), app.get('version'), name, version))
+            else:
+                blob = open(wpath, 'rb').read()
+                out.append('wasm:%s:%d' % (hashlib.sha256(blob).hexdigest(), len(blob)))
     return ','.join(out), problems
 
 
@@ -375,7 +397,7 @@ def build(check_only=False, checker=None):
 
         blob = open(path, 'rb').read()
         info = meta.get(name, {})
-        builds, why = target_builds(name, version, fname)
+        builds, why = target_builds(name, version, fname, wasmchecker)
         problems += why
         entry = {
             'name':   name,

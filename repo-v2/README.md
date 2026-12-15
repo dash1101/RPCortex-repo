@@ -24,13 +24,14 @@ Every package is built from one source for two processors (the firmware tree's
 |---|---|---|
 | armv6m (Cortex-M0+) | `packages/<name>.app` | every board: ARMv8-M runs ARMv6-M code |
 | armv8m (Cortex-M33) | `packages/armv8m/<name>.app` | the RP2350 boards, faster (Thumb-2, hardware divide, the FPU) |
+| wasm (WebAssembly) | `packages/wasm/<name>.wasm` | boards that run no ARM code (the ESP32-S3), through the `wasm` runtime; optional, built by the firmware tree's `tools/pkgwasm.py` |
 
 A package is still ONE entry in the index. Its `url`, `sha256` and `size` are the
 armv6m build, which is what firmware from before per-target builds installs, so
 nothing changes for it. The others are listed in a `builds` string,
 `"armv8m:<sha256>:<size>"`, each at `<directory of url>/<target>/<file name>`, and
 a board running firmware that reads it downloads only the build it runs best: an
-RP2350 the armv8m one, an RP2040 the armv6m one. A plain string rather than nested
+RP2350 the armv8m one, an RP2040 the armv6m one, an ESP32-S3 the wasm one. A plain string rather than nested
 objects on purpose: older firmware reads every key and value inside an entry as
 the entry's own, nested ones included, so a nested `url` or `sha256` would
 replace the real one there.
@@ -60,6 +61,7 @@ index.json      generated — the package list devices fetch
 meta.json       hand-written — descriptions and authors, keyed by package name
 packages/       the .app files (armv6m), and the .wasm apps
 packages/armv8m the same packages built for the RP2350
+packages/wasm   the same packages built as WebAssembly, where one exists
 make_index.py   rebuilds index.json from packages/
 ```
 
