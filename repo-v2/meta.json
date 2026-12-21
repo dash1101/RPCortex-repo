@@ -34,9 +34,16 @@
     "author": "dash1101"
   },
   "novad1": {
-    "desc": "Nova D1 - the handheld multi-tool: OLED, encoder, radios and the app system",
+    "desc": "Phylax D1's old name: pkg upgrade replaces it with phylaxd1, keeping its settings",
     "author": "dash1101",
     "arch": "armv8m"
+  },
+  "phylaxd1": {
+    "desc": "Phylax D1 - the handheld multi-tool: OLED, encoder, radios and the app system",
+    "author": "dash1101",
+    "arch": "armv8m",
+    "replaces": "novad1",
+    "minos": "2.0.1205"
   },
   "probe": {
     "desc": "Measures what a host test cannot - syscall cost, timing accuracy, jitter, PIO",
