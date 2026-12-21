@@ -43,7 +43,7 @@
     "author": "dash1101",
     "arch": "armv8m",
     "replaces": "novad1",
-    "minos": "2.0.1205"
+    "minos": "2.0.1215"
   },
   "probe": {
     "desc": "Measures what a host test cannot - syscall cost, timing accuracy, jitter, PIO",
