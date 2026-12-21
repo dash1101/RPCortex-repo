@@ -1,5 +1,5 @@
-# Desc: Nova D1 web control panel — drive the device from a phone over WiFi.
-# File: /Packages/NovaD1/novaweb.py
+# Desc: Phylax D1 web control panel — drive the device from a phone over WiFi.
+# File: /Packages/PhylaxD1/novaweb.py
 #
 # A small async web server (background service, started when WiFi is up) serving a
 # mobile page: device status, one-tap app buttons, and a shell box that runs a
@@ -8,7 +8,7 @@
 # chunk) so it shares one event loop with the GUI + serial shell without blocking.
 #
 # SECURITY: this runs shell commands. It's meant for the OWNER on their OWN LAN.
-# Set Apps.NovaD1_Web_PIN to require a PIN; empty = open (LAN-only, seamless).
+# Set Apps.PhylaxD1_Web_PIN to require a PIN; empty = open (LAN-only, seamless).
 # Commands run synchronously (the OS shell is sync), so a long command briefly
 # pauses the screen — fine for status/quick commands.
 # MicroPython-safe: no f-strings, positional split, .format() only.
@@ -209,7 +209,7 @@ def _run_cmd(cmd):
 
 _PAGE = """<!DOCTYPE html><html><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
-<title>Nova D1</title><style>
+<title>Phylax D1</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#070b16;color:#dbe8ff;font:15px/1.45 -apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:600px;margin:0 auto;padding:14px}
@@ -231,7 +231,7 @@ pre{background:#05080f;border:1px solid #1b2c4a;border-radius:12px;padding:11px;
 .net small{color:#8aa0c4}.net small a{color:#7fd1ff}.muted{color:#8aa0c4;font-size:12px;margin-top:6px}
 .card{background:#0e1830;border:1px solid #21345c;border-radius:12px;padding:12px;font-size:13px;white-space:pre-wrap;color:#b6e6bd;min-height:60px}
 </style></head><body><div class=wrap>
-<div class=hd><span class=bk id=bk onclick=back()>&#8249;</span><b id=ttl>NOVA D1</b><span class=s id=st>...</span></div>
+<div class=hd><span class=bk id=bk onclick=back()>&#8249;</span><b id=ttl>PHYLAX D1</b><span class=s id=st>...</span></div>
 
 <div id=home class=grid>
 <div class=tile onclick="op('sys')"><span class=i>&#9881;</span>System</div>
@@ -250,7 +250,7 @@ pre{background:#05080f;border:1px solid #1b2c4a;border-radius:12px;padding:11px;
 <div id=v_msg class=view>
 <pre id=mb>loading...</pre>
 <div class=row><input id=mt placeholder=message maxlength=120 onkeydown="if(event.key=='Enter')msend()"><button class=b onclick=msend()>Send</button></div>
-<div class=muted>Broadcasts over LoRa to nearby Nova D1s.</div></div>
+<div class=muted>Broadcasts over LoRa to nearby Phylax D1s.</div></div>
 
 <div id=v_wifi class=view>
 <button class=b onclick=scan()>Scan networks</button><div id=nets></div>
@@ -275,20 +275,20 @@ function $(i){return document.getElementById(i)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 var V=['sys','msg','wifi','codes','shell'];
 var T={sys:'System',msg:'Messages',wifi:'WiFi',codes:'Codes',shell:'Shell'};
-function back(){for(var i=0;i<V.length;i++)$('v_'+V[i]).style.display='none';$('home').style.display='grid';$('bk').style.display='none';$('ttl').textContent='NOVA D1'}
+function back(){for(var i=0;i<V.length;i++)$('v_'+V[i]).style.display='none';$('home').style.display='grid';$('bk').style.display='none';$('ttl').textContent='PHYLAX D1'}
 function op(n){$('home').style.display='none';for(var i=0;i<V.length;i++)$('v_'+V[i]).style.display=(V[i]==n?'block':'none');$('bk').style.display='inline';$('ttl').textContent=T[n];if(n=='msg')mload();if(n=='codes')cload();if(n=='sys')sysload()}
 function st(){fetch('/status').then(r=>r.json()).then(j=>{$('st').textContent=j.ip+' . '+(j.free/1024|0)+'KB'}).catch(_=>{})}
 function pin(){if(!P)P=prompt('Device PIN')||'';localStorage.nvpin=P;return P}
 function api(u){return fetch(u+(u.indexOf('?')<0?'?':'&')+'pin='+encodeURIComponent(pin())).then(x=>{if(x.status==403){P='';localStorage.nvpin='';throw 'PIN required'}return x})}
 function r(c){if($('home').style.display!='none')op('sys');$('ao').textContent='running...';api('/cmd?c='+encodeURIComponent(c)).then(x=>x.text()).then(t=>$('ao').textContent=t).catch(e=>$('ao').textContent=e)}
-function sysload(){api('/cmd?c='+encodeURIComponent('novad1 status')).then(x=>x.text()).then(t=>$('sysc').textContent=t).catch(_=>{})}
+function sysload(){api('/cmd?c='+encodeURIComponent('phylaxd1 status')).then(x=>x.text()).then(t=>$('sysc').textContent=t).catch(_=>{})}
 function run(){var c=$('c').value;if(!c)return;$('o').textContent='running...';api('/cmd?c='+encodeURIComponent(c)).then(x=>x.text()).then(t=>$('o').textContent=t).catch(e=>$('o').textContent=e)}
 function mload(){if($('v_msg').style.display=='none')return;api('/msg').then(x=>x.json()).then(l=>{$('mb').textContent=l.map(m=>m.w+': '+m.t).join(String.fromCharCode(10))||'(no messages)'}).catch(_=>{})}
 function msend(){var t=$('mt').value;if(!t)return;$('mt').value='';api('/msgsend?text='+encodeURIComponent(t)).then(_=>setTimeout(mload,300))}
 function scan(){$('nets').innerHTML='';$('nets').appendChild(el('div','muted','scanning...'));api('/wifiscan').then(x=>x.json()).then(l=>{var box=$('nets');box.innerHTML='';if(!l.length){box.appendChild(el('div','muted','none'));return}l.forEach(function(n){var d=el('div','net');var a=el('span',null,n.s);var b=el('small',null,n.r+'dBm'+(n.k?' saved':''));d.appendChild(a);d.appendChild(b);d.onclick=function(){$('ssid').value=n.s};box.appendChild(d)})}).catch(e=>{$('nets').textContent=''+e})}
 function conn(){var s=$('ssid').value;if(!s)return;$('wm').textContent='saving...';api('/wificonnect?ssid='+encodeURIComponent(s)+'&pw='+encodeURIComponent($('pw').value)).then(x=>x.text()).then(t=>$('wm').textContent=t).catch(e=>$('wm').textContent=e)}
 function cload(){if($('v_codes').style.display=='none')return;api('/codes').then(x=>x.json()).then(l=>{var box=$('cl');box.innerHTML='';if(!l.length){box.appendChild(el('div','muted','no codes'));return}l.forEach(function(o){var d=el('div','net');d.appendChild(el('span',null,o.c+'/'+o.n));var sm=el('small');if(o.c=='ir'||o.c=='subghz'||o.c=='lora'){var rn=el('a',null,'run');rn.href='#';rn.onclick=function(){crun(o.c,o.n);return false};sm.appendChild(rn);sm.appendChild(document.createTextNode(' '))}var ra=el('a',null,'rename');ra.href='#';ra.onclick=function(){cren(o.c,o.n);return false};var da=el('a',null,'del');da.href='#';da.onclick=function(){cdel(o.c,o.n);return false};sm.appendChild(ra);sm.appendChild(document.createTextNode(' '));sm.appendChild(da);d.appendChild(sm);box.appendChild(d)})})}
-function crun(c,n){$('um').textContent='running '+n+'...';api('/cmd?c='+encodeURIComponent('novad1 fire '+c+' '+n)).then(x=>x.text()).then(t=>{$('um').textContent=t}).catch(e=>{$('um').textContent=''+e})}
+function crun(c,n){$('um').textContent='running '+n+'...';api('/cmd?c='+encodeURIComponent('phylaxd1 fire '+c+' '+n)).then(x=>x.text()).then(t=>{$('um').textContent=t}).catch(e=>{$('um').textContent=''+e})}
 function cren(c,n){var t=prompt('New name',n);if(!t)return;api('/coderename?cat='+c+'&name='+encodeURIComponent(n)+'&to='+encodeURIComponent(t)).then(_=>cload())}
 function cdel(c,n){if(!confirm('Delete '+n+'?'))return;api('/codedel?cat='+c+'&name='+encodeURIComponent(n)).then(_=>cload())}
 function upl(){var c=$('ucat').value||'ir',n=$('uname').value,b=$('ubody').value;if(!n||!b){$('um').textContent='need name + content';return}fetch('/codeupload?pin='+encodeURIComponent(pin())+'&cat='+encodeURIComponent(c)+'&name='+encodeURIComponent(n),{method:'POST',body:b}).then(x=>x.text()).then(t=>{$('um').textContent=t;$('ubody').value='';cload()}).catch(e=>$('um').textContent=''+e)}
@@ -341,7 +341,7 @@ async def _handle_async(conn):
         method = parts[0]
         path, q = _qs(parts[1])
         if path == '/codeupload' and method == 'POST':
-            pin = _reg('Apps.NovaD1_Web_PIN', '') or _reg('Apps.NovaD1_PIN', '')
+            pin = _reg('Apps.PhylaxD1_Web_PIN', '') or _reg('Apps.PhylaxD1_PIN', '')
             if not pin or q.get('pin', '') != pin:
                 await _asend(stream, '403 Forbidden', 'text/plain', 'PIN required')
                 return
@@ -371,7 +371,7 @@ async def _handle_async(conn):
             await _asend(stream, '200 OK', 'application/json', _status_json())
         elif path in ('/wifiscan', '/wificonnect', '/notify', '/msg', '/msgsend',
                       '/codes', '/coderename', '/codedel'):
-            pin = _reg('Apps.NovaD1_Web_PIN', '') or _reg('Apps.NovaD1_PIN', '')
+            pin = _reg('Apps.PhylaxD1_Web_PIN', '') or _reg('Apps.PhylaxD1_PIN', '')
             if not pin or q.get('pin', '') != pin:
                 await _asend(stream, '403 Forbidden', 'text/plain', 'PIN required')
             elif path == '/codes':
@@ -418,10 +418,10 @@ async def _handle_async(conn):
         elif path == '/cmd':
             # Mandatory PIN: command exec is remote root-ish, so it ALWAYS needs a
             # configured PIN (reuses the UI login PIN if no web-specific one set).
-            pin = _reg('Apps.NovaD1_Web_PIN', '') or _reg('Apps.NovaD1_PIN', '')
+            pin = _reg('Apps.PhylaxD1_Web_PIN', '') or _reg('Apps.PhylaxD1_PIN', '')
             if not pin:
                 await _asend(stream, '403 Forbidden', 'text/plain',
-                             'No PIN set. On the device: reg set Apps.NovaD1_Web_PIN <digits>')
+                             'No PIN set. On the device: reg set Apps.PhylaxD1_Web_PIN <digits>')
             elif q.get('pin', '') != pin:
                 await _asend(stream, '403 Forbidden', 'text/plain', 'PIN required')
             else:
@@ -450,7 +450,7 @@ async def serve():
     import asyncio
     import socket
     try:
-        port = int(_reg('Apps.NovaD1_Web_Port', 80))
+        port = int(_reg('Apps.PhylaxD1_Web_Port', 80))
     except (TypeError, ValueError):
         port = 80
     while True:

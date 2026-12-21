@@ -1,5 +1,5 @@
-# Desc: Nova D1 LF RFID — Flipper Zero .rfid (125 kHz) file format read/write.
-# File: /Packages/NovaD1/novarfid.py
+# Desc: Phylax D1 LF RFID — Flipper Zero .rfid (125 kHz) file format read/write.
+# File: /Packages/PhylaxD1/novarfid.py
 #
 # The .rfid interop layer, matching the .nfc/.sub/.ir set. A Flipper .rfid file is
 # tiny — a key type + the raw data bytes:

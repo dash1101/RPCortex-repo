@@ -1,5 +1,5 @@
-# Desc: Nova D1 stealth / incognito — the wireless kill switch.
-# File: /Packages/NovaD1/novastealth.py
+# Desc: Phylax D1 stealth / incognito — the wireless kill switch.
+# File: /Packages/PhylaxD1/novastealth.py
 #
 # One call takes EVERY radio down — WiFi, BLE, LoRa, sub-GHz, NFC — so the device
 # can't be pinged, tracked, or fingerprinted over any frequency. This is a Nova D
@@ -14,8 +14,8 @@
 
 from novacore import reg as _reg, save_reg as _save_reg
 
-_KEY = 'Apps.NovaD1_Stealth'        # 'on' while incognito
-_MAC_KEY = 'Apps.NovaD1_RandomMAC'  # 'on' -> randomise MACs at bring-up
+_KEY = 'Apps.PhylaxD1_Stealth'        # 'on' while incognito
+_MAC_KEY = 'Apps.PhylaxD1_RandomMAC'  # 'on' -> randomise MACs at bring-up
 
 
 # --------------------------------------------------------------- per-radio kills
@@ -25,7 +25,7 @@ def blocked():
     """True while ANY hard stop is engaged — this package's incognito flag, or the
     OS-wide radio lock (`radio off`).
 
-    Nova D1 radio entry points consult this and refuse. It is a second line of
+    Phylax D1 radio entry points consult this and refuse. It is a second line of
     defence, not the only one: the enforcement that actually matters lives in
     net.py, because a latch only this package checks is a latch the shell can walk
     straight past, which is exactly what happened."""
@@ -174,7 +174,7 @@ def kill_all():
     silenced (a missing or unwired radio is skipped).
 
     The OS-level lock is what makes this stick. Previously this package held its
-    own latch and only Nova D1 code consulted it, so `wifi scan` from the shell
+    own latch and only Phylax D1 code consulted it, so `wifi scan` from the shell
     walked straight past incognito and brought the radio back up — the reported
     "incognito still lets me scan and connect". RPCortex.lock_radios() puts the
     latch underneath net.py, where every caller has to pass it."""
@@ -339,10 +339,10 @@ def leaks():
     out.append(('MAC', rnd, 'randomised' if rnd else 'fixed - identifies you'))
     out.append(('Hostname', rnd,
                 'randomised' if rnd else 'fixed - identifies you'))
-    web = str(_reg('Apps.NovaD1_Web', 'off')).lower() == 'on'
+    web = str(_reg('Apps.PhylaxD1_Web', 'off')).lower() == 'on'
     out.append(('Web panel', not web,
                 'off' if not web else 'serving on the network'))
-    mesh = str(_reg('Apps.NovaD1_Mesh_Beacon', 'off')).lower() == 'on'
+    mesh = str(_reg('Apps.PhylaxD1_Mesh_Beacon', 'off')).lower() == 'on'
     out.append(('LoRa beacon', not mesh,
                 'off' if not mesh else 'announcing this node'))
     # The observer is deliberately NOT listed. It only receives, and a receiver
@@ -395,8 +395,8 @@ def ghost():
     receiver emits nothing. What gets closed is everything that SPEAKS.
     """
     blackout()                              # radios POWERED DOWN + OS-wide lock
-    _save_reg('Apps.NovaD1_Web', 'off')     # stop serving the control panel
-    _save_reg('Apps.NovaD1_Mesh_Beacon', 'off')
+    _save_reg('Apps.PhylaxD1_Web', 'off')     # stop serving the control panel
+    _save_reg('Apps.PhylaxD1_Mesh_Beacon', 'off')
     _save_reg(_MAC_KEY, 'on')               # fresh identity when radios return
     try:
         import novaweb
@@ -413,7 +413,7 @@ def ghost():
 
 
 # ------------------------------------------------------- physical switch (opt)
-# A wired kill switch on Apps.NovaD1_PIN_killsw (active-low with pull-up).
+# A wired kill switch on Apps.PhylaxD1_PIN_killsw (active-low with pull-up).
 # poll_edge() returns True once per press so a UI/background loop can toggle
 # stealth. Inert until the pin is configured.
 _sw_last = 1
@@ -422,7 +422,7 @@ _sw_pin_num = None
 
 
 def switch_pin():
-    v = _reg('Apps.NovaD1_PIN_killsw', '')
+    v = _reg('Apps.PhylaxD1_PIN_killsw', '')
     try:
         return int(v)
     except (TypeError, ValueError):

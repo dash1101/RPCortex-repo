@@ -6,7 +6,7 @@ import re
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_OUT = os.path.join(_HERE, '..', '..', 'packages', 'novad1', 'novafont.py')
+_OUT = os.path.join(_HERE, '..', '..', 'packages', 'phylaxd1', 'novafont.py')
 
 if len(sys.argv) < 2:
     raise SystemExit('usage: genfont.py path/to/font8x8.h')
@@ -33,13 +33,13 @@ for code in range(FIRST,LAST+1):
         data.append(glyphs[code][c])
 print('maxcol',maxcol,'-> ADVANCE',ADV,'  glyphs',LAST-FIRST+1,'  data',len(data))
 L=[]
-L.append('# Desc: Nova D1 shared bitmap font — font8x8 (IBM BIOS 8x8, public domain).')
-L.append('# File: /Packages/NovaD1/novafont.py')
+L.append('# Desc: Phylax D1 shared bitmap font — font8x8 (IBM BIOS 8x8, public domain).')
+L.append('# File: /Packages/PhylaxD1/novafont.py')
 L.append('#')
 L.append('# The classic, battle-tested 8x8 terminal font (dhepper/font8x8, public')
 L.append('# domain), transposed to column-packed 1-bit: each glyph = WIDTH bytes, byte')
 L.append('# = one column, bit (1<<row) = a pixel (row 0 = top). Matches the MONO_VLSB')
-L.append('# canvas so device == PC mock. Regenerate: repo/tools/novad1/genfont.py.')
+L.append('# canvas so device == PC mock. Regenerate: repo/tools/phylaxd1/genfont.py.')
 L.append('')
 L.append('FIRST = 0x%02x'%FIRST)
 L.append('WIDTH = %d'%W)

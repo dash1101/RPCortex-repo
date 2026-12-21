@@ -1,8 +1,8 @@
-# Desc: Nova D1 LoRa payload encryption — AES-128-CBC with a shared passphrase.
-# File: /Packages/NovaD1/novacrypt.py
+# Desc: Phylax D1 LoRa payload encryption — AES-128-CBC with a shared passphrase.
+# File: /Packages/PhylaxD1/novacrypt.py
 #
 # Optional end-to-end encryption for LoRa P2P: set the same passphrase on two D1s
-# (Apps.NovaD1_LoRa_Key) and their messages are AES-encrypted over the air — a node
+# (Apps.PhylaxD1_LoRa_Key) and their messages are AES-encrypted over the air — a node
 # without the key just sees '[encrypted]'. Key = SHA-256(passphrase)[:16]; a random
 # 16-byte IV is prepended per message; PKCS7 padding. Uses the ESP32 hardware AES
 # via cryptolib/ucryptolib (device-only). MicroPython-safe.
@@ -14,12 +14,12 @@ from novacore import reg as _reg
 
 
 def have_key():
-    return bool(_reg('Apps.NovaD1_LoRa_Key', ''))
+    return bool(_reg('Apps.PhylaxD1_LoRa_Key', ''))
 
 
 def _key():
     import hashlib
-    return hashlib.sha256(_reg('Apps.NovaD1_LoRa_Key', '').encode()).digest()[:16]
+    return hashlib.sha256(_reg('Apps.PhylaxD1_LoRa_Key', '').encode()).digest()[:16]
 
 
 def _aes(key, iv):

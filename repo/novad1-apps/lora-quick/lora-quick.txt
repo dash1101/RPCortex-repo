@@ -1,5 +1,5 @@
 title: LoRa Quick
-# One-tap encrypted LoRa messages to your other Nova D1s.
+# One-tap encrypted LoRa messages to your other Phylax D1s.
 Ping = lora ping
 On my way = lora omw
 SOS = lora SOS SOS SOS

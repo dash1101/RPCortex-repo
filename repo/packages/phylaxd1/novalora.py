@@ -1,8 +1,8 @@
-# Desc: Nova D1 SX1276 LoRa driver — init / send / receive (carries mesh packets).
-# File: /Packages/NovaD1/novalora.py
+# Desc: Phylax D1 SX1276 LoRa driver — init / send / receive (carries mesh packets).
+# File: /Packages/PhylaxD1/novalora.py
 #
 # Minimal SX127x LoRa driver for P2P comms (novamesh frames ride on top). Pins +
-# frequency are config-driven (Apps.NovaD1_PIN_sx_*, Apps.NovaD1_LoRa_Freq MHz,
+# frequency are config-driven (Apps.PhylaxD1_PIN_sx_*, Apps.PhylaxD1_LoRa_Freq MHz,
 # default 915). DEVICE-PENDING: register logic follows the SX1276 datasheet but
 # has only been desk-checked — verify on hardware (and you need TWO boards to test
 # actual comms). All radio access is try-excepted by callers. MicroPython-safe.
@@ -43,12 +43,12 @@ _IRQ_CRCERR = 0x20
 from novacore import reg as _reg
 
 
-import novaboard as _board
+import phylaxboard as _board
 
 
 def _pin(key, d=None):
     """Resolve a pin through the board profile. This module's call sites pass the
-    FULL registry key; novaboard.pin() accepts either that or a short name."""
+    FULL registry key; phylaxboard.pin() accepts either that or a short name."""
     return _board.pin(key, d)
 
 
@@ -57,11 +57,11 @@ class LoRa:
         import machine
         self._m = machine
         self.spi = machine.SPI(1, baudrate=2000000, polarity=0, phase=0,
-                               sck=machine.Pin(_pin('Apps.NovaD1_PIN_spi_sck', 12)),
-                               mosi=machine.Pin(_pin('Apps.NovaD1_PIN_spi_mosi', 11)),
-                               miso=machine.Pin(_pin('Apps.NovaD1_PIN_spi_miso', 13)))
-        self.cs = machine.Pin(_pin('Apps.NovaD1_PIN_sx_cs', 21), machine.Pin.OUT, value=1)
-        rstn = _pin('Apps.NovaD1_PIN_sx_rst', 47)
+                               sck=machine.Pin(_pin('Apps.PhylaxD1_PIN_spi_sck', 12)),
+                               mosi=machine.Pin(_pin('Apps.PhylaxD1_PIN_spi_mosi', 11)),
+                               miso=machine.Pin(_pin('Apps.PhylaxD1_PIN_spi_miso', 13)))
+        self.cs = machine.Pin(_pin('Apps.PhylaxD1_PIN_sx_cs', 21), machine.Pin.OUT, value=1)
+        rstn = _pin('Apps.PhylaxD1_PIN_sx_rst', 47)
         self.rst = machine.Pin(rstn, machine.Pin.OUT, value=1) if rstn >= 0 else None
         self._rx_armed = False
 
@@ -92,7 +92,7 @@ class LoRa:
         self._w(_OPMODE, _LORA | _SLEEP); utime.sleep_ms(10)
         # frequency
         try:
-            mhz = float(_reg('Apps.NovaD1_LoRa_Freq', '915'))
+            mhz = float(_reg('Apps.PhylaxD1_LoRa_Freq', '915'))
         except (TypeError, ValueError):
             mhz = 915.0
         frf = int(mhz * 1000000 / 61.03515625)

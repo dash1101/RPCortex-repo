@@ -1,10 +1,10 @@
-# Desc: Nova D1 power — battery %, USB-power detect, low-battery flag, CPU clock.
-# File: /Packages/NovaD1/novapower.py
+# Desc: Phylax D1 power — battery %, USB-power detect, low-battery flag, CPU clock.
+# File: /Packages/PhylaxD1/novapower.py
 #
 # Reads ONLY when the relevant pin is configured, so an unwired/floating ADC can
 # never produce a lying battery icon or a spurious low-power popup:
-#   Apps.NovaD1_PIN_battery -> ADC pin through a divider (Apps.NovaD1_BattDiv, def 2.0)
-#   Apps.NovaD1_PIN_vbus    -> a VBUS-sense GPIO (high = on USB).  No pin = unknown.
+#   Apps.PhylaxD1_PIN_battery -> ADC pin through a divider (Apps.PhylaxD1_BattDiv, def 2.0)
+#   Apps.PhylaxD1_PIN_vbus    -> a VBUS-sense GPIO (high = on USB).  No pin = unknown.
 # A reading outside 2.5..4.6 V is treated as 'no battery' (floating input). Cached
 # ~5s so the status bar doesn't hammer the ADC every frame. MicroPython-safe.
 
@@ -13,14 +13,14 @@ _EMPTY = {'have': False, 'pct': 0, 'volts': 0.0, 'usb': None, 'low': False}
 
 
 from novacore import reg as _reg
-import novaboard as _board
+import phylaxboard as _board
 
 
 def _pin(name, d=None):
-    """Resolve a pin through the board profile (see novaboard). With no default
+    """Resolve a pin through the board profile (see phylaxboard). With no default
     this returns None for an unconfigured pin, which is what the guard below
-    relies on — novaboard keeps 'battery' and 'vbus' out of every board profile
-    (novaboard.OPT_IN) precisely so they stay unset until the user wires them."""
+    relies on — phylaxboard keeps 'battery' and 'vbus' out of every board profile
+    (phylaxboard.OPT_IN) precisely so they stay unset until the user wires them."""
     return _board.pin(name, d)
 
 
@@ -30,7 +30,7 @@ _pinnum = _pin       # the call sites below pass a full registry key; both work
 def _read_raw():
     d = dict(_EMPTY)
     import machine
-    bp = _pinnum('Apps.NovaD1_PIN_battery')
+    bp = _pinnum('Apps.PhylaxD1_PIN_battery')
     if bp is not None:
         try:
             adc = machine.ADC(machine.Pin(bp))
@@ -43,7 +43,7 @@ def _read_raw():
                 raw += adc.read_u16()
             v = (raw / 8) / 65535 * 3.3
             try:
-                div = float(_reg('Apps.NovaD1_BattDiv', '2.0'))
+                div = float(_reg('Apps.PhylaxD1_BattDiv', '2.0'))
             except (TypeError, ValueError):
                 div = 2.0
             volts = v * div
@@ -53,7 +53,7 @@ def _read_raw():
                 d['pct'] = int(max(0, min(100, (volts - 3.3) / (4.2 - 3.3) * 100)))
         except Exception:
             pass
-    vp = _pinnum('Apps.NovaD1_PIN_vbus')
+    vp = _pinnum('Apps.PhylaxD1_PIN_vbus')
     if vp is not None:
         try:
             d['usb'] = bool(machine.Pin(vp, machine.Pin.IN).value())
@@ -68,7 +68,7 @@ def _read_raw():
         except Exception:
             d['usb'] = None
     try:
-        low_th = int(_reg('Apps.NovaD1_LowPct', '15'))
+        low_th = int(_reg('Apps.PhylaxD1_LowPct', '15'))
     except (TypeError, ValueError):
         low_th = 15
     d['low'] = d['have'] and d['pct'] < low_th and (d['usb'] is not True)

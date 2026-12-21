@@ -3,7 +3,8 @@
 Getting a Phylax D1 from "boards on the desk" to "UI on the screen". Everything here
 is a shell command on the device — you never need to edit the registry by hand.
 
-`d1` and `novad1` are the same command; `d1` is used below.
+`d1` and `phylaxd1` are the same command; `d1` is used below. `novad1`, the name
+from before Phylax D1, runs the same commands too.
 
 ---
 
@@ -13,8 +14,16 @@ Phylax D1 is an RPCortex package. From the device shell:
 
 ```
 pkg update
-pkg install NovaD1
+pkg install PhylaxD1
 ```
+
+**Coming from Nova D1.** The package was called NovaD1 until 0.88.0. `pkg update` then
+`pkg upgrade` replaces it with PhylaxD1 (the index keeps a NovaD1 entry that points
+at the new package), and so does the old `novad1 selfupdate`. Nothing has to be set
+up again: the first run copies every `Apps.NovaD1_*` setting to `Apps.PhylaxD1_*`
+(the old keys stay where they are), removes a NovaD1 folder left beside the new one,
+and keeps using the same data under `/Vela/nova` and `/sd/nova`, so saved `.ir`,
+`.sub` and `.nfc` files, scripts and wardrive logs are where they were.
 
 ## 2. Tell it what hardware you have
 
@@ -101,7 +110,7 @@ UI: **System Check**, or Settings → module tests.
 d1 setup
 ```
 
-This enables headless boot (the device boots straight into the Nova UI as your user)
+This enables headless boot (the device boots straight into the Phylax UI as your user)
 and registers the GUI as a background service, so the serial shell stays usable. It
 finishes by printing the board, panel, I2C pins and what answered on the bus — read
 that before rebooting, since it's where a wrong board or panel shows up.
@@ -119,7 +128,7 @@ d1 gui --bg              # background service, shell stays free
 
 ```
 d1 status                # board, pins, overrides, what was detected
-d1 logs                  # the Nova event log
+d1 logs                  # the Phylax event log
 d1 perf                  # frame timing
 ```
 
@@ -132,7 +141,7 @@ and would report a confident, wrong battery level.
 
 ```
 d1 pins set battery 1    # an ADC-capable pin
-reg set Apps.NovaD1_BattDiv 2.0    # your divider ratio
+reg set Apps.PhylaxD1_BattDiv 2.0    # your divider ratio
 ```
 
 **USB-power detect.** `d1 pins set vbus <pin>`.
@@ -147,7 +156,7 @@ d1 web on
 
 ```
 autonomy off
-service remove novad1 gui --bg
+service remove novagui --bg
 ```
 
 ---
@@ -180,7 +189,7 @@ compare the `override` rows against how the device is actually wired.
 
 | What | Where |
 |---|---|
-| Board profiles, pin resolution | `novaboard.py` |
+| Board profiles, pin resolution | `phylaxboard.py` |
 | Display backends | `display.py` |
 | Wiring reference (ESP32-S3) | `docs/novad1-wiring.md`, in the NovaLabs repository |
 | Module layering + invariants | `ARCHITECTURE.md` |

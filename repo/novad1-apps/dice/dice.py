@@ -1,4 +1,4 @@
-# Dice — a kind:py Nova D1 app. SELECT rolls, BACK exits.
+# Dice — a kind:py Phylax D1 app. SELECT rolls, BACK exits.
 #
 # A full Nova-UI app (not a button grid): it defines a Screen and an app() factory.
 # It binds ONLY to the stable Nova surface that the loader injects — `ui` (novaui:

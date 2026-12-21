@@ -1,5 +1,5 @@
-# Desc: Nova D1 UI leaf — the stable app-facing surface (Screen base + layout + helpers).
-# File: /Packages/NovaD1/novaui.py
+# Desc: Phylax D1 UI leaf — the stable app-facing surface (Screen base + layout + helpers).
+# File: /Packages/PhylaxD1/novaui.py
 #
 # The LEAF of the UI layer: the Screen protocol, the font-derived layout tokens, and the
 # shared draw helpers every screen (and every installed kind:py app) builds on. It

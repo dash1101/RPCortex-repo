@@ -1,5 +1,5 @@
-# Desc: Nova D1 background jobs — run slow work on the shared loop, not in tick().
-# File: /Packages/NovaD1/novajob.py
+# Desc: Phylax D1 background jobs — run slow work on the shared loop, not in tick().
+# File: /Packages/PhylaxD1/novajob.py
 #
 # A leaf (L0): imports nothing from the package. MicroPython-safe: no f-strings.
 #

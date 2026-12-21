@@ -1,5 +1,5 @@
-# Desc: Nova D1 event log — small capped log on flash (works without an SD card).
-# File: /Packages/NovaD1/novalog.py
+# Desc: Phylax D1 event log — small capped log on flash (works without an SD card).
+# File: /Packages/PhylaxD1/novalog.py
 #
 # Logs EVENTS, not noise (boot, checks, crashes, errors, test results) — never
 # per-frame, since each flash write is ~10ms on LittleFS and would stutter the

@@ -1,5 +1,5 @@
-# Desc: Nova D1 UI framework — status bar, rotating shelf, screens, render loop.
-# File: /Packages/NovaD1/novagui.py
+# Desc: Phylax D1 UI framework — status bar, rotating shelf, screens, render loop.
+# File: /Packages/PhylaxD1/novagui.py
 #
 # Modular UI for the 128x64 OLED. Draws via novacanvas (so device == PC mock).
 # The runner owns a screen STACK + the always-on status bar (WiFi / battery /
@@ -70,12 +70,12 @@ def lock_is_set():
     the whole system-screens module in at the first tick and undone the point of
     deferring it. The lock SCREEN still comes from there — that only loads when
     something actually locks."""
-    kind = str(_reg('Apps.NovaD1_Lock_Kind', 'pin')).lower()
+    kind = str(_reg('Apps.PhylaxD1_Lock_Kind', 'pin')).lower()
     if kind == 'none':
         return False
     if kind == 'password':
-        return bool(_reg('Apps.NovaD1_Pass', ''))
-    return bool(_reg('Apps.NovaD1_PIN', ''))
+        return bool(_reg('Apps.PhylaxD1_Pass', ''))
+    return bool(_reg('Apps.PhylaxD1_PIN', ''))
 
 
 
@@ -120,9 +120,9 @@ def perf_stats():
          # screen-timeout diagnostics: discriminate idle-never-crosses vs
          # contrast-not-dark vs a stale/0 timer setting shadowing the default.
          'level': ui._level, 'idle_s': idle_s,
-         'dim_s': _int_reg('Apps.NovaD1_DimSec', 15),
-         'off_s': _int_reg('Apps.NovaD1_OffSec', 60),
-         'lock_s': _int_reg('Apps.NovaD1_LockSec', 5)}
+         'dim_s': _int_reg('Apps.PhylaxD1_DimSec', 15),
+         'off_s': _int_reg('Apps.PhylaxD1_OffSec', 60),
+         'lock_s': _int_reg('Apps.PhylaxD1_LockSec', 5)}
     ui._render_max = 0                           # reset the peak each read
     return d
 
@@ -151,8 +151,8 @@ def _apply_stealth(val):
 
 def _apply_web(val):
     try:
-        import novad1
-        novad1.set_web(val == 'on')
+        import phylaxd1
+        phylaxd1.set_web(val == 'on')
     except Exception:
         pass
 
@@ -300,7 +300,7 @@ def draw_status_bar(c, state):
     if state.get('saving'):                 # SD backup in progress -> save icon
         x -= 9
         _disk(c, x, 1)
-    title = state.get('title', 'Nova D1')
+    title = state.get('title', 'Phylax D1')
     # A '?' after the title marks a screen whose controls are documented, so the
     # hints can come off the body without becoming undiscoverable. One glyph, in
     # the bar that is already there, instead of a row out of six.
@@ -610,7 +610,7 @@ class ManageAppsScreen(Screen):
     """Manage the home apps. Not grabbed: SELECT toggles an app on/off. HOME grabs the
     app to EDIT it — then turn to reorder, SELECT cycles which folder it lives in
     (Wireless/Sensors/Tools/System, or back to its default), HOME drops it. Order +
-    enabled set persist to Apps.NovaD1_Home; folder reassignments to Apps.NovaD1_AppCats."""
+    enabled set persist to Apps.PhylaxD1_Home; folder reassignments to Apps.PhylaxD1_AppCats."""
     def __init__(self, all_apps, enabled):
         self.title = 'Manage Apps'
         self._label = {}
@@ -627,7 +627,7 @@ class ManageAppsScreen(Screen):
         self._moving = False
 
     def _save(self):
-        _save_reg('Apps.NovaD1_Home', ','.join(k for k in self._order if k in self._on))
+        _save_reg('Apps.PhylaxD1_Home', ','.join(k for k in self._order if k in self._on))
         _mark_home_dirty()
 
     def draw(self, c):
@@ -717,7 +717,7 @@ class DisplayScreen(Screen):
     def __init__(self):
         self.title = 'Display'
         try:
-            raw = int(_reg('Apps.NovaD1_Contrast', 255))
+            raw = int(_reg('Apps.PhylaxD1_Contrast', 255))
         except Exception:
             raw = 255
         self.pct = max(0, min(100, round(raw * 100 / 255 / 10) * 10))
@@ -747,13 +747,13 @@ class DisplayScreen(Screen):
         elif e == ev.ROT_CCW:
             self.pct = max(10, self.pct - 10); self._apply()
         elif e in (ev.BACK, ev.HOME):
-            _save_reg('Apps.NovaD1_Contrast', str(self._raw()))
+            _save_reg('Apps.PhylaxD1_Contrast', str(self._raw()))
             return e
         return None
 
 
 class SplashScreen(Screen):
-    """Animated RPCortex / Nova D1 boot reveal. Auto-advances; any key skips."""
+    """Animated RPCortex / Phylax D1 boot reveal. Auto-advances; any key skips."""
     fullscreen = True
     # Short on purpose: the splash is the first thing between power-on and a usable
     # UI, so it must read as snappy. It plays in FULL (the opening frame is no
@@ -761,7 +761,7 @@ class SplashScreen(Screen):
     DUR = 850
 
     def __init__(self):
-        self.title = 'Nova D1'
+        self.title = 'Phylax D1'
         self.t = 0.0
         self.next = None
         self._first = True
@@ -1170,10 +1170,10 @@ class NovaUI:
         d = self.display
         try:
             if level == 0:
-                d.contrast(int(_reg('Apps.NovaD1_Contrast', 255)))
+                d.contrast(int(_reg('Apps.PhylaxD1_Contrast', 255)))
                 d.invalidate()                   # force a full redraw next frame
             elif level == 1:
-                full = int(_reg('Apps.NovaD1_Contrast', 255))
+                full = int(_reg('Apps.PhylaxD1_Contrast', 255))
                 d.contrast(full // 6 if full // 6 > 0 else 1)
             else:
                 # contrast(0) on an SH1106 is dim, NOT off — lit pixels stay faintly
@@ -1351,9 +1351,9 @@ class NovaUI:
         # (OffSec+LockSec, only if a PIN is set). 0 disables a tier. All via
         # contrast, never power-off, so it's always recoverable.
         idle = now - self._idle_t0
-        dim_s = _int_reg('Apps.NovaD1_DimSec', 15)
-        off_s = _int_reg('Apps.NovaD1_OffSec', 60)
-        lock_s = _int_reg('Apps.NovaD1_LockSec', 5)
+        dim_s = _int_reg('Apps.PhylaxD1_DimSec', 15)
+        off_s = _int_reg('Apps.PhylaxD1_OffSec', 60)
+        lock_s = _int_reg('Apps.PhylaxD1_LockSec', 5)
         if self._sleep_mode:
             # A deliberate sleep outranks the idle timers entirely. It used to be
             # just another call to _set_level(2), which this block then undid on
@@ -1817,7 +1817,7 @@ def _power_menu():
         ('Controls', _controls_for_current),
         ('Lock', _power_lock),
         ('Incognito', StealthSplashScreen),
-        ('Reload', lambda: CommandScreen('Reload', 'novad1 refresh')),
+        ('Reload', lambda: CommandScreen('Reload', 'phylaxd1 refresh')),
         ('Reboot', RebootScreen),
         ('Shutdown', ShutdownScreen),
         ('Deep Sleep', DeepSleepScreen),
@@ -1859,7 +1859,7 @@ def _shell_app():
 
 
 def _update_status():
-    """What's installed right now — OS build and the Nova D1 package version."""
+    """What's installed right now — OS build and the Phylax D1 package version."""
     lines = []
     try:
         import RPCortex as _R
@@ -1873,13 +1873,13 @@ def _update_status():
     except Exception:
         pass
     try:
-        with open('/Packages/NovaD1/package.cfg') as f:
+        with open('/Packages/PhylaxD1/package.cfg') as f:
             for ln in f.read().split('\n'):
                 if ln.startswith('pkg.ver'):
-                    lines.append('Nova D1  ' + ln.split(':', 1)[1].strip())
+                    lines.append('Phylax D1  ' + ln.split(':', 1)[1].strip())
                     break
     except Exception:
-        lines.append('Nova D1  ?')
+        lines.append('Phylax D1  ?')
     return TextScreen('Installed', lines)
 
 
@@ -1906,7 +1906,7 @@ def _os_manifest_url():
             + ('latest-dev.json' if choice == 'beta' else 'latest.json'))
 
 
-def _pkg_version(name='NovaD1'):
+def _pkg_version(name='PhylaxD1'):
     try:
         with open('/Packages/' + name + '/package.cfg') as f:
             for ln in f.read().split('\n'):
@@ -1999,7 +1999,7 @@ async def _afetch_json(url, tmp=None):
             pass
 
 
-_PKG_UPDATE_CMD = 'novad1 selfupdate -y'
+_PKG_UPDATE_CMD = 'phylaxd1 selfupdate -y'
 
 
 def _fail_reason(exc, which):
@@ -2191,11 +2191,17 @@ class UpdatesScreen(Screen):
             idx = await _afetch_json(
                 'https://raw.githubusercontent.com/dash1101/RPCortex-repo'
                 '/main/repo/index.json?t=' + str(_cache_bust()))
+            # PhylaxD1, else NovaD1: the old name stays in the index as a
+            # redirect to the same archive.
+            ent = None
             for p in idx.get('packages', ()):
-                if p.get('name') == 'NovaD1':
-                    if _newer(p.get('ver'), _pkg_version()):
-                        self.pkg_new = p.get('ver')
+                if p.get('name') == 'PhylaxD1':
+                    ent = p
                     break
+                if p.get('name') == 'NovaD1' and ent is None:
+                    ent = p
+            if ent is not None and _newer(ent.get('ver'), _pkg_version()):
+                self.pkg_new = ent.get('ver')
         except Exception as e:
             if not self.err:
                 self.err = _fail_reason(e, 'App')
@@ -2316,7 +2322,7 @@ class UpdatesScreen(Screen):
         return None
 
 def _updates_menu():
-    """Updates, split by what is actually being updated — the OS and the Nova D1
+    """Updates, split by what is actually being updated — the OS and the Phylax D1
     app suite are separate things on separate channels. Both run through safeboot
     so the download gets a full heap, and -y so nothing waits on a keyboard that
     the panel doesn't have."""
@@ -2324,7 +2330,7 @@ def _updates_menu():
         ('Installed', _update_status),
         ('Check for updates', lambda: CommandScreen('Check', 'update check')),
         ('Update RPCortex OS', lambda: CommandScreen('OS', 'safeboot update online -y')),
-        ('Update Nova D1 app', lambda: CommandScreen('Nova D1', 'safeboot pkg upgrade -y')),
+        ('Update Phylax D1 app', lambda: CommandScreen('Phylax D1', 'safeboot pkg upgrade -y')),
         ('Update channel', lambda: CommandScreen('Channel', 'update channel')),
     ])
 
@@ -2336,10 +2342,10 @@ def _troubleshoot_menu():
         ('Reconnect WiFi', lambda: CommandScreen('WiFi', 'wifi autoconnect')),
         ('WiFi status', lambda: CommandScreen('WiFi', 'wifi status')),
         ('Blink display', _blink_display),
-        ('Reload pins', lambda: CommandScreen('Reload', 'novad1 refresh')),
-        ('Restart GUI', lambda: CommandScreen('GUI', 'novad1 service restart')),
+        ('Reload pins', lambda: CommandScreen('Reload', 'phylaxd1 refresh')),
+        ('Restart GUI', lambda: CommandScreen('GUI', 'phylaxd1 service restart')),
         ('Free memory', lambda: CommandScreen('Free RAM', 'defrag')),
-        ('I2C scan', lambda: CommandScreen('I2C', 'novad1 scan')),
+        ('I2C scan', lambda: CommandScreen('I2C', 'phylaxd1 scan')),
         ('Reboot device', RebootScreen),
     ])
 
@@ -2350,16 +2356,16 @@ def _commands_menu():
     shell — this is for status + quick actions, moving the GUI toward TUI parity."""
     return Menu('Commands', [
         ('System info', lambda: CommandScreen('sysinfo', 'sysinfo')),
-        ('Nova status', lambda: CommandScreen('status', 'novad1 status')),
+        ('D1 status', lambda: CommandScreen('status', 'phylaxd1 status')),
         ('Memory', lambda: CommandScreen('meminfo', 'meminfo')),
         ('Contiguous RAM', lambda: CommandScreen('defrag', 'defrag')),
-        ('Web panel info', lambda: CommandScreen('web', 'novad1 web')),
+        ('Web panel info', lambda: CommandScreen('web', 'phylaxd1 web')),
         ('Storage', lambda: CommandScreen('df', 'df')),
         ('Uptime', lambda: CommandScreen('uptime', 'uptime')),
-        ('Pins', lambda: CommandScreen('pins', 'novad1 pins')),
+        ('Pins', lambda: CommandScreen('pins', 'phylaxd1 pins')),
         ('WiFi status', lambda: CommandScreen('wifi', 'wifi status')),
-        ('Incognito status', lambda: CommandScreen('stealth', 'novad1 incognito status')),
-        ('Nova logs', _logs_screen),
+        ('Incognito status', lambda: CommandScreen('stealth', 'phylaxd1 incognito status')),
+        ('D1 logs', _logs_screen),
     ])
 
 
@@ -2369,15 +2375,15 @@ def _logs_screen():
         lines = novalog.tail(40)
     except Exception:
         lines = []
-    return TextScreen('Nova Logs', lines or ['(no log yet)'])
+    return TextScreen('D1 Logs', lines or ['(no log yet)'])
 
 
 def _scripts_screen():
     # Lists scripts from the Nova store (SD if mounted, else flash). Running them
     # comes with the scripting feature; for now it's a browsable list.
     try:
-        import novad1
-        path = novad1.scripts_dir()
+        import phylaxd1
+        path = phylaxd1.scripts_dir()
         import uos
         files = [f for f in uos.listdir(path)]
     except Exception:
@@ -2421,10 +2427,10 @@ _CAT_OVERRIDE = {}   # user reassignments (persisted): key -> Category
 
 
 def _load_cat_overrides():
-    """Load user category reassignments from Apps.NovaD1_AppCats ('key:Cat,key2:Cat2').
+    """Load user category reassignments from Apps.PhylaxD1_AppCats ('key:Cat,key2:Cat2').
     Called once per home build so a reassigned app lands in the chosen folder."""
     _CAT_OVERRIDE.clear()
-    raw = _reg('Apps.NovaD1_AppCats', '') or ''
+    raw = _reg('Apps.PhylaxD1_AppCats', '') or ''
     for part in raw.split(','):
         if ':' in part:
             k, c = part.split(':', 1)
@@ -2436,7 +2442,7 @@ def _load_cat_overrides():
 
 
 def _save_cat_overrides():
-    _save_reg('Apps.NovaD1_AppCats',
+    _save_reg('Apps.PhylaxD1_AppCats',
               ','.join('{}:{}'.format(k, c) for k, c in _CAT_OVERRIDE.items()))
 
 
@@ -2702,8 +2708,8 @@ def make_boot_stack(home):
 
 
 def _home_keys():
-    """Enabled home apps in order. Registry csv 'Apps.NovaD1_Home'; default all."""
-    raw = _reg('Apps.NovaD1_Home')
+    """Enabled home apps in order. Registry csv 'Apps.PhylaxD1_Home'; default all."""
+    raw = _reg('Apps.PhylaxD1_Home')
     if not raw:
         return None
     keys = [k.strip() for k in raw.split(',') if k.strip()]
@@ -2735,7 +2741,7 @@ def _run_capture(cmd):
     buffer again — each re-running the command if the previous one came back
     empty. Every command that legitimately prints nothing was therefore executed
     two or three times, and among the things this screen runs are `update online`,
-    `pkg upgrade` and `novad1 refresh`. The StringIO route never worked anyway:
+    `pkg upgrade` and `phylaxd1 refresh`. The StringIO route never worked anyway:
     reassigning sys.stdout does not reliably redirect output on MicroPython, which
     is why the chain existed at all.
 
@@ -2789,7 +2795,7 @@ def _silent_result(cmd):
             import gc
             gc.collect()
             return ['Memory freed', '{} KB free'.format(gc.mem_free() // 1024)]
-        if c.startswith('novad1 refresh') or c.startswith('novad1 service'):
+        if c.startswith('phylaxd1 refresh') or c.startswith('phylaxd1 service'):
             return ['GUI service', 'restarted']
         if c.startswith('update check') or c.startswith('update'):
             # 'update check' prints nothing when already current — say so, and show
@@ -2931,7 +2937,7 @@ def _lock_editor():
     instead of a Set-PIN row and a Set-password row, only one of which ever
     applies. With the type on 'none' there is no code to change, so the row says
     so rather than opening an editor whose result would be ignored."""
-    kind = str(_reg('Apps.NovaD1_Lock_Kind', 'pin')).lower()
+    kind = str(_reg('Apps.PhylaxD1_Lock_Kind', 'pin')).lower()
     if kind == 'none':
         return TextScreen('Lock', ['Lock type is None.',
                                    'Set it to PIN or Password to choose a code.'])
@@ -2947,12 +2953,12 @@ def _mk_group(title, fn):
 def _rows_display():
     return [
         ('push', 'Brightness', DisplayScreen),
-        ('cycle', 'Dim After', 'Apps.NovaD1_DimSec', ['0', '5', '15', '30', '60'],
+        ('cycle', 'Dim After', 'Apps.PhylaxD1_DimSec', ['0', '5', '15', '30', '60'],
          '15', None),
-        ('cycle', 'Screen Off', 'Apps.NovaD1_OffSec', ['0', '30', '60', '120', '300'],
+        ('cycle', 'Screen Off', 'Apps.PhylaxD1_OffSec', ['0', '30', '60', '120', '300'],
          '60', None),
-        ('cycle', 'Invert', 'Apps.NovaD1_Invert', ['off', 'on'], 'off', _apply_invert),
-        ('cycle', 'Panel', 'Apps.NovaD1_Display', ['sh1106', 'ssd1306', 'ssd1309'],
+        ('cycle', 'Invert', 'Apps.PhylaxD1_Invert', ['off', 'on'], 'off', _apply_invert),
+        ('cycle', 'Panel', 'Apps.PhylaxD1_Display', ['sh1106', 'ssd1306', 'ssd1309'],
          'sh1106', None),
     ]
 
@@ -2961,12 +2967,12 @@ def _rows_home():
     all_for_cfg = [(k, l) for k, l, _f in _all_apps() if not k.startswith('script_')]
     cur = _home_keys() or [k for k, _l in all_for_cfg]
     return [
-        ('cycle', 'Layout', 'Apps.NovaD1_HomeStyle', ['folders', 'gallery', 'menu'],
+        ('cycle', 'Layout', 'Apps.PhylaxD1_HomeStyle', ['folders', 'gallery', 'menu'],
          'folders', None),
         ('push', 'Manage Apps', lambda: ManageAppsScreen(all_for_cfg, cur)),
-        ('cycle', 'Chime', 'Apps.NovaD1_Chime', ['on', 'off'], 'on', None),
-        ('cycle', 'Notify', 'Apps.NovaD1_Notify', ['on', 'off'], 'on', None),
-        ('cycle', 'Alert LED', 'Apps.NovaD1_Notify_LED', ['on', 'off'], 'on', None),
+        ('cycle', 'Chime', 'Apps.PhylaxD1_Chime', ['on', 'off'], 'on', None),
+        ('cycle', 'Notify', 'Apps.PhylaxD1_Notify', ['on', 'off'], 'on', None),
+        ('cycle', 'Alert LED', 'Apps.PhylaxD1_Notify_LED', ['on', 'off'], 'on', None),
     ]
 
 
@@ -2975,11 +2981,11 @@ def _rows_radar():
     only mean anything while you are looking at Radar, and a setting is easiest
     to find next to the thing it changes."""
     return [
-        ('cycle', 'Observer', 'Apps.NovaD1_Watch', ['off', 'on'], 'off', None),
-        ('cycle', 'Scan every', 'Apps.NovaD1_Watch_Period',
+        ('cycle', 'Observer', 'Apps.PhylaxD1_Watch', ['off', 'on'], 'off', None),
+        ('cycle', 'Scan every', 'Apps.PhylaxD1_Watch_Period',
          ['4000', '8000', '20000', '60000'], '8000', None),
-        ('cycle', 'Tell me', 'Apps.NovaD1_Watch_Notify', ['on', 'off'], 'on', None),
-        ('cycle', 'New devices', 'Apps.NovaD1_Watch_New', ['off', 'on'], 'off', None),
+        ('cycle', 'Tell me', 'Apps.PhylaxD1_Watch_Notify', ['on', 'off'], 'on', None),
+        ('cycle', 'New devices', 'Apps.PhylaxD1_Watch_New', ['off', 'on'], 'off', None),
         ('push', 'Presence', _presence_app),
     ]
 
@@ -2987,12 +2993,12 @@ def _rows_radar():
 def _rows_network():
     return [
         ('push', 'WiFi', WiFiScreen),
-        ('cycle', 'LoRa radio', 'Apps.NovaD1_LoRa', ['off', 'on'], 'off', None),
-        ('cycle', 'LoRa MHz', 'Apps.NovaD1_LoRa_Freq', ['433', '868', '915'], '915',
+        ('cycle', 'LoRa radio', 'Apps.PhylaxD1_LoRa', ['off', 'on'], 'off', None),
+        ('cycle', 'LoRa MHz', 'Apps.PhylaxD1_LoRa_Freq', ['433', '868', '915'], '915',
          None),
         ('cycle', 'NTP Boot', 'Apps.NTP_On_Boot', ['false', 'true'], 'false', None),
         ('action', 'Sync Clock', 'ntp sync'),
-        ('cycle', 'Web Panel', 'Apps.NovaD1_Web', ['off', 'on'], 'off', _apply_web),
+        ('cycle', 'Web Panel', 'Apps.PhylaxD1_Web', ['off', 'on'], 'off', _apply_web),
     ]
 
 
@@ -3044,7 +3050,7 @@ def _lock_status():
     matters."""
     if not lock_is_set():
         return 'None'
-    return ('Password' if str(_reg('Apps.NovaD1_Lock_Kind', 'pin')).lower()
+    return ('Password' if str(_reg('Apps.PhylaxD1_Lock_Kind', 'pin')).lower()
             == 'password' else 'PIN')
 
 
@@ -3059,7 +3065,7 @@ def _apply_lock_kind(nv):
     unlocked."""
     if str(nv).lower() != 'none':
         return
-    for key in ('Apps.NovaD1_PIN', 'Apps.NovaD1_Pass'):
+    for key in ('Apps.PhylaxD1_PIN', 'Apps.PhylaxD1_Pass'):
         try:
             _save_reg(key, '')
         except Exception:
@@ -3069,10 +3075,10 @@ def _apply_lock_kind(nv):
 def _rows_security():
     return [
         ('info', 'Lock', _lock_status),
-        ('cycle', 'Lock type', 'Apps.NovaD1_Lock_Kind', ['pin', 'password', 'none'],
+        ('cycle', 'Lock type', 'Apps.PhylaxD1_Lock_Kind', ['pin', 'password', 'none'],
          'pin', _apply_lock_kind),
         ('push', 'Change code', _lock_editor),
-        ('cycle', 'Auto-Lock', 'Apps.NovaD1_LockSec', ['0', '5', '15', '30', '60'],
+        ('cycle', 'Auto-Lock', 'Apps.PhylaxD1_LockSec', ['0', '5', '15', '30', '60'],
          '5', None),
         ('push', 'Privacy', _mk_group('Privacy', _rows_privacy)),
     ]
@@ -3082,9 +3088,9 @@ def _rows_privacy():
     """Radio identity, kept apart from the device lock. They are different
     questions: one is who can pick this up, the other is who can recognise it."""
     return [
-        ('cycle', 'Incognito', 'Apps.NovaD1_Stealth', ['off', 'on'], 'off',
+        ('cycle', 'Incognito', 'Apps.PhylaxD1_Stealth', ['off', 'on'], 'off',
          _apply_stealth),
-        ('cycle', 'Random ID', 'Apps.NovaD1_RandomMAC', ['on', 'off'], 'on', None),
+        ('cycle', 'Random ID', 'Apps.PhylaxD1_RandomMAC', ['on', 'off'], 'on', None),
         ('push', 'What leaks', PrivacyScreen),
     ]
 
@@ -3351,7 +3357,7 @@ class SettingsScreen(Screen):
             nv = vals[(i + 1) % len(vals)]
             if r[2] is not None:
                 _save_reg(r[2], nv)
-            if r[2] == 'Apps.NovaD1_HomeStyle':
+            if r[2] == 'Apps.PhylaxD1_HomeStyle':
                 _mark_home_dirty()         # gallery<->menu applies live
             if r[5]:
                 try:
@@ -3369,8 +3375,8 @@ def _settings_menu():
 
 def build_home(modules=None, style=None):
     """Home = an icon per enabled app + Settings. `modules` (key->present) greys
-    out auto-undetected ones; homepage config (Apps.NovaD1_Home) picks/orders;
-    Apps.NovaD1_HomeStyle = 'gallery' (default) | 'menu' picks the layout."""
+    out auto-undetected ones; homepage config (Apps.PhylaxD1_Home) picks/orders;
+    Apps.PhylaxD1_HomeStyle = 'gallery' (default) | 'menu' picks the layout."""
     modules = modules or {}
     apps = _all_apps()                       # (key, label, factory) triples
     _load_cat_overrides()                    # user reassignments -> _app_category
@@ -3391,18 +3397,18 @@ def build_home(modules=None, style=None):
     # grouped SettingsScreen still exists and is still what each group opens — this
     # only removes the extra menu level that sat in front of them.
     if style is None:
-        style = _reg('Apps.NovaD1_HomeStyle', 'folders')
+        style = _reg('Apps.PhylaxD1_HomeStyle', 'folders')
     if style == 'menu':
-        return Menu('Nova D1', [(l, f) for _k, l, f in triples])
+        return Menu('Phylax D1', [(l, f) for _k, l, f in triples])
     if style == 'folders':
         return _build_folder_home(triples)
-    return IconGallery('Nova D1', triples)
+    return IconGallery('Phylax D1', triples)
 
 
 def _favorite_keys():
-    """App keys the user pinned to the home's favorites bar (Apps.NovaD1_Favorites,
+    """App keys the user pinned to the home's favorites bar (Apps.PhylaxD1_Favorites,
     comma-separated), in order. Empty by default."""
-    raw = _reg('Apps.NovaD1_Favorites', '')
+    raw = _reg('Apps.PhylaxD1_Favorites', '')
     return [k.strip() for k in raw.split(',') if k.strip()]
 
 
@@ -3428,5 +3434,5 @@ def _build_folder_home(triples):
             items.append((_CAT_ICON.get(cat, 'app'),
                           '{} ({})'.format(cat, len(apps)), _mk_folder(cat, apps)))
     if len(items) < 2:
-        return IconGallery('Nova D1', triples)
-    return IconGallery('Nova D1', items)
+        return IconGallery('Phylax D1', triples)
+    return IconGallery('Phylax D1', items)

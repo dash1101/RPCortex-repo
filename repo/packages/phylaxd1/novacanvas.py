@@ -1,5 +1,5 @@
-# Desc: Nova D1 UI canvas — 1-bit MONO_VLSB framebuffer + drawing primitives.
-# File: /Packages/NovaD1/novacanvas.py
+# Desc: Phylax D1 UI canvas — 1-bit MONO_VLSB framebuffer + drawing primitives.
+# File: /Packages/PhylaxD1/novacanvas.py
 #
 # The buffer layout is MONO_VLSB — exactly what the SH1106/SSD1306 page memory
 # expects — so a driver just streams `buf` out.

@@ -12,7 +12,7 @@ import re
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_OUT = os.path.normpath(os.path.join(_HERE, '..', '..', 'packages', 'novad1',
+_OUT = os.path.normpath(os.path.join(_HERE, '..', '..', 'packages', 'phylaxd1',
                                      'novafont5x7.py'))
 
 FIRST, LAST = 0x20, 0x7e
@@ -94,13 +94,13 @@ def main():
         data.extend(pack(rows))
 
     L = []
-    L.append('# Desc: Nova D1 compact UI font — 5x7 (petabyt/font, Daniel C., MIT).')
-    L.append('# File: /Packages/NovaD1/novafont5x7.py')
+    L.append('# Desc: Phylax D1 compact UI font — 5x7 (petabyt/font, Daniel C., MIT).')
+    L.append('# File: /Packages/PhylaxD1/novafont5x7.py')
     L.append('#')
     L.append('# Same column-packed layout as novafont: WIDTH bytes per glyph, byte =')
     L.append('# one column, bit (1<<row) = a pixel, row 0 = top. Smaller than the 8x8')
     L.append('# face so more rows/characters fit the 128x64 panel.')
-    L.append('# Regenerate: repo/tools/novad1/genfont5x7.py <font.h>')
+    L.append('# Regenerate: repo/tools/phylaxd1/genfont5x7.py <font.h>')
     L.append('')
     L.append('FIRST = 0x%02x' % FIRST)
     L.append('WIDTH = %d' % W)

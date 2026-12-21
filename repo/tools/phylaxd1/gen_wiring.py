@@ -1,9 +1,9 @@
-# Regenerates the per-board pin tables in the Nova D1 wiring guide, straight from
-# novaboard's board profiles.
+# Regenerates the per-board pin tables in the Phylax D1 wiring guide, straight from
+# phylaxboard's board profiles.
 #
 # The wiring doc and the code had drifted before (the doc put the status LED on GPIO
 # 42 while the code used 48, and documented registry keys that never existed). The
-# tables are generated so that cannot happen again: novaboard is the single source of
+# tables are generated so that cannot happen again: phylaxboard is the single source of
 # truth, and this only rewrites the block between the GENERATED markers. Everything
 # outside them is hand-written prose and is left alone.
 #
@@ -13,7 +13,7 @@ import os
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(_HERE, '..', '..', 'packages', 'novad1'))
+sys.path.insert(0, os.path.join(_HERE, '..', '..', 'packages', 'phylaxd1'))
 
 DOC = os.path.normpath(os.path.join(_HERE, '..', '..', '..', '..',
                                     'NovaLabs', 'docs', 'novad1-wiring.md'))
@@ -68,7 +68,7 @@ def _table(board_id, nb):
     out.append(' · '.join(bits))
     out.append('')
     if prof.get('reserved'):
-        out.append('> **Do not use GPIO {}** — the board itself owns them '
+        out.append('> **Do not use GPIO {}**: the board itself owns them '
                    '(wireless module / VSYS sense). They look free on a pinout '
                    'diagram but are not.'
                    .format(', '.join(str(g) for g in prof['reserved'])))
@@ -87,7 +87,7 @@ def _table(board_id, nb):
                 label if i == 0 else '',
                 n,
                 '**{}**'.format(v) if v is not None else '_unset_',
-                WHAT.get(n, '') + ((' — ' + note) if (i == 0 and note) else '')))
+                WHAT.get(n, '') + (('. ' + note) if (i == 0 and note) else '')))
     out.append('')
     if prof.get('notes'):
         out.append('*{}*'.format(prof['notes']))
@@ -96,12 +96,12 @@ def _table(board_id, nb):
 
 
 def build():
-    import novaboard as nb
+    import phylaxboard as nb
     out = []
     out.append('')
-    out.append('*Generated from the board profiles in `novaboard.py` — the code is the '
+    out.append('*Generated from the board profiles in `phylaxboard.py`. The code is the '
                'source of truth, so these cannot drift. Regenerate with '
-               '`repo/tools/novad1/gen_wiring.py`.*')
+               '`repo/tools/phylaxd1/gen_wiring.py`.*')
     out.append('')
     # V1 targets the Pico 2 W, so its table leads; the other supported boards follow.
     order = ['pico2w'] + [b for b in nb.boards() if b != 'pico2w']

@@ -44,34 +44,34 @@ try:
     # Setting None clears BOTH stored codes. Clearing only the one matching the
     # previous type would mean flipping the type back re-locked a device the user
     # had just unlocked.
-    REG['Apps.NovaD1_PIN'] = '000000'
-    REG['Apps.NovaD1_Pass'] = 'hunter2'
+    REG['Apps.PhylaxD1_PIN'] = '000000'
+    REG['Apps.PhylaxD1_Pass'] = 'hunter2'
     apply_fn('none')
-    t.eq(REG.get('Apps.NovaD1_PIN'), '', 'switching to None clears the PIN')
-    t.eq(REG.get('Apps.NovaD1_Pass'), '', 'and the password too')
+    t.eq(REG.get('Apps.PhylaxD1_PIN'), '', 'switching to None clears the PIN')
+    t.eq(REG.get('Apps.PhylaxD1_Pass'), '', 'and the password too')
 
     # Any other value must not clear anything.
-    REG['Apps.NovaD1_PIN'] = '1234'
+    REG['Apps.PhylaxD1_PIN'] = '1234'
     apply_fn('pin')
-    t.eq(REG.get('Apps.NovaD1_PIN'), '1234', 'switching to pin clears nothing')
+    t.eq(REG.get('Apps.PhylaxD1_PIN'), '1234', 'switching to pin clears nothing')
     apply_fn('password')
-    t.eq(REG.get('Apps.NovaD1_PIN'), '1234', 'nor does switching to password')
+    t.eq(REG.get('Apps.PhylaxD1_PIN'), '1234', 'nor does switching to password')
 
     # lock_is_set must honour the type, not just the stored code. A leftover PIN
     # with the type on None must NOT lock the device.
     REG.clear()
-    REG['Apps.NovaD1_Lock_Kind'] = 'none'
-    REG['Apps.NovaD1_PIN'] = '000000'
+    REG['Apps.PhylaxD1_Lock_Kind'] = 'none'
+    REG['Apps.PhylaxD1_PIN'] = '000000'
     t.ok(not novagui.lock_is_set(),
          'type None means unlocked even if a stale code is still stored')
     t.eq(novagui._lock_status(), 'None', 'and the readout says None')
 
-    REG['Apps.NovaD1_Lock_Kind'] = 'pin'
+    REG['Apps.PhylaxD1_Lock_Kind'] = 'pin'
     t.ok(novagui.lock_is_set(), 'type pin with a PIN stored is locked')
     t.eq(novagui._lock_status(), 'PIN', 'and reads as PIN')
 
-    REG['Apps.NovaD1_Lock_Kind'] = 'password'
-    REG['Apps.NovaD1_Pass'] = ''
+    REG['Apps.PhylaxD1_Lock_Kind'] = 'password'
+    REG['Apps.PhylaxD1_Pass'] = ''
     t.ok(not novagui.lock_is_set(),
          'type password with no password stored is not locked')
     t.eq(novagui._lock_status(), 'None',
@@ -79,7 +79,7 @@ try:
 
     # 'Change code' with the type on None has nothing to edit, so it must not open
     # an editor whose result would be discarded.
-    REG['Apps.NovaD1_Lock_Kind'] = 'none'
+    REG['Apps.PhylaxD1_Lock_Kind'] = 'none'
     scr = novagui._lock_editor()
     t.eq(scr.__class__.__name__, 'TextScreen',
          'Change code explains itself instead of opening a dead editor')
@@ -88,17 +88,17 @@ finally:
     novagui._save_reg = _real_save
 
 # ------------------------------------------------------------------- alert LED
-import novaboard
+import phylaxboard
 
 for bid in ('pico2w', 'picoplus2w'):
-    pins = novaboard.profile(bid)['pins']
+    pins = phylaxboard.profile(bid)['pins']
     t.ok('led' not in pins,
          "{} must not give 'led' a GPIO default -- it would shadow the onboard "
          "CYW43 LED, which is addressed as Pin('LED') and has no GPIO number"
          .format(bid))
 
 # The ESP32-S3 default is a real onboard LED and must stay.
-t.ok('led' in novaboard.profile('esp32s3')['pins'],
+t.ok('led' in phylaxboard.profile('esp32s3')['pins'],
      'esp32s3 keeps its led default -- that board really does have one on a GPIO')
 
 # And the fallback that now does the work must still be there.

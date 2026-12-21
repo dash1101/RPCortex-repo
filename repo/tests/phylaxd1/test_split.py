@@ -1,7 +1,7 @@
 # novaservice must be SELF-CONTAINED.
 #
-# The GUI runner was split out of novad1 so the autostarted GUI does not load the
-# ~44 KB shell CLI. That only works if novaservice can run without novad1 — and
+# The GUI runner was split out of phylaxd1 so the autostarted GUI does not load the
+# ~44 KB shell CLI. That only works if novaservice can run without phylaxd1 — and
 # the first attempt could not: _build_ui passes _state_provider as a REFERENCE,
 # and the dependency scan that drove the extraction only looked for `name(` call
 # patterns, so it was left behind. The device booted, started the service, and
@@ -21,9 +21,9 @@ from _shims import T
 t = T('test_split')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PKG = os.path.normpath(os.path.join(HERE, '..', '..', 'packages', 'novad1'))
+PKG = os.path.normpath(os.path.join(HERE, '..', '..', 'packages', 'phylaxd1'))
 SVC = os.path.join(PKG, 'novaservice.py')
-D1 = os.path.join(PKG, 'novad1.py')
+D1 = os.path.join(PKG, 'phylaxd1.py')
 
 
 def defined_and_imported(path):
@@ -70,14 +70,14 @@ svc_reads = {n.id for n in ast.walk(ast.parse(open(SVC).read()))
 unresolved = sorted(svc_reads - svc_names)
 
 t.eq(unresolved, [],
-     'novaservice resolves every name it uses without novad1 (missing: {})'
+     'novaservice resolves every name it uses without phylaxd1 (missing: {})'
      .format(unresolved))
 
 # The point of the split, stated as a test: importing the service must not drag
 # in the command module.
 import novaservice  # noqa
-t.ok('novad1' not in sys.modules,
-     'importing novaservice does NOT import novad1 (that is the whole point)')
+t.ok('phylaxd1' not in sys.modules,
+     'importing novaservice does NOT import phylaxd1 (that is the whole point)')
 t.ok('novagui' not in sys.modules,
      'nor novagui — the UI loads when the service actually starts')
 t.ok(callable(novaservice.novagui), 'the shell entry point exists')
@@ -86,19 +86,19 @@ t.ok(callable(novaservice._build_ui), 'and the UI builder')
 t.ok(callable(novaservice._state_provider),
      'and the status provider it hands to the UI')
 
-# novad1 must still work: its own commands use the moved helpers.
-import novad1  # noqa
+# phylaxd1 must still work: its own commands use the moved helpers.
+import phylaxd1  # noqa
 for name in ('_build_ui', '_state_provider', '_i2c_pins', '_gui_service',
              'set_web', '_nlog'):
-    t.ok(hasattr(novad1, name),
-         'novad1 still resolves {} (its commands use it)'.format(name))
+    t.ok(hasattr(phylaxd1, name),
+         'phylaxd1 still resolves {} (its commands use it)'.format(name))
 
 # The autostart line must point at the light entry point, or the split buys
-# nothing: `novad1 gui --bg` loads the CLI to reach the runner.
+# nothing: `phylaxd1 gui --bg` loads the CLI to reach the runner.
 d1src = open(D1).read()
 t.ok("'novagui --bg'" in d1src, 'setup registers the light autostart entry')
 t.ok("services.cfg" in d1src, 'and writes it to services.cfg')
-t.ok("'novad1 gui --bg' in existing" in d1src,
-     'and migrates an existing install off the heavy one')
+t.ok("'novad1 gui --bg'" in d1src and "'phylaxd1 gui --bg'" in d1src,
+     'and migrates an existing install off the heavy one (old and new names)')
 
 sys.exit(t.done())

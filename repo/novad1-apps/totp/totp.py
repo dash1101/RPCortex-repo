@@ -1,4 +1,4 @@
-# TOTP — a kind:py Nova D1 app. A 2FA authenticator (RFC 6238, SHA1).
+# TOTP — a kind:py Phylax D1 app. A 2FA authenticator (RFC 6238, SHA1).
 #
 # Each account is a .txt in the Nova 'totp' store whose content is a base32 secret
 # (optionally 'Label: SECRET'). Turn switches account; the current 6-digit code +

@@ -98,7 +98,7 @@ t.ok(calls['mac_set'] is not None and len(calls['mac_set']) == 6,
      'and a 6-byte MAC was written to the WiFi interface')
 
 calls['mac_set'] = None
-_shims.set_reg({'Apps.NovaD1_RandomMAC': 'off'})
+_shims.set_reg({'Apps.PhylaxD1_RandomMAC': 'off'})
 t.ok(st.maybe_randomize_mac() is None, 'and can be switched off explicitly')
 t.ok(calls['mac_set'] is None, 'after which nothing is written to the interface')
 
@@ -106,7 +106,7 @@ t.ok(calls['mac_set'] is None, 'after which nothing is written to the interface'
 _shims.set_reg({})
 t.ok(st.switch_pin() is None, 'no kill-switch pin by default')
 t.ok(not st.poll_edge(), 'poll_edge is inert without a configured pin')
-_shims.set_reg({'Apps.NovaD1_PIN_killsw': '5'})
+_shims.set_reg({'Apps.PhylaxD1_PIN_killsw': '5'})
 t.eq(st.switch_pin(), 5, 'a configured kill-switch pin resolves')
 
 # machine.Pin in _shims reads value()==0; drive a rising->falling sequence to prove
@@ -171,7 +171,7 @@ t.ok(not _R.radio_locked(), 'leaving incognito releases the OS lock')
 # two switches are one switch.
 _shims.set_reg({})
 _R.lock_radios(True)
-t.ok(st.blocked(), "`radio off` blocks Nova D1 radios too, without touching incognito")
+t.ok(st.blocked(), "`radio off` blocks Phylax D1 radios too, without touching incognito")
 t.ok(not st.active(), 'and does so without pretending incognito is engaged')
 _R.lock_radios(False)
 
@@ -195,7 +195,7 @@ t.ok('set_hostname' in src,
      'leaves the device just as recognisable')
 
 # ------------------------------------------------------------------ ghost mode
-_shims.set_reg({'Apps.NovaD1_Web': 'on', 'Apps.NovaD1_Mesh_Beacon': 'on'})
+_shims.set_reg({'Apps.PhylaxD1_Web': 'on', 'Apps.PhylaxD1_Mesh_Beacon': 'on'})
 rows = st.ghost()
 closed = dict((n, c) for n, c, _note in rows)
 t.ok(closed.get('Radios'), 'ghost silences the radios')
@@ -207,7 +207,7 @@ t.ok('Observer' not in closed,
      'the observer is not listed as a leak — a receiver emits nothing')
 
 # The inventory has to be honest about what is still open.
-_shims.set_reg({'Apps.NovaD1_Web': 'on'})
+_shims.set_reg({'Apps.PhylaxD1_Web': 'on'})
 rows = st.leaks()
 web = [r for r in rows if r[0] == 'Web panel'][0]
 t.ok(not web[1], 'a running web panel is reported as an OPEN channel')

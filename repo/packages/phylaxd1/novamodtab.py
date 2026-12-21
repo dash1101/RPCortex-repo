@@ -1,5 +1,5 @@
-# Desc: Nova D1 module table — which hardware modules exist, and what they're called.
-# File: /Packages/NovaD1/novamodtab.py
+# Desc: Phylax D1 module table — which hardware modules exist, and what they're called.
+# File: /Packages/PhylaxD1/novamodtab.py
 #
 # Just the names. Deliberately separate from novamods, which holds the actual
 # hardware PROBES: those pull in every driver they test and cost ~15 KB of RAM,

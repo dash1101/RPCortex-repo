@@ -1,4 +1,4 @@
-# novad1 fire: presence-gate the radios. Firing a Sub-GHz/LoRa code when the CC1101/
+# phylaxd1 fire: presence-gate the radios. Firing a Sub-GHz/LoRa code when the CC1101/
 # SX1276 isn't connected must fail fast with a clear message (shell + web share this
 # path), not fire blind. Hardware stubbed.
 import sys
@@ -6,7 +6,7 @@ import types
 import _shims
 _shims.install()
 from _shims import T
-import novad1 as ND
+import phylaxd1 as ND
 import novastore
 
 t = T('test_fire')

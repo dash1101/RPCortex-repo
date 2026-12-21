@@ -1,7 +1,7 @@
-# Desc: Nova D1 app loader — load installed kind:py apps (full Nova-UI apps).
-# File: /Packages/NovaD1/novaapps.py
+# Desc: Phylax D1 app loader — load installed kind:py apps (full Nova-UI apps).
+# File: /Packages/PhylaxD1/novaapps.py
 #
-# A kind:py app is a downloaded .py that builds a real Nova UI screen (not just a
+# A kind:py app is a downloaded .py that builds a real Phylax UI screen (not just a
 # button grid). It binds to the STABLE surface — novaui (Screen/Menu/tokens/ev) + the
 # nova scripting API — which the loader injects into its namespace, so an app never
 # imports novagui internals. Contract: the file defines `def app():` returning a Screen;

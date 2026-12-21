@@ -15,7 +15,7 @@ t = T('test_updates')
 
 fetched = []
 OS_MANIFEST = '{"version": "v1.1.0", "build": "999", "notes": "newer"}'
-IDX = '{"packages": [{"name": "NovaD1", "ver": "9.9.9"}]}'
+IDX = '{"packages": [{"name": "PhylaxD1", "ver": "9.9.9"}]}'
 
 net = types.ModuleType('net')
 net.status = lambda: {'connected': True}

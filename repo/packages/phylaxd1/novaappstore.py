@@ -1,5 +1,5 @@
-# Desc: Nova D1 App Store — fetch the app index + install apps over HTTPS.
-# File: /Packages/NovaD1/novaappstore.py
+# Desc: Phylax D1 App Store — fetch the app index + install apps over HTTPS.
+# File: /Packages/PhylaxD1/novaappstore.py
 #
 # The device side of repo/novad1-apps/. Fetches the browse index.json, and installs
 # an app by downloading its entry file into the scripts store — where it appears on

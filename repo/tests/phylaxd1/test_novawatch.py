@@ -118,7 +118,7 @@ t.ok(True, 'a return is recorded without raising')
 reset()
 W.observe([{'mac': '11:22:33:44:55:66', 'rssi': -80}], 'ble', now=1000)
 t.eq(W.events(), [], 'an unknown device raises no event by default')
-_shims.set_reg({'Apps.NovaD1_Watch_New': 'on'})
+_shims.set_reg({'Apps.PhylaxD1_Watch_New': 'on'})
 W.observe([{'mac': '22:33:44:55:66:77', 'rssi': -80}], 'ble', now=1000)
 t.eq([e[0] for e in W.events()], ['new'], 'unless you turn new-device alerts on')
 

@@ -78,7 +78,7 @@ deliver, fwd = M.route(_pk(9, M.BROADCAST, 5, 1), me=5)
 t.ok(deliver and fwd is None, 'ttl-exhausted broadcast is delivered but not relayed')
 
 # --- node_id from registry ---
-_shims.set_reg({'Apps.NovaD1_NodeID': '4660'})   # 0x1234
-t.eq(M.node_id(), 0x1234, 'node_id reads Apps.NovaD1_NodeID')
+_shims.set_reg({'Apps.PhylaxD1_NodeID': '4660'})   # 0x1234
+t.eq(M.node_id(), 0x1234, 'node_id reads Apps.PhylaxD1_NodeID')
 
 sys.exit(t.done())

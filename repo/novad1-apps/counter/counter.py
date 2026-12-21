@@ -1,4 +1,4 @@
-# Counter — a kind:py Nova D1 app. A big tally you drive with the encoder.
+# Counter — a kind:py Phylax D1 app. A big tally you drive with the encoder.
 #
 # Turn = +/- 1, SELECT = reset to zero. Binds only to the injected `ui` / `ev`.
 # MicroPython-safe: no f-strings, .format() only.

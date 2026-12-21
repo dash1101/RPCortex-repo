@@ -1,4 +1,4 @@
-# Base Convert — a kind:py Nova D1 app. See a value in DEC / HEX / BIN at once.
+# Base Convert — a kind:py Phylax D1 app. See a value in DEC / HEX / BIN at once.
 #
 # Turn adjusts the value by the current step; SELECT cycles the step (1/16/256/4096)
 # so you can reach any 16-bit number quickly. Binds only to the stable Nova surface

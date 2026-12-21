@@ -1,4 +1,4 @@
-# Shared test shims + a tiny harness for the Nova D1 package tests.
+# Shared test shims + a tiny harness for the Phylax D1 package tests.
 # Runs the REAL package modules under CPython with the hardware stubbed, so the
 # parsers / encoders / format logic are tested with zero hardware + zero deps
 # (plain `python3 test_x.py`, or `python3 run_all.py`). Matches the project's
@@ -17,7 +17,7 @@ def set_reg(d):
 
 
 def install():
-    """Stub MicroPython/hardware modules + put the novad1 package on sys.path."""
+    """Stub MicroPython/hardware modules + put the phylaxd1 package on sys.path."""
     if 'machine' not in sys.modules:
         m = types.ModuleType('machine')
 
@@ -86,7 +86,7 @@ def install():
             storage_state=lambda p='/': (10, 'ok'),
             reserve_state=lambda: (False, 0))
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                        '..', '..', 'packages', 'novad1'))
+                                        '..', '..', 'packages', 'phylaxd1'))
 
 
 class T:

@@ -128,7 +128,7 @@ import novacanvas as _nc
 
 
 def _bar(**st):
-    base = {'time': '19:42', 'wifi': True, 'title': 'Nova D1',
+    base = {'time': '19:42', 'wifi': True, 'title': 'Phylax D1',
             'power': {'have': True, 'pct': 70, 'usb': False, 'low': False}}
     base.update(st)
     cv = _nc.Canvas(128, 64)

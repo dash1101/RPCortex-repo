@@ -1,5 +1,5 @@
-# Desc: Nova D1 sensor + utility app screens (Battery / Environment / Clock).
-# File: /Packages/NovaD1/novagui_sensors.py
+# Desc: Phylax D1 sensor + utility app screens (Battery / Environment / Clock).
+# File: /Packages/PhylaxD1/novagui_sensors.py
 #
 # Split out of novagui (the monolith de-cluttering). These are self-contained real
 # apps: they bind only to the novaui leaf (Screen/tokens/ev) + lazy hardware imports

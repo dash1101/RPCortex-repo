@@ -1,9 +1,9 @@
-# Desc: Nova D1 sound — a short, clean boot chime on the buzzer (PWM).
-# File: /Packages/NovaD1/novasound.py
+# Desc: Phylax D1 sound — a short, clean boot chime on the buzzer (PWM).
+# File: /Packages/PhylaxD1/novasound.py
 #
-# A futuristic rising arpeggio. Config-gated (Apps.NovaD1_Chime, default on) and
+# A futuristic rising arpeggio. Config-gated (Apps.PhylaxD1_Chime, default on) and
 # fully try-excepted: the buzzer may be unwired, so this must NEVER block boot for
-# long or raise. Buzzer pin from Apps.NovaD1_PIN_buzzer (default 40).
+# long or raise. Buzzer pin from Apps.PhylaxD1_PIN_buzzer (default 40).
 # MicroPython-safe: no f-strings.
 
 # A clean rising figure: C6, E6, G6, C7 (bright, short, "powering up").
@@ -11,17 +11,17 @@ _CHIME = ((1047, 60), (1319, 60), (1568, 60), (2093, 110))
 
 
 from novacore import reg as _reg
-import novaboard as _board
+import phylaxboard as _board
 
 
 def _pin(name, d=None):
-    """Resolve a pin through the board profile (see novaboard)."""
+    """Resolve a pin through the board profile (see phylaxboard)."""
     return _board.pin(name, d)
 
 
 def chime():
     """Play the boot chime if enabled. Returns quickly; never raises."""
-    if str(_reg('Apps.NovaD1_Chime', 'on')).lower() in ('off', 'false', '0'):
+    if str(_reg('Apps.PhylaxD1_Chime', 'on')).lower() in ('off', 'false', '0'):
         return
     try:
         import machine

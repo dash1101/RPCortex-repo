@@ -1,13 +1,13 @@
-# novaboard: board profiles + pin resolution. This is the single source of truth for
+# phylaxboard: board profiles + pin resolution. This is the single source of truth for
 # pins, replacing six near-identical _pin() helpers that each carried their own
 # hardcoded ESP32-S3 default. Pure logic, so the whole contract tests on the host.
 import sys
 import _shims
 _shims.install()
 from _shims import T
-import novaboard as nb
+import phylaxboard as nb
 
-t = T('test_novaboard')
+t = T('test_phylaxboard')
 
 # ---------------------------------------------------------------- board selection
 _shims.set_reg({})
@@ -16,7 +16,7 @@ for b in ('esp32s3', 'pico2w', 'picoplus2w'):
     t.ok(b in nb.boards(), '{} profile listed'.format(b))
 t.eq(nb.boards()[0], 'esp32s3', 'shipping boards sort ahead of drafts')
 
-_shims.set_reg({'Apps.NovaD1_Board': 'nonsense'})
+_shims.set_reg({'Apps.PhylaxD1_Board': 'nonsense'})
 t.eq(nb.board(), 'esp32s3', 'an unknown board id falls back, never leaves no pinmap')
 t.eq(nb.profile()['mcu'], 'esp32s3', 'profile() follows that fallback')
 
@@ -28,7 +28,7 @@ t.eq(nb.board(), 'pico2w', 'a rejected set_board leaves the active board alone')
 
 # A renamed board id must keep resolving, or a device configured before the rename
 # is stranded with no pinmap.
-_shims.set_reg({'Apps.NovaD1_Board': 'rp2350'})
+_shims.set_reg({'Apps.PhylaxD1_Board': 'rp2350'})
 t.eq(nb.board(), 'pico2w', "the legacy 'rp2350' id resolves to pico2w")
 t.eq(nb.profile()['name'], 'Raspberry Pi Pico 2 W', 'and profile() follows it')
 t.eq(nb.profile('rp2350')['name'], 'Raspberry Pi Pico 2 W', 'explicit alias lookup works')
@@ -58,7 +58,7 @@ class _U:
 for mach, want in (('Raspberry Pi Pico 2 W with RP2350', 'pico2w'),
                    ('Pimoroni Pico Plus 2 W with RP2350', 'picoplus2w'),
                    ('ESP32S3 module with ESP32S3', 'esp32s3'),
-                   # An RP2040 Pico W shares the header pinout but is NOT a Nova D1
+                   # An RP2040 Pico W shares the header pinout but is NOT a Phylax D1
                    # target -- v1.0 does not fit in 264 KB. Detecting nothing is
                    # correct; claiming it as a supported board would not be.
                    ('Raspberry Pi Pico W with RP2040', None),
@@ -77,7 +77,7 @@ t.eq(nb.board(), 'picoplus2w', "'auto' stores the detected board")
 _shims.set_reg({})
 t.eq(nb.board(), 'picoplus2w', 'an unconfigured device uses the detected board')
 # ...but an explicit setting always wins over detection.
-_shims.set_reg({'Apps.NovaD1_Board': 'esp32s3'})
+_shims.set_reg({'Apps.PhylaxD1_Board': 'esp32s3'})
 t.eq(nb.board(), 'esp32s3', 'an explicit board beats detection')
 _os.uname = _real
 _shims.set_reg({})
@@ -89,20 +89,20 @@ _shims.set_reg({})
 t.eq(nb.pin('ir_tx'), 39, 'no override -> the board profile value')
 t.eq(nb.source('ir_tx'), 'board', 'source reports it came from the profile')
 
-_shims.set_reg({'Apps.NovaD1_PIN_ir_tx': '7'})
+_shims.set_reg({'Apps.PhylaxD1_PIN_ir_tx': '7'})
 t.eq(nb.pin('ir_tx'), 7, 'a registry override beats the profile default')
 t.eq(nb.source('ir_tx'), 'override', 'source reports the override')
 
-_shims.set_reg({'Apps.NovaD1_PIN_ir_tx': 'not-a-pin'})
+_shims.set_reg({'Apps.PhylaxD1_PIN_ir_tx': 'not-a-pin'})
 t.eq(nb.pin('ir_tx'), 39, 'a corrupt override is ignored, profile still applies')
 
-_shims.set_reg({'Apps.NovaD1_PIN_ir_tx': ''})
+_shims.set_reg({'Apps.PhylaxD1_PIN_ir_tx': ''})
 t.eq(nb.pin('ir_tx'), 39, 'an empty override counts as unset')
 
-# The legacy I2C keys predate the Apps.NovaD1_PIN_ shape and must keep working.
-_shims.set_reg({'Apps.NovaD1_SDA': '21', 'Apps.NovaD1_SCL': '22'})
-t.eq(nb.pin('sda'), 21, 'legacy Apps.NovaD1_SDA still overrides sda')
-t.eq(nb.pin('scl'), 22, 'legacy Apps.NovaD1_SCL still overrides scl')
+# The legacy I2C keys predate the Apps.PhylaxD1_PIN_ shape and must keep working.
+_shims.set_reg({'Apps.PhylaxD1_SDA': '21', 'Apps.PhylaxD1_SCL': '22'})
+t.eq(nb.pin('sda'), 21, 'legacy Apps.PhylaxD1_SDA still overrides sda')
+t.eq(nb.pin('scl'), 22, 'legacy Apps.PhylaxD1_SCL still overrides scl')
 _shims.set_reg({})
 t.eq(nb.pin('sda'), 8, 'sda falls back to the profile when unset')
 
@@ -121,7 +121,7 @@ for bid in nb.boards():
 # A caller may still pass its own fallback — that is how novamods' manual test path
 # keeps working while novapower's status-bar read stays guarded.
 t.eq(nb.pin('battery', 1), 1, "a caller's own default still applies")
-_shims.set_reg({'Apps.NovaD1_PIN_battery': '4'})
+_shims.set_reg({'Apps.PhylaxD1_PIN_battery': '4'})
 t.eq(nb.pin('battery'), 4, 'once configured, the opt-in pin resolves')
 
 # ----------------------------------------------------------------- set / clear
@@ -237,6 +237,6 @@ for mod in ('novamods', 'novair', 'novalora', 'novacc', 'novasound', 'novapower'
     m = __import__(mod)
     fn = getattr(m, '_pin', None)
     t.ok(fn is not None, '{} exposes _pin'.format(mod))
-    t.ok(getattr(m, '_board', None) is nb, '{} imports novaboard'.format(mod))
+    t.ok(getattr(m, '_board', None) is nb, '{} imports phylaxboard'.format(mod))
 
 sys.exit(t.done())

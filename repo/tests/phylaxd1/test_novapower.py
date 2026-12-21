@@ -37,7 +37,7 @@ t.ok(not d['low'], 'no data -> not low')
 
 # A plausible 3.75 V pack (divider 2.0 -> 1.875 V at the pin) -> ~50%
 _stub_adc(1.875)
-_shims.set_reg({'Apps.NovaD1_PIN_battery': '4', 'Apps.NovaD1_BattDiv': '2.0'})
+_shims.set_reg({'Apps.PhylaxD1_PIN_battery': '4', 'Apps.PhylaxD1_BattDiv': '2.0'})
 d = P._read_raw()
 t.ok(d['have'], 'configured + plausible -> have=True')
 t.ok(48 <= d['pct'] <= 52, 'mid pack ~50% (got {})'.format(d['pct']))
@@ -50,7 +50,7 @@ t.ok(not d['have'], 'implausible voltage -> have=False (no lying icon)')
 
 # Low-battery flag: below threshold, not on USB
 _stub_adc(1.70)                             # *2 = 3.4 V -> ~11%
-_shims.set_reg({'Apps.NovaD1_PIN_battery': '4', 'Apps.NovaD1_BattDiv': '2.0', 'Apps.NovaD1_LowPct': '15'})
+_shims.set_reg({'Apps.PhylaxD1_PIN_battery': '4', 'Apps.PhylaxD1_BattDiv': '2.0', 'Apps.PhylaxD1_LowPct': '15'})
 d = P._read_raw()
 t.ok(d['have'] and d['pct'] < 15, 'low pack reads low pct')
 t.ok(d['low'], 'low flag set when below threshold + not on USB')

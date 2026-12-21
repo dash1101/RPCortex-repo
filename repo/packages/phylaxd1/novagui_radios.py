@@ -1,5 +1,5 @@
-# Desc: Nova D1 RF / wireless app screens (Messages / GPS / NFC / IR / Sub-GHz / BLE / LoRa).
-# File: /Packages/NovaD1/novagui_radios.py
+# Desc: Phylax D1 RF / wireless app screens (Messages / GPS / NFC / IR / Sub-GHz / BLE / LoRa).
+# File: /Packages/PhylaxD1/novagui_radios.py
 #
 # Split out of novagui (the monolith de-cluttering, round 2). These are the
 # radio/peripheral app screens: each binds only to the novaui leaf (Screen /
@@ -169,9 +169,9 @@ class GPSScreen(Screen):
         self.msg = ''
         try:
             import machine
-            import novaboard
-            tx = novaboard.pin('gps_tx', 17)
-            rx = novaboard.pin('gps_rx', 18)
+            import phylaxboard
+            tx = phylaxboard.pin('gps_tx', 17)
+            rx = phylaxboard.pin('gps_rx', 18)
             self.u = machine.UART(1, baudrate=9600, tx=machine.Pin(tx), rx=machine.Pin(rx))
         except Exception as e:
             self.err = str(e)[:16]
@@ -236,8 +236,8 @@ class GPSScreen(Screen):
             self.msg = 'no fix to save'
             return
         try:
-            import novad1
-            path = novad1._nova_base() + '/waypoints.txt'
+            import phylaxd1
+            path = phylaxd1._nova_base() + '/waypoints.txt'
             with open(path, 'a') as fh:
                 fh.write('{},{}\n'.format(self.fix[0], self.fix[1]))
             self.msg = 'Saved waypoint'
@@ -896,9 +896,9 @@ class WardriveScreen(Screen):
     def _open_gps(self):
         try:
             import machine
-            import novaboard
-            tx = novaboard.pin('gps_tx', 0)
-            rx = novaboard.pin('gps_rx', 1)
+            import phylaxboard
+            tx = phylaxboard.pin('gps_tx', 0)
+            rx = phylaxboard.pin('gps_rx', 1)
             self._gpsu = machine.UART(1, baudrate=9600, tx=machine.Pin(tx), rx=machine.Pin(rx))
         except Exception:
             self._gpsu = None        # GPS optional — survey still logs APs without coords

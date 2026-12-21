@@ -1,5 +1,5 @@
-# Desc: Nova D1 core — the shared foundation for cross-cutting helpers.
-# File: /Packages/NovaD1/novacore.py
+# Desc: Phylax D1 core — the shared foundation for cross-cutting helpers.
+# File: /Packages/PhylaxD1/novacore.py
 #
 # Every Nova module needs the same couple of things — read/write a registry key. This
 # module is the LEAF of the Nova dependency graph: it imports only `regedit` (lazily)
@@ -117,10 +117,72 @@ def oom_message():
     return 'Low memory - reboot frees the most'
 
 
+# --- the rename: Nova D1 -> Phylax D1 ----------------------------------------
+# Every setting used to live under Apps.NovaD1_*. The package now reads and writes
+# Apps.PhylaxD1_*, and the first registry access after the upgrade copies the old
+# values forward. COPY, never move: a key that already exists under the new name is
+# left alone (it was set on purpose), and the old keys stay where they are, so
+# going back to an older build loses nothing. A later release may remove them.
+#
+# One write for the whole copy (registry.cfg is rewritten on every save, and a
+# save per key would be dozens of flash rewrites), and a marker key so it runs
+# once per device rather than once per boot. The registry has no size cap in v1,
+# so doubling the D1 keys is safe here.
+#
+# Host-tested in test_migrate.py; on a device it is DEVICE-UNCONFIRMED.
+OLD_KEY = 'NovaD1_'            # key prefixes inside the registry's [Apps] section
+NEW_KEY = 'PhylaxD1_'
+MIGRATED_KEY = 'Apps.PhylaxD1_Migrated'
+_migrated = False              # per process: once tried, never again this boot
+
+
+def migrate_registry(regmod=None):
+    """Copy Apps.NovaD1_* to Apps.PhylaxD1_* where the new key is absent.
+
+    Returns how many keys were copied (0 when already done, or when the store
+    cannot be read). Never deletes and never overwrites."""
+    global _migrated
+    if _migrated:
+        return 0
+    _migrated = True
+    try:
+        if regmod is None:
+            import regedit as regmod
+        # Fresh from disk, not the cache: the same reason regedit.save does it
+        # (a stale cache written back whole erases keys written elsewhere).
+        rd = getattr(regmod, '_read_disk', None) or regmod.load_config
+        cfg = rd()
+        apps = cfg.get('Apps')
+        if apps is None:
+            apps = {}
+        if apps.get(MIGRATED_KEY.split('.', 1)[1]):
+            return 0
+        n = 0
+        for k in list(apps.keys()):
+            if k.startswith(OLD_KEY):
+                nk = NEW_KEY + k[len(OLD_KEY):]
+                if nk not in apps:
+                    apps[nk] = apps[k]
+                    n += 1
+        apps[MIGRATED_KEY.split('.', 1)[1]] = '1'
+        cfg['Apps'] = apps
+        regmod.save_config(cfg)
+        return n
+    except Exception:
+        # An unreadable store, or a regedit without load_config/save_config:
+        # nothing is copied and nothing is lost. The next boot tries again.
+        return 0
+
+
 def reg(key, default=None):
     """Read a registry key; return `default` when it is missing or empty. regedit is
     imported lazily so a module that only occasionally touches config doesn't pay for
-    it at import time (and so this file stays a dependency-free leaf)."""
+    it at import time (and so this file stays a dependency-free leaf).
+
+    The first call in a process runs migrate_registry(), so no read of an
+    Apps.PhylaxD1_* key can happen before the old values are carried over."""
+    if not _migrated:
+        migrate_registry()
     try:
         import regedit
         v = regedit.read(key)
@@ -132,6 +194,8 @@ def reg(key, default=None):
 def save_reg(key, value):
     """Write a registry key. Returns True on success, False if the store is
     unavailable — callers treat persistence as best-effort."""
+    if not _migrated:
+        migrate_registry()
     try:
         import regedit
         regedit.save(key, value)

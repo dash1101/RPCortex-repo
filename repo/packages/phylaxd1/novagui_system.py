@@ -1,5 +1,5 @@
-# Desc: Nova D1 system app screens (WiFi / Set Time / System Check / Notifications / PIN).
-# File: /Packages/NovaD1/novagui_system.py
+# Desc: Phylax D1 system app screens (WiFi / Set Time / System Check / Notifications / PIN).
+# File: /Packages/PhylaxD1/novagui_system.py
 #
 # Split out of novagui (the monolith de-cluttering, round 2). These are the
 # leaf-safe system screens: each binds only to the novaui leaf (Screen / tokens /
@@ -438,7 +438,7 @@ class NotificationsScreen(Screen):
 class PinScreen(Screen):
     """6-digit PIN entry via the rotary encoder. mode='verify' locks the UI (can't
     be escaped except by the correct PIN); mode='set' stores a new PIN.
-    RECOVERY: the serial shell is NOT gated by this, so `reg set Apps.NovaD1_PIN ""`
+    RECOVERY: the serial shell is NOT gated by this, so `reg set Apps.PhylaxD1_PIN ""`
     always clears it — and a verify screen auto-dismisses when the PIN is cleared."""
     fullscreen = True
 
@@ -477,21 +477,21 @@ class PinScreen(Screen):
 
     def tick(self, dt_ms=0):
         # Live serial recovery: if the stored PIN is cleared, drop the lock.
-        if self.mode == 'verify' and not _reg('Apps.NovaD1_PIN', ''):
+        if self.mode == 'verify' and not _reg('Apps.PhylaxD1_PIN', ''):
             self.next = 'back'
         return False
 
     def _submit(self):
         pin = ''.join(str(d) for d in self.digits)
         if self.mode == 'set':
-            _save_reg('Apps.NovaD1_PIN', pin)
+            _save_reg('Apps.PhylaxD1_PIN', pin)
             if self.on_done:
                 try:
                     self.on_done(pin)
                 except Exception:
                     pass
             return 'back'
-        stored = _reg('Apps.NovaD1_PIN', '')
+        stored = _reg('Apps.PhylaxD1_PIN', '')
         if not stored or pin == stored:
             return 'back'                       # unlock
         self.msg = 'Wrong PIN'
@@ -740,13 +740,13 @@ class VersionsScreen(Screen):
         except Exception:
             pass
         try:
-            with open('/Packages/NovaD1/package.cfg') as f:
+            with open('/Packages/PhylaxD1/package.cfg') as f:
                 for ln in f.read().split('\n'):
                     if ln.startswith('pkg.ver'):
-                        rows.append(('NovaD1', ln.split(':', 1)[1].strip()))
+                        rows.append(('PhylaxD1', ln.split(':', 1)[1].strip()))
                         break
         except Exception:
-            rows.append(('NovaD1', '?'))
+            rows.append(('PhylaxD1', '?'))
         try:
             import sys as _s
             # Just the number. CPython's sys.version is a paragraph ('3.13.5
@@ -764,8 +764,8 @@ class VersionsScreen(Screen):
         except Exception:
             pass
         try:
-            import novaboard
-            rows.append(('Profile', str(novaboard.board())))
+            import phylaxboard
+            rows.append(('Profile', str(phylaxboard.board())))
         except Exception:
             pass
         return rows
@@ -862,14 +862,14 @@ class ScreenLock(Screen):
 
 def lock_screen(mode='verify'):
     """The lock the device is configured for: a typed PASSWORD when one is set
-    (Apps.NovaD1_Pass), else the 6-digit PIN. Both are clearable from the serial
+    (Apps.PhylaxD1_Pass), else the 6-digit PIN. Both are clearable from the serial
     shell, so neither can strand the device.
 
     With NO code set and mode='verify', this is a codeless screen lock rather than
     nothing at all — see ScreenLock. mode='set' still returns a real editor,
     because that path exists precisely to create a code."""
     from novacore import reg as _r
-    kind = str(_r('Apps.NovaD1_Lock_Kind', 'pin')).lower()
+    kind = str(_r('Apps.PhylaxD1_Lock_Kind', 'pin')).lower()
     if mode == 'verify' and not lock_is_set():
         return ScreenLock()
     if kind == 'password':
@@ -881,19 +881,19 @@ def lock_is_set():
     """True if either lock is configured. Type 'none' means no lock whatever is
     still stored, matching novagui.lock_is_set."""
     from novacore import reg as _r
-    kind = str(_r('Apps.NovaD1_Lock_Kind', 'pin')).lower()
+    kind = str(_r('Apps.PhylaxD1_Lock_Kind', 'pin')).lower()
     if kind == 'none':
         return False
     if kind == 'password':
-        return bool(_r('Apps.NovaD1_Pass', ''))
-    return bool(_r('Apps.NovaD1_PIN', ''))
+        return bool(_r('Apps.PhylaxD1_Pass', ''))
+    return bool(_r('Apps.PhylaxD1_PIN', ''))
 
 
 class PasswordScreen(Screen):
     """Password lock — the alternative to the 6-digit PIN, so security isn't capped
     at 6 digits. Reuses the on-screen keyboard for entry (masked). mode='set'
     stores a new password; mode='verify' gates the UI until it matches.
-    RECOVERY: `reg set Apps.NovaD1_Pass ""` from the serial shell always clears it."""
+    RECOVERY: `reg set Apps.PhylaxD1_Pass ""` from the serial shell always clears it."""
     fullscreen = True
 
     def __init__(self, mode='verify'):
@@ -918,12 +918,12 @@ class PasswordScreen(Screen):
     def _submit(self, text):
         from novacore import reg as _r, save_reg as _sr
         if self.mode == 'set':
-            _sr('Apps.NovaD1_Pass', text)
-            _sr('Apps.NovaD1_Lock_Kind', 'password' if text else 'pin')
+            _sr('Apps.PhylaxD1_Pass', text)
+            _sr('Apps.PhylaxD1_Lock_Kind', 'password' if text else 'pin')
             self.msg = 'Password set' if text else 'Password cleared'
             self.next = 'back'
             return 'back'
-        if text == str(_r('Apps.NovaD1_Pass', '')):
+        if text == str(_r('Apps.PhylaxD1_Pass', '')):
             self.next = 'back'
             return 'back'
         self.msg = 'Wrong password'
@@ -947,7 +947,7 @@ class PasswordScreen(Screen):
         r = self._keyboard().on_event(e)
         if r == 'back' and self.mode == 'verify':
             from novacore import reg as _r
-            if not _r('Apps.NovaD1_Pass', ''):
+            if not _r('Apps.PhylaxD1_Pass', ''):
                 return 'back'           # cleared from the shell -> release
             return None
         return r

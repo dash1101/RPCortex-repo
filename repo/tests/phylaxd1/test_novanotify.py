@@ -33,7 +33,7 @@ t.eq(N.items()[-1][1], 'n29', 'newest kept')
 t.eq(N.items()[0][1], 'n{}'.format(30 - N._MAX), 'oldest dropped')
 
 # disabled -> notify is a no-op
-_shims.set_reg({'Apps.NovaD1_Notify': 'off'})
+_shims.set_reg({'Apps.PhylaxD1_Notify': 'off'})
 N.clear()
 t.ok(not N.enabled(), 'off disables')
 t.ok(not N.notify('nope'), 'notify returns False when disabled')
@@ -52,7 +52,7 @@ t.eq(len(N.items()), 0, 'clear empties queue')
 # — a board with no LED at all still has to be able to post a notification.
 _shims.set_reg({})
 t.ok(N._led_alert() is None, 'the LED alert runs clean with nothing wired')
-_shims.set_reg({'Apps.NovaD1_Notify_LED': 'off'})
+_shims.set_reg({'Apps.PhylaxD1_Notify_LED': 'off'})
 t.ok(N._led_alert() is None, 'and is a no-op when switched off')
 
 _boom = []

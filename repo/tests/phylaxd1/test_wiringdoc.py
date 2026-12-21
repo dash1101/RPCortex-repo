@@ -1,4 +1,4 @@
-# The wiring doc's pin tables are generated from novaboard's profiles. This asserts
+# The wiring doc's pin tables are generated from phylaxboard's profiles. This asserts
 # they're in sync, because the hand-maintained version DID drift: it had the status LED
 # on GPIO 42 while the code used 48, and documented registry keys that never existed.
 #
@@ -14,7 +14,7 @@ from _shims import T
 t = T('test_wiringdoc')
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-GEN = os.path.normpath(os.path.join(_HERE, '..', '..', 'tools', 'novad1', 'gen_wiring.py'))
+GEN = os.path.normpath(os.path.join(_HERE, '..', '..', 'tools', 'phylaxd1', 'gen_wiring.py'))
 DOC = os.path.normpath(os.path.join(_HERE, '..', '..', '..', '..',
                                     'NovaLabs', 'docs', 'novad1-wiring.md'))
 
@@ -45,7 +45,7 @@ r3 = subprocess.run([sys.executable, GEN, '--check'],
 t.eq(r3.returncode, 0, 'and the doc was restored intact afterwards')
 
 # Every board must appear in the doc, or someone reading it will miss a target.
-import novaboard as nb
+import phylaxboard as nb
 text = open(DOC).read()
 for bid in nb.boards():
     t.ok(bid in text, 'wiring doc covers the {} profile'.format(bid))

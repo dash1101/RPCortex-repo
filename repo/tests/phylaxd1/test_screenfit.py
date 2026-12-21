@@ -52,7 +52,7 @@ def _checked_text(self, x, y, s, c=1, scale=1, narrow=False):
 
 novacanvas.Canvas.text = _checked_text
 
-STATE = {'time': '12:34', 'wifi': True, 'notify': 3, 'title': 'Nova D1',
+STATE = {'time': '12:34', 'wifi': True, 'notify': 3, 'title': 'Phylax D1',
          'power': {'have': True, 'usb': True, 'pct': 88, 'low': False}}
 
 SCREENS = (
@@ -148,7 +148,7 @@ for nm, pwr in (('usb', {'have': False, 'usb': True}),
     cv = novacanvas.Canvas(128, 64)
     st = dict(STATE)
     st['power'] = pwr
-    st['title'] = 'Nova D1 Longish'
+    st['title'] = 'Phylax D1 Longish'
     novagui.draw_status_bar(cv, st)
     t.ok(True, 'status bar ({}) renders'.format(nm))
 

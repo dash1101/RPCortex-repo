@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Nova D1 DESKTOP SIMULATOR — run the REAL Nova GUI on your computer, no hardware.
+# Phylax D1 DESKTOP SIMULATOR — run the REAL Phylax GUI on your computer, no hardware.
 #
 # Renders the 128x64 OLED to your terminal (unicode half-blocks) and drives it with
 # the arrow keys, so you can test menus / apps / flows / layouts without the device.
@@ -86,15 +86,15 @@ def _install_stubs():
     sys.modules['uos'] = types.SimpleNamespace(
         urandom=os.urandom, listdir=lambda p='.': [],
         stat=lambda p: (_ for _ in ()).throw(OSError), mkdir=lambda p: None)
-    _reg = {'System.TZ_Offset': '0', 'Apps.NovaD1_Contrast': '255',
-            'Apps.NovaD1_DimSec': '0', 'Apps.NovaD1_OffSec': '0'}
+    _reg = {'System.TZ_Offset': '0', 'Apps.PhylaxD1_Contrast': '255',
+            'Apps.PhylaxD1_DimSec': '0', 'Apps.PhylaxD1_OffSec': '0'}
     sys.modules['regedit'] = types.SimpleNamespace(
         read=lambda k: _reg.get(k), save=lambda k, v: _reg.__setitem__(k, v) or True)
     # no 'bluetooth' module -> novable.available() is False (BLE app says "no BLE")
 
 
 _install_stubs()
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'packages', 'novad1'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'packages', 'phylaxd1'))
 import novacanvas      # noqa: E402
 import display         # noqa: E402
 import novagui         # noqa: E402
@@ -197,7 +197,7 @@ def run_demo():
                                                             ('back', ev.BACK),
                                                             ('rot', ev.ROT_CW), ('sel', ev.SELECT)]
     ui.render()
-    print('=== Nova D1 simulator (demo tour) ===')
+    print('=== Phylax D1 simulator (demo tour) ===')
     print(_frame(mk.last))
     for label, e in script:
         if e is not None:

@@ -1,9 +1,9 @@
-# Desc: Nova D1 background WiFi manager — non-blocking autoconnect + status.
-# File: /Packages/NovaD1/novawifi.py
+# Desc: Phylax D1 background WiFi manager — non-blocking autoconnect + status.
+# File: /Packages/PhylaxD1/novawifi.py
 #
 # The OS POST autoconnect calls net.connect_saved(timeout=15) — a 15s BLOCKING
 # wait at boot when no AP is found, which is why the UI was slow / didn't come up.
-# novad1 setup turns that off; this manager does the same job COOPERATIVELY on the
+# phylaxd1 setup turns that off; this manager does the same job COOPERATIVELY on the
 # event loop: kick wlan.connect, poll isconnected() with sleep_ms yields, drive a
 # 3-state icon ('off' / 'connecting' / 'connected') the status bar reads. It also
 # tolerates the OS autoconnect still being on (existing installs) — if WLAN is

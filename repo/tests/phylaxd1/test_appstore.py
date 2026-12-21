@@ -67,8 +67,8 @@ nm = novaappstore.install(got[0])
 t.ok(nm and ('scripts', nm) in _saved, 'install saves the entry to the scripts store')
 t.ok('ble' in _saved[('scripts', nm)].lower(), 'installed content is the app body')
 
-# --- `novad1 store` shell command (thin glue over novaappstore) ---
-import novad1 as ND
+# --- `phylaxd1 store` shell command (thin glue over novaappstore) ---
+import phylaxd1 as ND
 def _cap(bucket):
     return lambda *a, **k: bucket.append(a[0] if a else '')
 L = []

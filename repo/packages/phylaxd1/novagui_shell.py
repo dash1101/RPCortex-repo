@@ -1,5 +1,5 @@
-# Desc: Nova D1 Shell screen — the RPCortex shell, on the display.
-# File: /Packages/NovaD1/novagui_shell.py
+# Desc: Phylax D1 Shell screen — the RPCortex shell, on the display.
+# File: /Packages/PhylaxD1/novagui_shell.py
 #
 # Split out of novagui (the monolith de-cluttering). Binds only to the novaui leaf
 # plus lazy imports; it does NOT import novagui, so the shell capture is

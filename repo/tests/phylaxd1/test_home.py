@@ -39,7 +39,7 @@ t.ok('BLE Pranks' in wireless, 'ble script-app in Wireless folder')
 t.ok('Sys Tools' in system, 'run script-app in System folder')
 
 # a home config must NOT hide installed script-apps
-_shims.set_reg({'Apps.NovaD1_Home': 'gps'})     # user pinned only GPS
+_shims.set_reg({'Apps.PhylaxD1_Home': 'gps'})     # user pinned only GPS
 home2 = novagui.build_home({})
 allnames = []
 for it in home2.items:
@@ -64,12 +64,12 @@ m.on_event(ev.HOME)                       # grab Alpha
 m.on_event(ev.ROT_CW)
 m.on_event(ev.ROT_CW)                     # move it down twice
 t.eq(m._order, ['b', 'c', 'a', 'd'], 'reorder moves the grabbed item')
-t.eq(saved.get('Apps.NovaD1_Home'), 'b,c,a,d', 'reorder persists to Apps.NovaD1_Home')
+t.eq(saved.get('Apps.PhylaxD1_Home'), 'b,c,a,d', 'reorder persists to Apps.PhylaxD1_Home')
 m.on_event(ev.HOME)                       # drop
 t.ok(not m._moving, 'Home drops the item')
 m.sel = 0
 m.on_event(ev.SELECT)                     # disable 'b'
-t.ok('b' not in saved['Apps.NovaD1_Home'].split(','), 'disable removes from saved set')
+t.ok('b' not in saved['Apps.PhylaxD1_Home'].split(','), 'disable removes from saved set')
 
 # --- Category reassignment: override layer, persistence, folder placement ---
 reg = {}
@@ -79,7 +79,7 @@ novagui._load_cat_overrides()
 t.eq(novagui._app_category('gps'), 'Sensors', 'gps default folder is Sensors')
 novagui._set_cat_override('gps', 'Tools')
 t.eq(novagui._app_category('gps'), 'Tools', 'override moves gps to Tools')
-t.ok('gps:Tools' in reg.get('Apps.NovaD1_AppCats', ''), 'override persisted to the registry')
+t.ok('gps:Tools' in reg.get('Apps.PhylaxD1_AppCats', ''), 'override persisted to the registry')
 novagui._CAT_OVERRIDE.clear()
 novagui._load_cat_overrides()             # reload from disk
 t.eq(novagui._app_category('gps'), 'Tools', 'override survives a reload')
@@ -97,17 +97,17 @@ m2.sel = 1                                 # GPS
 m2.on_event(ev.HOME)                       # grab -> edit mode
 m2.on_event(ev.SELECT)                     # cycle folder
 t.ok(novagui._app_category('gps') != 'Sensors', 'SELECT-while-grabbed changes the folder')
-t.ok('gps:' in reg.get('Apps.NovaD1_AppCats', ''), 'manager folder change persists')
+t.ok('gps:' in reg.get('Apps.PhylaxD1_AppCats', ''), 'manager folder change persists')
 
-# shell path: novad1 apps cat <key> <folder>
-import novad1 as ND
+# shell path: phylaxd1 apps cat <key> <folder>
+import phylaxd1 as ND
 reg.clear(); novagui._CAT_OVERRIDE.clear()
 def _sink(*a, **k):
     pass
 ND._apps(_sink, _sink, _sink, _sink, _sink, 'cat pn532 Tools')
-t.ok('pn532:Tools' in reg.get('Apps.NovaD1_AppCats', ''), 'shell apps cat sets an override')
+t.ok('pn532:Tools' in reg.get('Apps.PhylaxD1_AppCats', ''), 'shell apps cat sets an override')
 ND._apps(_sink, _sink, _sink, _sink, _sink, 'cat pn532 auto')
-t.ok('pn532' not in reg.get('Apps.NovaD1_AppCats', ''), 'shell apps cat auto clears it')
+t.ok('pn532' not in reg.get('Apps.PhylaxD1_AppCats', ''), 'shell apps cat auto clears it')
 
 # --- Clock app: view toggle, stopwatch start/stop/reset, and it renders ---
 class _FakeC:

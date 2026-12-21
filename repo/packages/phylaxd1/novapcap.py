@@ -1,5 +1,5 @@
-# Desc: Nova D1 pcap writer — capture 802.11 frames to a Wireshark-readable file.
-# File: /Packages/NovaD1/novapcap.py
+# Desc: Phylax D1 pcap writer — capture 802.11 frames to a Wireshark-readable file.
+# File: /Packages/PhylaxD1/novapcap.py
 #
 # Writes the classic libpcap format (the .pcap Wireshark opens): a 24-byte global
 # header, then for each frame a 16-byte record header + the raw bytes. This is the
@@ -7,7 +7,7 @@
 # the moment SOMETHING hands it frames. Two frame sources are possible on the D1:
 #   * a custom firmware with esp_wifi promiscuous mode (real 802.11 sniffing), or
 #   * any bytes you already have (e.g. ESP-NOW payloads, replayed captures).
-# Stock MicroPython has no promiscuous API (see `novad1 wifiprobe`), so true
+# Stock MicroPython has no promiscuous API (see `phylaxd1 wifiprobe`), so true
 # sniffing waits on a custom firmware C module — but the writer is ready now and
 # is verified byte-for-byte against the libpcap spec.
 #

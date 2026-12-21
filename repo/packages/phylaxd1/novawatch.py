@@ -1,5 +1,5 @@
-# Desc: Nova D1 radio observer — who is around, since when, and coming or going.
-# File: /Packages/NovaD1/novawatch.py
+# Desc: Phylax D1 radio observer — who is around, since when, and coming or going.
+# File: /Packages/PhylaxD1/novawatch.py
 #
 # A scan button tells you what is nearby right now. This keeps watching in the
 # BACKGROUND and remembers, which is what turns a list of MACs into something you
@@ -218,7 +218,7 @@ def clear():
 # ------------------------------------------------------------------ presence
 def known():
     """Tagged devices: mac -> your label. Persisted, so it survives a reboot."""
-    raw = _reg('Apps.NovaD1_Known', '') or ''
+    raw = _reg('Apps.PhylaxD1_Known', '') or ''
     out = {}
     for part in raw.split(','):
         part = part.strip()
@@ -238,14 +238,14 @@ def tag(mac, label):
         return False
     k = known()
     k[mac] = (label or mac)[:14].replace(',', ' ').replace('|', ' ')
-    return _save_reg('Apps.NovaD1_Known',
+    return _save_reg('Apps.PhylaxD1_Known',
                      ','.join('{}|{}'.format(m, l) for m, l in k.items()))
 
 
 def untag(mac):
     k = known()
     k.pop((mac or '').lower(), None)
-    return _save_reg('Apps.NovaD1_Known',
+    return _save_reg('Apps.PhylaxD1_Known',
                      ','.join('{}|{}'.format(m, l) for m, l in k.items()))
 
 
@@ -265,7 +265,7 @@ def _emit(kind, mac, rec):
     label = known().get(mac)
     if kind == 'new' and label:
         kind = 'arrived'
-    if kind == 'new' and not _reg_on('Apps.NovaD1_Watch_New', 'off'):
+    if kind == 'new' and not _reg_on('Apps.PhylaxD1_Watch_New', 'off'):
         return                       # unknown-device alerts are opt-in: noisy
     _EVENTS.append((kind, mac, label or rec.get('name') or mac))
     if len(_EVENTS) > _MAX_EVENTS:
@@ -397,7 +397,7 @@ def enabled():
     until ordinary imports start failing. Radar offers to turn it on, so the
     trade is made deliberately by someone who wants it rather than silently on
     every device."""
-    return _reg_on('Apps.NovaD1_Watch', 'off')
+    return _reg_on('Apps.PhylaxD1_Watch', 'off')
 
 
 async def observer():
@@ -416,7 +416,7 @@ async def observer():
     import asyncio
     while True:
         try:
-            if not _reg_on('Apps.NovaD1_Watch', 'off'):
+            if not _reg_on('Apps.PhylaxD1_Watch', 'off'):
                 await asyncio.sleep_ms(4000)
                 continue
             if silenced():
@@ -458,7 +458,7 @@ async def observer():
                 pass
 
             _notify_events()
-            await asyncio.sleep_ms(int(_reg('Apps.NovaD1_Watch_Period', 8000)))
+            await asyncio.sleep_ms(int(_reg('Apps.PhylaxD1_Watch_Period', 8000)))
         except Exception:
             await asyncio.sleep_ms(8000)
 
@@ -470,7 +470,7 @@ def ap_stations():
     driver exposes the association table of an AP we are hosting
     (WLAN(AP_IF).status('stations'), up to 32 entries). It is not passive — a
     device has to actually join — but for "is my phone home", having the phone
-    auto-join the Nova D1's network is a perfectly good way to be told.
+    auto-join the Phylax D1's network is a perfectly good way to be told.
 
     Everything else about client devices really does need monitor mode, which
     this radio does not have under MicroPython.
@@ -499,7 +499,7 @@ def ap_stations():
 
 def _notify_events():
     """Turn arrivals/departures into notifications, if the user asked for them."""
-    if not _reg_on('Apps.NovaD1_Watch_Notify', 'on'):
+    if not _reg_on('Apps.PhylaxD1_Watch_Notify', 'on'):
         events()                      # drain so they don't pile up
         return
     for kind, _mac, label in events():

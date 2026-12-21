@@ -1,5 +1,5 @@
-# Desc: Nova D1 timekeeping — NTP-on-connect + optional DS3231 battery-backed RTC.
-# File: /Packages/NovaD1/novartc.py
+# Desc: Phylax D1 timekeeping — NTP-on-connect + optional DS3231 battery-backed RTC.
+# File: /Packages/PhylaxD1/novartc.py
 #
 # machine.RTC() already keeps time while the board is powered (the LiPo covers it;
 # it only resets on a full power loss) — so we DON'T build a soft clock. We just:
@@ -17,8 +17,8 @@ from novacore import reg as _reg
 
 def _i2c():
     import machine
-    return machine.I2C(0, scl=machine.Pin(int(_reg('Apps.NovaD1_SCL', 9))),
-                       sda=machine.Pin(int(_reg('Apps.NovaD1_SDA', 8))), freq=400000)
+    return machine.I2C(0, scl=machine.Pin(int(_reg('Apps.PhylaxD1_SCL', 9))),
+                       sda=machine.Pin(int(_reg('Apps.PhylaxD1_SDA', 8))), freq=400000)
 
 
 def _b2d(b):

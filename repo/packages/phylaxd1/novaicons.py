@@ -1,5 +1,5 @@
-# Desc: Nova D1 app icons — procedural 1-bit glyphs drawn with canvas primitives.
-# File: /Packages/NovaD1/novaicons.py
+# Desc: Phylax D1 app icons — procedural 1-bit glyphs drawn with canvas primitives.
+# File: /Packages/PhylaxD1/novaicons.py
 #
 # draw(c, key, cx, cy, r) renders the icon for `key` centered at (cx,cy) within a
 # half-size r (so the gallery's center icon is big, neighbours small — same code,
@@ -17,7 +17,7 @@
 #
 # GEAR is pixelarticons' settings-cog (MIT, (c) 2019 Gerrit Halfmann,
 # github.com/halfmage/pixelarticons), rasterised exactly by
-# repo/tools/novad1/gensvgicon.py — 24x24, one int per row, bit 0 leftmost.
+# repo/tools/phylaxd1/gensvgicon.py — 24x24, one int per row, bit 0 leftmost.
 GEAR_W = 24
 GEAR = (
     0x007E00, 0x007E00, 0x3E667C, 0x3E667C,

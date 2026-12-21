@@ -242,7 +242,7 @@ t.eq(str(novacore.reg('System.TZ_Offset')), '3',
 
 vs = novagui_system.VersionsScreen()
 labels = [r[0] for r in vs.rows]
-for want in ('OS', 'Build', 'NovaD1'):
+for want in ('OS', 'Build', 'PhylaxD1'):
     t.ok(want in labels, 'the Versions screen reports {}'.format(want))
 t.ok(all(isinstance(r[1], str) for r in vs.rows), 'every value is a string')
 c = novacanvas.Canvas(128, 64)

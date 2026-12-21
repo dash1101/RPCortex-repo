@@ -1,10 +1,10 @@
-# Desc: Nova D1 shared bitmap font — font8x8 (IBM BIOS 8x8, public domain).
-# File: /Packages/NovaD1/novafont.py
+# Desc: Phylax D1 shared bitmap font — font8x8 (IBM BIOS 8x8, public domain).
+# File: /Packages/PhylaxD1/novafont.py
 #
 # The classic, battle-tested 8x8 terminal font (dhepper/font8x8, public
 # domain), transposed to column-packed 1-bit: each glyph = WIDTH bytes, byte
 # = one column, bit (1<<row) = a pixel (row 0 = top). Matches the MONO_VLSB
-# canvas so device == PC mock. Regenerate: repo/tools/novad1/genfont.py.
+# canvas so device == PC mock. Regenerate: repo/tools/phylaxd1/genfont.py.
 
 FIRST = 0x20
 WIDTH = 8

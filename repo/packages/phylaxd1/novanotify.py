@@ -1,9 +1,9 @@
-# Desc: Nova D1 notifications — a tiny shared notification queue + unread count.
-# File: /Packages/NovaD1/novanotify.py
+# Desc: Phylax D1 notifications — a tiny shared notification queue + unread count.
+# File: /Packages/PhylaxD1/novanotify.py
 #
 # Foundation for the top-bar bell + a Notifications app + background alerts. Any
-# app, service, the shell (`novad1 notify`), or the web panel (/notify) can push
-# one. Gated by Apps.NovaD1_Notify (default on). Pure state (no hardware), so the
+# app, service, the shell (`phylaxd1 notify`), or the web panel (/notify) can push
+# one. Gated by Apps.PhylaxD1_Notify (default on). Pure state (no hardware), so the
 # logic is CPython-testable. MicroPython-safe: no f-strings.
 
 _NOTES = []          # list of (ts_str, text), oldest first
@@ -15,7 +15,7 @@ from novacore import reg as _reg
 
 
 def enabled():
-    return str(_reg('Apps.NovaD1_Notify', 'on')).lower() not in ('off', 'false', '0')
+    return str(_reg('Apps.PhylaxD1_Notify', 'on')).lower() not in ('off', 'false', '0')
 
 
 def _ts():
@@ -32,19 +32,19 @@ def _ts():
 
 def _haptic_alert():
     """A brief vibe pulse + a few short fast buzzer chirps on a new notification.
-    Fully guarded: gated by Apps.NovaD1_Notify_Haptic (default on), and every
+    Fully guarded: gated by Apps.PhylaxD1_Notify_Haptic (default on), and every
     hardware call is try/excepted — so it silently does nothing when the buzzer/
     vibe aren't wired, when off-device, or when disabled. Never raises into
     notify()."""
-    if str(_reg('Apps.NovaD1_Notify_Haptic', 'on')).lower() in ('off', 'false', '0'):
+    if str(_reg('Apps.PhylaxD1_Notify_Haptic', 'on')).lower() in ('off', 'false', '0'):
         return
     try:
         import machine
         import utime
-        import novaboard
+        import phylaxboard
     except Exception:
         return
-    vp = novaboard.pin('vibe')
+    vp = phylaxboard.pin('vibe')
     if vp is not None:
         try:
             p = machine.Pin(vp, machine.Pin.OUT)
@@ -53,7 +53,7 @@ def _haptic_alert():
             p.value(0)
         except Exception:
             pass
-    bz = novaboard.pin('buzzer')
+    bz = phylaxboard.pin('buzzer')
     if bz is not None:
         try:
             pwm = machine.PWM(machine.Pin(bz))
@@ -71,14 +71,14 @@ def _haptic_alert():
 def _led_alert():
     """Blink the board's status LED twice on a new notification.
 
-    The Nova D1 no longer carries an addressable NeoPixel, so the LED that used to
+    The Phylax D1 no longer carries an addressable NeoPixel, so the LED that used to
     have its own colour-picker app does this instead. Two sources, in order:
     a `led` pin from the board profile (an external LED, if one is wired), else the
     Pico W-class onboard LED, which is named 'LED' rather than numbered because on
     the 2 W it hangs off the wireless module, not a GPIO. Gated by
-    Apps.NovaD1_Notify_LED (default on) and fully guarded — silently does nothing
+    Apps.PhylaxD1_Notify_LED (default on) and fully guarded — silently does nothing
     off-device or when nothing is wired. Never raises into notify()."""
-    if str(_reg('Apps.NovaD1_Notify_LED', 'on')).lower() in ('off', 'false', '0'):
+    if str(_reg('Apps.PhylaxD1_Notify_LED', 'on')).lower() in ('off', 'false', '0'):
         return
     try:
         import machine
@@ -87,8 +87,8 @@ def _led_alert():
         return
     pin = None
     try:
-        import novaboard
-        gp = novaboard.pin('led')
+        import phylaxboard
+        gp = phylaxboard.pin('led')
         if gp is not None:
             pin = machine.Pin(gp, machine.Pin.OUT)
     except Exception:

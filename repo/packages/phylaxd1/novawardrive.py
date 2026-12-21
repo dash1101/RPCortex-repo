@@ -1,5 +1,5 @@
-# Desc: Nova D1 wardriving — WiFi survey to a WiGLE-compatible CSV.
-# File: /Packages/NovaD1/novawardrive.py
+# Desc: Phylax D1 wardriving — WiFi survey to a WiGLE-compatible CSV.
+# File: /Packages/PhylaxD1/novawardrive.py
 #
 # Scan-based, NOT packet capture: logs each access point's BSSID / SSID / channel /
 # RSSI / encryption, tagged with GPS position + time, deduped by BSSID, appended to a
@@ -71,10 +71,10 @@ def scan_now():
         return []
 
 
-def wigle_header(model='NovaD1'):
+def wigle_header(model='PhylaxD1'):
     """The two WiGLE-1.4 header lines (pre-amble + column names)."""
-    pre = ('WigleWifi-1.4,appRelease=novad1,model={},release=1.0,'
-           'device=NovaD1,display=,board=rp2350,brand=NovaLabs').format(model)
+    pre = ('WigleWifi-1.4,appRelease=phylaxd1,model={},release=1.0,'
+           'device=PhylaxD1,display=,board=rp2350,brand=Phylax').format(model)
     cols = ('MAC,SSID,AuthMode,FirstSeen,Channel,RSSI,CurrentLatitude,'
             'CurrentLongitude,AltitudeMeters,AccuracyMeters,Type')
     return pre + '\n' + cols + '\n'

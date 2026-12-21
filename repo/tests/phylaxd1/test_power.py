@@ -137,13 +137,13 @@ try:
          'a deliberate HOLD unlocks it -- a single press is what a pocket produces')
 
     # With a PIN set it is the real thing.
-    REG['Apps.NovaD1_Lock_Kind'] = 'pin'
-    REG['Apps.NovaD1_PIN'] = '000000'
+    REG['Apps.PhylaxD1_Lock_Kind'] = 'pin'
+    REG['Apps.PhylaxD1_PIN'] = '000000'
     t.eq(novagui._power_lock().__class__.__name__, 'PinScreen',
          'with a PIN set, Lock is the PIN screen')
 
     # Lock type 'none' means no code, whatever is still stored.
-    REG['Apps.NovaD1_Lock_Kind'] = 'none'
+    REG['Apps.PhylaxD1_Lock_Kind'] = 'none'
     t.eq(novagui._power_lock().__class__.__name__, 'ScreenLock',
          'lock type None gives the codeless lock even with a stale PIN stored')
 finally:

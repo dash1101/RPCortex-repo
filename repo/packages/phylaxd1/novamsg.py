@@ -1,5 +1,5 @@
-# Desc: Nova D1 LoRa messaging manager — background RX + send queue + shared inbox.
-# File: /Packages/NovaD1/novamsg.py
+# Desc: Phylax D1 LoRa messaging manager — background RX + send queue + shared inbox.
+# File: /Packages/PhylaxD1/novamsg.py
 #
 # Owns the SX1276 (so the Messages app AND the web panel share ONE radio + ONE
 # inbox). Background coroutine: listen, parse novamesh packets, dedup, drop into
@@ -20,7 +20,7 @@ _msgid = 0
 
 def _relay_enabled():
     from novacore import reg
-    return str(reg('Apps.NovaD1_Mesh_Relay', 'on')).lower() not in ('off', 'false', '0')
+    return str(reg('Apps.PhylaxD1_Mesh_Relay', 'on')).lower() not in ('off', 'false', '0')
 
 
 def _ts():

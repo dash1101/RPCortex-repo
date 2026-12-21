@@ -20,7 +20,7 @@ t.eq(novacore.reg('X.Y'), 'z', 'saved value round-trips')
 # This import-exercises the whole set — ast.parse alone wouldn't prove the delegation
 # resolves at load time (the gap the browser sim's fetch-list would otherwise hide).
 for mod in ('novacc', 'novacrypt', 'novair', 'novalora', 'novamods', 'novanotify',
-            'novapower', 'novartc', 'novasound', 'novaweb', 'novad1'):
+            'novapower', 'novartc', 'novasound', 'novaweb', 'phylaxd1'):
     m = __import__(mod)
     t.ok(getattr(m, '_reg', None) is novacore.reg, '{} delegates _reg to novacore'.format(mod))
 import novagui

@@ -1,5 +1,5 @@
-# Desc: Nova D1 scripting API — what scripts + button-grid apps call to DO things.
-# File: /Packages/NovaD1/nova.py
+# Desc: Phylax D1 scripting API — what scripts + button-grid apps call to DO things.
+# File: /Packages/PhylaxD1/nova.py
 #
 # A Python script (or a declarative button-grid) drives the device through this:
 #   import nova
@@ -144,12 +144,12 @@ def led_off():
 def beep(freq=2000, ms=80):
     """A short buzzer beep (PWM) at freq Hz for ms milliseconds. Best-effort; never
     raises. For timers, metronomes, key-press feedback. Buzzer pin from
-    Apps.NovaD1_PIN_buzzer (default 40)."""
+    Apps.PhylaxD1_PIN_buzzer (default 40)."""
     try:
         import machine
         import utime
-        import novaboard
-        pin = novaboard.pin('buzzer', 40)
+        import phylaxboard
+        pin = phylaxboard.pin('buzzer', 40)
     except Exception:
         return False
     pwm = None

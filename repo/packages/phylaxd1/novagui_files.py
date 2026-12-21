@@ -1,5 +1,5 @@
-# Desc: Nova D1 File Explorer — browse the device filesystem from the panel.
-# File: /Packages/NovaD1/novagui_files.py
+# Desc: Phylax D1 File Explorer — browse the device filesystem from the panel.
+# File: /Packages/PhylaxD1/novagui_files.py
 #
 # Split out of novagui (the monolith de-cluttering). Binds only to the novaui leaf
 # plus lazy imports, never to novagui orchestration.

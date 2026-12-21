@@ -1,5 +1,5 @@
-# Desc: Nova D1 display layer — modular OLED backends behind one interface.
-# File: /Packages/NovaD1/display.py
+# Desc: Phylax D1 display layer — modular OLED backends behind one interface.
+# File: /Packages/PhylaxD1/display.py
 #
 # A backend takes a novacanvas.Canvas and pushes its MONO_VLSB buffer to the
 # panel. Backends: SH1106 (primary), SSD1306, and Mock (host-only -> PNG, for the
@@ -182,7 +182,7 @@ def open_display(i2c=None, kind='auto', addr=0x3c, w=128, h=64):
         return SSD1309(i2c, addr, w, h)
     # auto: these panels share an I2C address and cannot be told apart reliably, so
     # auto stays SH1106 — the shipping panel. Selecting SSD1306/SSD1309 is a config
-    # choice (Apps.NovaD1_Display), never a guess.
+    # choice (Apps.PhylaxD1_Display), never a guess.
     try:
         found = i2c.scan()
     except Exception:

@@ -1,5 +1,5 @@
-# Desc: Nova D1 BLE — scan nearby devices + advertise (incl. Apple proximity ping).
-# File: /Packages/NovaD1/novable.py
+# Desc: Phylax D1 BLE — scan nearby devices + advertise (incl. Apple proximity ping).
+# File: /Packages/PhylaxD1/novable.py
 #
 # ESP32 BLE (the `bluetooth` module). Two capabilities:
 #   * scan()       — list nearby BLE devices (MAC / RSSI / name).

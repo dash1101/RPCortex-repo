@@ -1,10 +1,10 @@
-# Desc: Nova D1 compact UI font — 5x7 (petabyt/font, Daniel C., MIT).
-# File: /Packages/NovaD1/novafont5x7.py
+# Desc: Phylax D1 compact UI font — 5x7 (petabyt/font, Daniel C., MIT).
+# File: /Packages/PhylaxD1/novafont5x7.py
 #
 # Same column-packed layout as novafont: WIDTH bytes per glyph, byte =
 # one column, bit (1<<row) = a pixel, row 0 = top. Smaller than the 8x8
 # face so more rows/characters fit the 128x64 panel.
-# Regenerate: repo/tools/novad1/genfont5x7.py <font.h>
+# Regenerate: repo/tools/phylaxd1/genfont5x7.py <font.h>
 
 FIRST = 0x20
 WIDTH = 5

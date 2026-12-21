@@ -1,4 +1,4 @@
-# Timer — a kind:py Nova D1 app. A countdown that beeps when it hits zero.
+# Timer — a kind:py Phylax D1 app. A countdown that beeps when it hits zero.
 #
 # Set mode: turn = +/- 15 s. SELECT starts. Running: SELECT pauses/resumes, BACK
 # stops (back to set). At zero it beeps (nova.beep) + posts a notification. Binds to

@@ -1,4 +1,4 @@
-# Flashlight — a kind:py Nova D1 app. Drives the status LED (WS2812) as a torch.
+# Flashlight — a kind:py Phylax D1 app. Drives the status LED (WS2812) as a torch.
 #
 # Turn = brightness, SELECT = on/off. The LED is turned off when you leave. Binds to
 # the injected `ui` / `ev` / `nova` (nova.led). MicroPython-safe: no f-strings.

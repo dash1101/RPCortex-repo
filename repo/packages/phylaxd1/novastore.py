@@ -1,5 +1,5 @@
-# Desc: Nova D1 code store — save/load protocol codes to files, back up to SD.
-# File: /Packages/NovaD1/novastore.py
+# Desc: Phylax D1 code store — save/load protocol codes to files, back up to SD.
+# File: /Packages/PhylaxD1/novastore.py
 #
 # Codes (IR / sub-GHz / LoRa payloads / NFC) live as small text files under
 # /Vela/nova/codes/<category>/ on FLASH (16 MB, instant, no SPI contention with the

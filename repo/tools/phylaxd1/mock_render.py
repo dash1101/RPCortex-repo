@@ -1,11 +1,11 @@
-# Renders Nova D1 UI screens to PNGs via the MockDisplay backend (no hardware), and
+# Renders Phylax D1 UI screens to PNGs via the MockDisplay backend (no hardware), and
 # runs the cancel-anything driver check.
 #   python3 mock_render.py [--out DIR]      (default: ./out/)
 import os
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(_HERE, '..', '..', 'packages', 'novad1'))
+sys.path.insert(0, os.path.join(_HERE, '..', '..', 'packages', 'phylaxd1'))
 import novacanvas, display, novagui, novainput as ev, novamods
 
 OUT = './out/'

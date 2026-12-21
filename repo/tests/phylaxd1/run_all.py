@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Run every Nova D1 test (test_*.py) and summarise. Zero deps: `python3 run_all.py`.
+# Run every Phylax D1 test (test_*.py) and summarise. Zero deps: `python3 run_all.py`.
 # These exercise the REAL package logic (parsers/encoders/formats) under CPython
 # with the hardware stubbed — the safety net for the growing codebase.
 import os
@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 tests = sorted(f for f in os.listdir(HERE) if f.startswith('test_') and f.endswith('.py'))
 py = sys.executable
 fails = 0
-print('=== Nova D1 test suite ===')
+print('=== Phylax D1 test suite ===')
 for f in tests:
     r = subprocess.run([py, os.path.join(HERE, f)], cwd=HERE,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

@@ -1,5 +1,5 @@
-# Desc: Nova D1 infrared — record + replay, Flipper-Zero .ir compatible.
-# File: /Packages/NovaD1/novair.py
+# Desc: Phylax D1 infrared — record + replay, Flipper-Zero .ir compatible.
+# File: /Packages/PhylaxD1/novair.py
 #
 # Records raw mark/space durations of an IR burst (any protocol) and replays them
 # with a 38 kHz, ~33% duty carrier, REPEATED a few times (real remotes send a
@@ -18,11 +18,11 @@ _MAX_EDGES = 400
 from novacore import reg as _reg
 
 
-import novaboard as _board
+import phylaxboard as _board
 
 
 def _pin(name, d=None):
-    """Resolve a pin through the board profile (see novaboard)."""
+    """Resolve a pin through the board profile (see phylaxboard)."""
     return _board.pin(name, d)
 
 

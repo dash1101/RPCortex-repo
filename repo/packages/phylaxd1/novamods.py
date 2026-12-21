@@ -1,5 +1,5 @@
-# Desc: Nova D1 module drivers + test functions (one per peripheral).
-# File: /Packages/NovaD1/novamods.py
+# Desc: Phylax D1 module drivers + test functions (one per peripheral).
+# File: /Packages/PhylaxD1/novamods.py
 #
 # Two kinds of test, both driven by run_test():
 #   * quick tests  -> def test_x(cfg, cancel=None): return (ok_bool, [lines])
@@ -19,12 +19,12 @@ import sys
 from novacore import reg as _reg
 
 
-import novaboard as _board
+import phylaxboard as _board
 
 
 def _pin(name, default=None):
     """Resolve a pin through the board profile. Kept as a thin wrapper so the call
-    sites below stay unchanged; novaboard.pin() is the single source of truth."""
+    sites below stay unchanged; phylaxboard.pin() is the single source of truth."""
     return _board.pin(name, default)
 
 
@@ -43,8 +43,8 @@ def _spi(cfg):
 
 def _i2c():
     m = _machine()
-    return m.I2C(0, scl=m.Pin(int(_reg('Apps.NovaD1_SCL', 9))),
-                 sda=m.Pin(int(_reg('Apps.NovaD1_SDA', 8))), freq=400000)
+    return m.I2C(0, scl=m.Pin(int(_reg('Apps.PhylaxD1_SCL', 9))),
+                 sda=m.Pin(int(_reg('Apps.PhylaxD1_SDA', 8))), freq=400000)
 
 
 def _msg_pause():
@@ -250,7 +250,7 @@ def test_led(cfg, cancel=None):
     cancel = cancel or (lambda: False)
     m = _machine()
     pin = _pin('led', 48)               # most ESP32-S3 devkits: onboard RGB on 48
-    mode = _reg('Apps.NovaD1_LED_Mode', 'rgb')
+    mode = _reg('Apps.PhylaxD1_LED_Mode', 'rgb')
     if mode == 'rgb':
         try:
             import neopixel
@@ -298,7 +298,7 @@ def set_led(r, g, b):
     try:
         m = _machine()
         pin = _pin('led', 48)
-        if str(_reg('Apps.NovaD1_LED_Mode', 'rgb')).lower() in ('gpio', 'plain'):
+        if str(_reg('Apps.PhylaxD1_LED_Mode', 'rgb')).lower() in ('gpio', 'plain'):
             m.Pin(pin, m.Pin.OUT).value(1 if (r or g or b) else 0)
             return True
         import neopixel

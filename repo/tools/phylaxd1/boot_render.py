@@ -1,11 +1,11 @@
-# Renders the Nova D1 boot sequence (splash -> boot check -> home) to PNGs via the
+# Renders the Phylax D1 boot sequence (splash -> boot check -> home) to PNGs via the
 # MockDisplay backend, so the UI can be reviewed with no hardware attached.
 #   python3 boot_render.py [--out DIR]      (default: ./out/)
 import os
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(_HERE, '..', '..', 'packages', 'novad1'))
+sys.path.insert(0, os.path.join(_HERE, '..', '..', 'packages', 'phylaxd1'))
 import novacanvas, display, novagui, novainput as ev, novalog, novasplash
 
 OUT = './out/'
@@ -49,7 +49,7 @@ ui2.render(); mk2.render_png(OUT+'syscheck.png',scale=5,label='System Check app'
 # --- Logs app ---
 novalog._LOGF=OUT+'nova.log'
 novalog.clear()
-for m in ['Nova D1 GUI started','boot check: 5/6 present','test pn532 OK','GPS no fix']:
+for m in ['Phylax D1 GUI started','boot check: 5/6 present','test pn532 OK','GPS no fix']:
     novalog.log(m)
 lg=novagui._logs_screen(); ui2.stack.append(lg); ui2.render(); mk2.render_png(OUT+'logs.png',scale=5,label='Logs app')
 

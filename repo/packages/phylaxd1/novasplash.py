@@ -1,15 +1,15 @@
-# Desc: Nova D1 startup splash — animated RPCortex / Nova D1 reveal.
-# File: /Packages/NovaD1/novasplash.py
+# Desc: Phylax D1 startup splash — animated RPCortex / Phylax D1 reveal.
+# File: /Packages/PhylaxD1/novasplash.py
 #
 # draw(c, t) paints one frame for progress t in 0..1 (the SplashScreen advances t
-# by dt). Sequence: a power-on ring pulse, then "Nova D1" (big) wipes in left to
+# by dt). Sequence: a power-on ring pulse, then "Phylax D1" (big) wipes in left to
 # right, then "RPCortex" + a growing underline. Pure primitives -> cheap + slick
 # on the 1-bit panel, and renders identically on the PC mock.
 
 # Deliberately NO font import. The canvas renders text with whichever font it is
 # built against, and measuring with a different one puts everything off-centre —
 # which is exactly what happened when the UI moved to the 5x7 font while this
-# still measured with the 8x8 one's advance, centring "Nova D1" as though it were
+# still measured with the 8x8 one's advance, centring "Phylax D1" as though it were
 # a third wider than it draws. c.text_width() always agrees with c.text().
 
 
@@ -50,8 +50,8 @@ def draw(c, t):
     cx = w // 2
     cy = h // 2 - 2
 
-    # 2) "Nova D1" big (scale 2), wiped in left->right
-    title = 'Nova D1'
+    # 2) "Phylax D1" big (scale 2), wiped in left->right
+    title = 'Phylax D1'
     tw = c.text_width(title, 2)
     th = _glyph_h(c) * 2
     tx = _centre_x(c, title, 2)

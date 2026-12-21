@@ -1,5 +1,5 @@
-# Desc: Nova D1 app config — parse an app.cfg (RPCortex-package style) + auto-category.
-# File: /Packages/NovaD1/novaappcfg.py
+# Desc: Phylax D1 app config — parse an app.cfg (RPCortex-package style) + auto-category.
+# File: /Packages/PhylaxD1/novaappcfg.py
 #
 # Nova apps use the same shape as RPCortex packages (a `key: value` cfg), just with
 # `app.*` keys instead of `pkg.*`:

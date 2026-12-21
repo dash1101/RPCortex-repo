@@ -1,5 +1,5 @@
-# Desc: Nova D1 NFC — Flipper Zero .nfc (v4) file format read/write.
-# File: /Packages/NovaD1/novanfc.py
+# Desc: Phylax D1 NFC — Flipper Zero .nfc (v4) file format read/write.
+# File: /Packages/PhylaxD1/novanfc.py
 #
 # The interop layer: Nova reads and writes the EXACT .nfc files a Flipper Zero
 # uses, so dumps move both ways between the two tools. Grounded on the official

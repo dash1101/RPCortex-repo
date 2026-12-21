@@ -1,5 +1,5 @@
-# Desc: Nova D1 BLE advertisement decoding — what a nearby device actually is.
-# File: /Packages/NovaD1/novableid.py
+# Desc: Phylax D1 BLE advertisement decoding — what a nearby device actually is.
+# File: /Packages/PhylaxD1/novableid.py
 #
 # A BLE advertisement carries far more than a name, and novable.scan() was only
 # pulling the name out. This decodes the whole payload so a scan can say "Apple

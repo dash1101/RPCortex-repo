@@ -1,5 +1,5 @@
-# Desc: Nova D1 Resources screen — a live readout of what the device is doing.
-# File: /Packages/NovaD1/novagui_res.py
+# Desc: Phylax D1 Resources screen — a live readout of what the device is doing.
+# File: /Packages/PhylaxD1/novagui_res.py
 #
 # Split out of novagui (the monolith de-cluttering). Binds only to the novaui leaf
 # plus lazy hardware/service imports, never to novagui orchestration.
@@ -159,14 +159,14 @@ def _incognito():
         return 'ON' if novastealth.active() else 'off'
     except Exception:
         from novacore import reg as _r
-        return 'ON' if str(_r('Apps.NovaD1_Stealth', 'off')).lower() == 'on' else 'off'
+        return 'ON' if str(_r('Apps.PhylaxD1_Stealth', 'off')).lower() == 'on' else 'off'
 
 
 def _screen_spec(c):
     """Panel size and type. The size comes from the live canvas rather than the
     configured panel, so a mis-set panel type shows as a size that disagrees."""
     from novacore import reg as _r
-    kind = str(_r('Apps.NovaD1_Display', 'sh1106'))
+    kind = str(_r('Apps.PhylaxD1_Display', 'sh1106'))
     return '{}x{} {}'.format(c.w, c.h, kind)
 
 

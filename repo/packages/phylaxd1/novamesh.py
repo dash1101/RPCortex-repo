@@ -1,5 +1,5 @@
-# Desc: Nova D1 mesh packet layer — addressing, IDs, ttl, serialize/dedup.
-# File: /Packages/NovaD1/novamesh.py
+# Desc: Phylax D1 mesh packet layer — addressing, IDs, ttl, serialize/dedup.
+# File: /Packages/PhylaxD1/novamesh.py
 #
 # Pure logic (no radio, no hardware) so it's CPython-testable — the foundation for
 # Meshtastic-style P2P over LoRa. The radio (novalora) just carries these bytes.
@@ -15,10 +15,10 @@ _HDR = 10            # bytes before payload
 
 
 def node_id():
-    """A stable 16-bit node id: Apps.NovaD1_NodeID, else from machine.unique_id."""
+    """A stable 16-bit node id: Apps.PhylaxD1_NodeID, else from machine.unique_id."""
     try:
-        import regedit
-        v = regedit.read('Apps.NovaD1_NodeID')
+        from novacore import reg
+        v = reg('Apps.PhylaxD1_NodeID')
         if v:
             return int(v) & 0xFFFF
     except Exception:

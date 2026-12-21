@@ -1,15 +1,15 @@
-# Desc: Nova D1 GUI service — the background runner, split out of novad1.
-# File: /Packages/NovaD1/novaservice.py
+# Desc: Phylax D1 GUI service — the background runner, split out of phylaxd1.
+# File: /Packages/PhylaxD1/novaservice.py
 #
 # This exists purely so the autostarted GUI does not drag the shell CLI into RAM.
-# The service used to live in novad1.py, which is the `d1 ...` command module and
+# The service used to live in phylaxd1.py, which is the `d1 ...` command module and
 # ~44 KB of bytecode: pins editor, app store, code fire commands, self-updater.
 # Starting the GUI meant loading every byte of it, and the GUI is what runs on
 # every boot while the CLI is what you use occasionally, so the whole CLI was
 # resident permanently on a board with barely any headroom.
 #
 # Registered as its own shell command (`novagui`), so services.cfg can autostart
-# the GUI without novad1 ever being imported. `d1 gui` still works — novad1
+# the GUI without phylaxd1 ever being imported. `d1 gui` still works — phylaxd1
 # imports from here.
 #
 # MicroPython-safe: no f-strings, positional split, .format() only.
@@ -17,7 +17,7 @@
 import sys
 
 from novacore import reg as _reg
-import novaboard
+import phylaxboard
 
 
 _booted = False
@@ -78,13 +78,13 @@ _INPUT_NAMES = ('enc_a', 'enc_b', 'enc_sw', 'btn1', 'btn2')
 
 
 def _i2c_pins():
-    return novaboard.pin('sda', 8), novaboard.pin('scl', 9)
+    return phylaxboard.pin('sda', 8), phylaxboard.pin('scl', 9)
 
 
 def _input_pins():
     pins = {}
     for k in _INPUT_NAMES:
-        pins[k] = novaboard.pin(k)
+        pins[k] = phylaxboard.pin(k)
     return pins
 
 
@@ -133,7 +133,7 @@ def _detect_modules():
                 mods[ent[0]] = True
     # config-declared modules (default on, so the menu shows them)
     for name in ('subghz', 'ir', 'lora', 'gps'):
-        mods[name] = (_reg('Apps.NovaD1_MOD_' + name, 'on') != 'off')
+        mods[name] = (_reg('Apps.PhylaxD1_MOD_' + name, 'on') != 'off')
     return mods
 
 
@@ -148,10 +148,10 @@ def _build_ui(kind=None):
         return None, 'could not open I2C for the display'
     import novacanvas, display, novagui, novainput
     cv = novacanvas.Canvas(128, 64)
-    dk = kind or _reg('Apps.NovaD1_Display', 'sh1106')
+    dk = kind or _reg('Apps.PhylaxD1_Display', 'sh1106')
     disp = display.open_display(bus, kind=dk)
     try:
-        disp.contrast(int(_reg('Apps.NovaD1_Contrast', 255)))   # saved brightness
+        disp.contrast(int(_reg('Apps.PhylaxD1_Contrast', 255)))   # saved brightness
     except Exception:
         pass
     try:
@@ -166,7 +166,7 @@ def _build_ui(kind=None):
 def _save_err(msg):
     try:
         import regedit
-        regedit.save('Apps.NovaD1_LastError', str(msg)[:80])
+        regedit.save('Apps.PhylaxD1_LastError', str(msg)[:80])
     except Exception:
         pass
 
@@ -174,7 +174,7 @@ def _save_err(msg):
 def _clear_err():
     try:
         import regedit
-        regedit.save('Apps.NovaD1_LastError', '')
+        regedit.save('Apps.PhylaxD1_LastError', '')
     except Exception:
         pass
 
@@ -211,11 +211,11 @@ def _seed_scripts():
         import novastore
         if novastore.list_codes('scripts'):
             return
-        demo = ("# Nova D1 demo remote — these work out of the box.\n"
+        demo = ("# Phylax D1 demo remote — these work out of the box.\n"
                 "title: Demo\n"
                 "Sysinfo = run sysinfo\n"
                 "Free RAM = run meminfo\n"
-                "Notify = notify hello from Nova\n"
+                "Notify = notify hello from Phylax\n"
                 "LoRa Ping = lora ping\n")
         novastore.save_code('scripts', 'demo.txt', demo)
         tv = ("# IR remote template — record buttons into tv.ir first (IR app),\n"
@@ -237,7 +237,7 @@ def _boot_or_recover(ui, novagui, fresh=True):
     the time) — even after a stored error, which now shows AFTER the splash. A
     crash-respawn (fresh=False) just flashes the error, no re-splash."""
     global _booted
-    last = _reg('Apps.NovaD1_LastError')
+    last = _reg('Apps.PhylaxD1_LastError')
     if last:
         _clear_err()
     if fresh:
@@ -250,9 +250,9 @@ def _boot_or_recover(ui, novagui, fresh=True):
         ui.stack = novagui.make_boot_stack(ui.stack[0])     # [home, Splash]
         if last:
             ui.stack.insert(1, novagui.ErrorScreen(last))   # seen after the splash
-        if _reg('Apps.NovaD1_PIN'):            # gate the UI behind the PIN if set
+        if _reg('Apps.PhylaxD1_PIN'):            # gate the UI behind the PIN if set
             ui.stack.insert(1, novagui.PinScreen('verify'))
-        _nlog('Nova D1 GUI started')
+        _nlog('Phylax D1 GUI started')
     elif last:
         ui.stack.append(novagui.ErrorScreen(last))
 
@@ -292,14 +292,14 @@ async def _gui_service():
         # nothing about whether the radio exists — and importing novamsg to ask
         # costs the whole LoRa stack. Most devices do not have the module fitted.
         try:
-            if str(_reg('Apps.NovaD1_LoRa', 'off')).lower() in ('on', 'true', '1'):
+            if str(_reg('Apps.PhylaxD1_LoRa', 'off')).lower() in ('on', 'true', '1'):
                 import novamsg
                 if not novamsg._started:
                     asyncio.create_task(novamsg.manager())
         except Exception:
             pass
         try:                                  # radio observer — opt-in, off by default
-            if str(_reg('Apps.NovaD1_Watch', 'off')).lower() in ('on', 'true', '1'):
+            if str(_reg('Apps.PhylaxD1_Watch', 'off')).lower() in ('on', 'true', '1'):
                 import novawatch
                 if not novawatch.started():
                     asyncio.create_task(novawatch.observer())
@@ -313,7 +313,7 @@ async def _gui_service():
         except Exception:
             pass
         fresh = first                         # True only on the first launch (not respawns)
-        if first and _reg('Apps.NovaD1_Web', 'off') == 'on':
+        if first and _reg('Apps.PhylaxD1_Web', 'off') == 'on':
             set_web(True)                     # auto-host the control panel
         if first:
             first = False
@@ -339,7 +339,7 @@ async def _gui_service():
             # Optional extra settle hold (default 0 — the splash already gives ~1.5s
             # of light loop activity, covering the boot work, before any heavy probe).
             try:
-                d = int(_reg('Apps.NovaD1_Boot_Delay', 0))
+                d = int(_reg('Apps.PhylaxD1_Boot_Delay', 0))
             except (TypeError, ValueError):
                 d = 0
             if d > 0:
@@ -365,18 +365,23 @@ async def _gui_service():
                 pass
 
 
-_SVC_NAME = 'novad1'
+_SVC_NAME = 'phylaxd1'
 
 
 def novagui(args=None):
-    """`novagui [--bg|stop|status]` — run or manage the Nova D1 GUI.
+    """`novagui [--bg|stop|status]` — run or manage the Phylax D1 GUI.
 
     The autostart entry point. services.cfg holds `novagui --bg`, so booting the
-    GUI imports this module and novagui.py and nothing else; novad1.py, the
+    GUI imports this module and novagui.py and nothing else; phylaxd1.py, the
     ~44 KB command module, stays out of RAM until you actually type `d1`.
 
     The first parameter must be `args` (None for a bare command) — the shell
     calls a command entry as func(args)."""
+    try:
+        import phylaxmigrate
+        phylaxmigrate.run()           # once per boot: registry copy, old dir clean-up
+    except Exception:
+        pass
     import RPCortex as _R
     a = (args or '').strip().lower()
     lp = sys.modules.get('Core.launchpad') or sys.modules.get('launchpad')
@@ -384,28 +389,28 @@ def novagui(args=None):
     if a in ('stop',):
         if lp is not None and hasattr(lp, 'unregister_service'):
             lp.unregister_service(_SVC_NAME)
-            _R.ok('Nova GUI service stopped.', p='NovaD1')
+            _R.ok('Phylax GUI service stopped.', p='PhylaxD1')
         else:
             _R.error('Service engine unavailable.')
         return
     if a in ('status',):
         run = (lp is not None and hasattr(lp, 'service_running')
                and lp.service_running(_SVC_NAME))
-        _R.multi('  Nova GUI service: {}'.format('running' if run else 'stopped'))
+        _R.multi('  Phylax GUI service: {}'.format('running' if run else 'stopped'))
         return
     if a in ('--bg', 'bg', '-b'):
         if lp is None or not hasattr(lp, 'register_service'):
             _R.error("Service engine unavailable — the async shell isn't active.")
             return
         if hasattr(lp, 'service_running') and lp.service_running(_SVC_NAME):
-            _R.multi('  Nova GUI service already running.')
+            _R.multi('  Phylax GUI service already running.')
             return
         lp.register_service(_SVC_NAME, _gui_service)
-        _R.ok('Nova GUI service started.', p='NovaD1')
+        _R.ok('Phylax GUI service started.', p='PhylaxD1')
         return
 
     # Foreground: run the UI on this terminal until it exits.
-    _R.info('Starting the Nova D1 UI (Ctrl+C to stop)...')
+    _R.info('Starting the Phylax D1 UI (Ctrl+C to stop)...')
     ui, err = _build_ui()
     if err:
         _R.error(err)
@@ -413,4 +418,4 @@ def novagui(args=None):
     try:
         ui.run()
     except KeyboardInterrupt:
-        _R.info('Nova D1 UI stopped.')
+        _R.info('Phylax D1 UI stopped.')

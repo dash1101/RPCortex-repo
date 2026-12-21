@@ -1,5 +1,5 @@
-# Desc: Nova D1 input — logical UI events from the EC11 encoder + 3 buttons.
-# File: /Packages/NovaD1/novainput.py
+# Desc: Phylax D1 input — logical UI events from the EC11 encoder + 3 buttons.
+# File: /Packages/PhylaxD1/novainput.py
 #
 # The UI only ever sees logical events, never raw pins — so the framework + the
 # PC mock are identical and the physical wiring stays config-driven.

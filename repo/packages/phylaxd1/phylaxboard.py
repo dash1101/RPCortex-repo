@@ -1,9 +1,9 @@
-# Desc: Nova D1 board profiles — one source of truth for pins and buses.
-# File: /Packages/NovaD1/novaboard.py
+# Desc: Phylax D1 board profiles — one source of truth for pins and buses.
+# File: /Packages/PhylaxD1/phylaxboard.py
 #
 # Before this module, every driver carried its own `_pin()` helper with its own
 # hardcoded ESP32-S3 default: novamods, novair, novalora, novacc, novasound and
-# novapower each had a copy. Changing a wire meant `reg set Apps.NovaD1_PIN_<x>`
+# novapower each had a copy. Changing a wire meant `reg set Apps.PhylaxD1_PIN_<x>`
 # for every pin, with no list of what the names were and no way to see what was
 # actually in effect. Moving to another MCU meant editing six files.
 #
@@ -11,8 +11,8 @@
 # Adding a board is a data change; the drivers never change.
 #
 # Resolution order, highest wins:
-#   1. a registry override   (Apps.NovaD1_PIN_<name>, set by the user)
-#   2. the active profile    (Apps.NovaD1_Board, default 'esp32s3')
+#   1. a registry override   (Apps.PhylaxD1_PIN_<name>, set by the user)
+#   2. the active profile    (Apps.PhylaxD1_Board, default 'esp32s3')
 #   3. the caller's fallback (pin(name, default) — None if not given)
 #
 # The registry deliberately WINS. Any board already configured by hand keeps
@@ -29,8 +29,8 @@ from novacore import reg as _reg, save_reg as _save_reg
 
 VERSION = '1.0'
 
-_KEY_BOARD = 'Apps.NovaD1_Board'
-_KEY_PREFIX = 'Apps.NovaD1_PIN_'
+_KEY_BOARD = 'Apps.PhylaxD1_Board'
+_KEY_PREFIX = 'Apps.PhylaxD1_PIN_'
 DEFAULT_BOARD = 'esp32s3'
 
 # Pins that must stay UNSET unless the user configures them. novapower reads the
@@ -46,16 +46,24 @@ OPT_IN = ('battery', 'vbus')
 EXTRA_PINS = ('killsw',)
 
 # Legacy key names kept working: the I2C pins shipped as Apps.NovaD1_SDA/_SCL
-# rather than the Apps.NovaD1_PIN_ shape everything else uses.
-_ALIASES = {'sda': 'Apps.NovaD1_SDA', 'scl': 'Apps.NovaD1_SCL'}
+# rather than the _PIN_ shape everything else uses, and kept that shape through
+# the rename (Apps.PhylaxD1_SDA/_SCL).
+_ALIASES = {'sda': 'Apps.PhylaxD1_SDA', 'scl': 'Apps.PhylaxD1_SCL'}
+
+# The names from before the rename to Phylax D1. novacore copies their values
+# forward once; these only let a caller that still passes an old FULL key (a user
+# script, an app written against the old name) resolve to the same pin. Reads and
+# writes always go to the new keys.
+_OLD_KEY_PREFIX = 'Apps.NovaD1_PIN_'
+_OLD_ALIASES = {'sda': 'Apps.NovaD1_SDA', 'scl': 'Apps.NovaD1_SCL'}
 
 
 _PROFILES = {
     # ---------------------------------------------------------------- ESP32-S3
-    # The shipping Nova D1. These are the values the drivers used to hardcode, so
+    # The shipping Phylax D1. These are the values the drivers used to hardcode, so
     # a device with no overrides behaves exactly as it did before this module.
     'esp32s3': {
-        'name': 'ESP32-S3 (Nova D1 rev A)',
+        'name': 'ESP32-S3 (Phylax D1 rev A)',
         'mcu': 'esp32s3',
         'status': 'shipping',
         'pins': {
@@ -206,7 +214,7 @@ def detect():
         if 'pico 2' in mach or 'pico2' in mach or 'rp2350' in mach:
             return 'pico2w'
         # An RP2040 board (original Pico / Pico W) falls through on purpose. It
-        # shares the header pinout, but it is not a Nova D1 target — v1.0 does not
+        # shares the header pinout, but it is not a Phylax D1 target — v1.0 does not
         # fit in 264 KB — so claiming it as a known board would be misleading.
     return None
 
@@ -279,14 +287,17 @@ def names(board_id=None):
 # ------------------------------------------------------------------ resolution
 def _short(name):
     """Accept either a short pin name ('spi_sck') or a full registry key
-    ('Apps.NovaD1_PIN_spi_sck'). The drivers grew both conventions — novalora
+    ('Apps.PhylaxD1_PIN_spi_sck'). The drivers grew both conventions — novalora
     passed full keys, everything else short names — so both resolve here and no
-    call site had to change when they moved onto this module."""
-    if name.startswith(_KEY_PREFIX):
-        return name[len(_KEY_PREFIX):]
-    for shortname, legacy in _ALIASES.items():
-        if name == legacy:
-            return shortname
+    call site had to change when they moved onto this module. A full key under the
+    pre-rename prefix (Apps.NovaD1_PIN_spi_sck) resolves the same way."""
+    for pre in (_KEY_PREFIX, _OLD_KEY_PREFIX):
+        if name.startswith(pre):
+            return name[len(pre):]
+    for table in (_ALIASES, _OLD_ALIASES):
+        for shortname, legacy in table.items():
+            if name == legacy:
+                return shortname
     return name
 
 

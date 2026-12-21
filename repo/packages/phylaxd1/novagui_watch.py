@@ -1,5 +1,5 @@
-# Desc: Nova D1 Radar screens — what the background observer has been hearing.
-# File: /Packages/NovaD1/novagui_watch.py
+# Desc: Phylax D1 Radar screens — what the background observer has been hearing.
+# File: /Packages/PhylaxD1/novagui_watch.py
 #
 # Three screens, deliberately shallow. The observer (novawatch) does the work in
 # the background, so these only ever read a table that is already populated —

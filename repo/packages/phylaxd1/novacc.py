@@ -1,5 +1,5 @@
-# Desc: Nova D1 CC1101 sub-GHz OOK transmit (load + fire raw timing codes).
-# File: /Packages/NovaD1/novacc.py
+# Desc: Phylax D1 CC1101 sub-GHz OOK transmit (load + fire raw timing codes).
+# File: /Packages/PhylaxD1/novacc.py
 #
 # Fires a raw OOK code by bit-banging GDO0 in async-TX mode (carrier on for marks,
 # off for spaces) — the same timing-list format as IR, so downloaded/edited codes
@@ -23,11 +23,11 @@ _SIDLE = 0x36
 from novacore import reg as _reg
 
 
-import novaboard as _board
+import phylaxboard as _board
 
 
 def _pin(name, d=None):
-    """Resolve a pin through the board profile (see novaboard)."""
+    """Resolve a pin through the board profile (see phylaxboard)."""
     return _board.pin(name, d)
 
 

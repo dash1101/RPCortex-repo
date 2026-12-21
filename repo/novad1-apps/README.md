@@ -5,6 +5,9 @@ on the home, alongside the built-in apps. Lives in `RPCortex-repo` as a separate
 folder and uses the **same format as RPCortex packages**: each app is a folder with
 a config file (`app.cfg`, the `pkg.cfg` equivalent) plus its files.
 
+The folder keeps the name `novad1-apps` from before the rename: devices fetch the store
+from that path, so moving it would empty the store for every installed Phylax D1.
+
 ```
 novad1-apps/
   ble-pranks/
@@ -55,5 +58,5 @@ Actions: `ir <file> <sig>` · `subghz <file>` · `lora <text>` · `ble ping <app
 2. Add an entry to `index.json` (`dir`, `name`, `ver`, `category`, `kind`, `desc`).
 3. Keep actions self-contained, rather than depending on codes a particular device
    happens to have saved.
-   The CI test (`repo/tests/novad1/test_appstore.py`) validates every app's cfg,
+   The CI test (`repo/tests/phylaxd1/test_appstore.py`) validates every app's cfg,
    entry file, and (for button grids) that all actions use a known verb.
