@@ -15,7 +15,7 @@ from _shims import T
 t = T('test_simmods')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PKG = os.path.normpath(os.path.join(HERE, '..', '..', 'packages', 'novad1'))
+PKG = os.path.normpath(os.path.join(HERE, '..', '..', 'packages', 'phylaxd1'))
 SIM = os.path.normpath(os.path.join(
     HERE, '..', '..', '..', '..', 'NovaLabs', 'd1-sim.html'))
 
@@ -24,6 +24,12 @@ if not os.path.exists(SIM):
     sys.exit(t.done())
 
 html = open(SIM).read()
+if 'const MODS = [' not in html:
+    # The simulator now runs the C++ package for RPCortex v2 compiled to
+    # WebAssembly; the Pyodide page and its module list are gone, so there is
+    # nothing here to keep in step.
+    t.ok(True, 'sim page has no Pyodide module list any more: skipped')
+    sys.exit(t.done())
 block = html[html.index('const MODS = ['):]
 block = block[:block.index('];')]
 mods = set(re.findall(r"'([^']+)'", block))
