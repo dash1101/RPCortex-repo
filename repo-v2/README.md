@@ -46,7 +46,7 @@ only safe default when the cost of being wrong is a fault on someone's device).
 The `arch` field is a separate question from what a binary contains: it is
 which boards the package is **offered** to. It defaults to `armv6m` (a portable
 binary runs on every board), and a package narrows it in `meta.json` when it
-should not be offered everywhere. Nova D1 is the case that needs it: it is
+should not be offered everywhere. Phylax D1 is the case that needs it: it is
 position-independent and loads from a flash slot only the RP2350 has, so it is
 published as `armv8m` and kept off the RP2040 boards.
 

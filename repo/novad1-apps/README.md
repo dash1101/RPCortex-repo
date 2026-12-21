@@ -1,6 +1,6 @@
-# Nova D1 app store
+# Phylax D1 app store
 
-Downloadable **Nova-UI apps** for the Nova D1 — installed onto the device and shown
+Downloadable **Nova-UI apps** for the Phylax D1: installed onto the device and shown
 on the home, alongside the built-in apps. Lives in `RPCortex-repo` as a separate
 folder and uses the **same format as RPCortex packages**: each app is a folder with
 a config file (`app.cfg`, the `pkg.cfg` equivalent) plus its files.
@@ -43,7 +43,7 @@ Sys Info = run sysinfo
 Actions: `ir <file> <sig>` · `subghz <file>` · `lora <text>` · `ble ping <apple|android> [model]`
 · `ble scan|stop` · `run <shell>` · `notify <text>` · `sleep <s>` · `log <text>`.
 
-## Installing (Nova D1)
+## Installing (Phylax D1)
 - **App Store screen:** browse `index.json` over WiFi → install → it downloads to the
   store, auto-categorises, and pins to the home. `kind: buttons` apps land in the
   scripts store and `kind: py` apps in the pyapps store.

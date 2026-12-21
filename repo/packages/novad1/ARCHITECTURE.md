@@ -1,6 +1,6 @@
-# Nova D1 — Architecture
+# Phylax D1: Architecture
 
-Nova D1 is **not firmware**. It is a suite of MicroPython modules that run *on top of*
+Phylax D1 is **not firmware**. It is a suite of MicroPython modules that run *on top of*
 RPCortex Vela (the OS) and turn a headless ESP32-S3 + OLED + encoder into a Flipper-style
 cyber multi-tool. Everything here lives in `/Packages/NovaD1/` on the device and is
 driven by the `novad1` shell command + a cooperative GUI service.

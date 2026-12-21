@@ -1,6 +1,6 @@
-# Nova D1 — setup
+# Phylax D1: setup
 
-Getting a Nova D1 from "boards on the desk" to "UI on the screen". Everything here
+Getting a Phylax D1 from "boards on the desk" to "UI on the screen". Everything here
 is a shell command on the device — you never need to edit the registry by hand.
 
 `d1` and `novad1` are the same command; `d1` is used below.
@@ -9,7 +9,7 @@ is a shell command on the device — you never need to edit the registry by hand
 
 ## 1. Install
 
-Nova D1 is an RPCortex package. From the device shell:
+Phylax D1 is an RPCortex package. From the device shell:
 
 ```
 pkg update
@@ -26,7 +26,7 @@ d1 pins board            # list profiles, '*' is active, and which one was detec
 d1 display               # list panels, '*' is active
 ```
 
-Nova D1 identifies the board from `os.uname()` and uses that when nothing is
+Phylax D1 identifies the board from `os.uname()` and uses that when nothing is
 configured, so most of the time this is already right. Three boards are supported:
 
 | Profile | Board |

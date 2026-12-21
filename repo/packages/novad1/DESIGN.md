@@ -1,6 +1,6 @@
-# Nova D1 — Interface Design System
+# Phylax D1: Interface Design System
 
-The Nova D1 UI is a **128×64, 1-bit** OLED driven by **one rotary encoder + 3 buttons**.
+The Phylax D1 UI is a **128×64, 1-bit** OLED driven by **one rotary encoder + 3 buttons**.
 That is the whole design budget: ~21 characters wide, ~6 rows tall, no colour, no
 touch, one thumb. This document is the set of rules that make every screen feel like
 part of one device instead of 50 separately-invented screens. It applies to every new

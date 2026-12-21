@@ -1,6 +1,6 @@
-# Nova D1 test suite
+# Phylax D1 test suite
 
-Zero-dependency tests for the Nova D1 package logic — they run the **real** package
+Zero-dependency tests for the Phylax D1 package logic: they run the **real** package
 modules under CPython with the hardware stubbed, so every parser / encoder / file
 format is verified without a device or any pip installs.
 

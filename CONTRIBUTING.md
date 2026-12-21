@@ -50,7 +50,7 @@ needs newer firmware says which in the commit message (`firmware 2.0.971+`).
    (needs `mpy-cross`: `pip install mpy-cross`).
 3. Raise the same version in the package's entry in `repo/index.json`. Both must
    move, or no board is offered the update.
-4. For Nova D1, `python3 repo/tests/novad1/run_all.py` runs its host tests.
+4. For Phylax D1, `python3 repo/tests/novad1/run_all.py` runs its host tests.
 
 ## Pull requests
 

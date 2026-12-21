@@ -3,7 +3,7 @@
 [RPCortex](https://github.com/dash1101/RPCortex), the OS ·
 [RPCortex Studio](https://github.com/dash1101/rpcortex-studio), the computer's side ·
 **RPCortex-repo**, the packages ·
-[rpc.novalabs.app](https://rpc.novalabs.app)
+[rpc.phylaxlabs.app](https://rpc.phylaxlabs.app)
 
 Every package hosted for RPCortex, and the index devices read to find them. A
 board fetches straight from this repository's `main` branch, so what is merged
@@ -19,7 +19,7 @@ object, and neither device can read the other's index.
 | **v1, Vela** | [RPCortex-OS](https://github.com/dash1101/RPCortex-OS), MicroPython | `repo/index.json` | `repo/packages/*.pkg` |
 
 All of them can be browsed, and installed from a browser over USB, at
-[rpc.novalabs.app/packages](https://rpc.novalabs.app/packages).
+[rpc.phylaxlabs.app/packages](https://rpc.phylaxlabs.app/packages).
 
 ## v2: Vela II
 
@@ -53,7 +53,7 @@ Each package's source is beside its `.pkg` in `repo/packages/`, and
 `repo/make_pkg.py` builds the archive. A new version changes `pkg.ver` in the
 package's `package.cfg` and its entry in `repo/index.json` together, or no board
 is offered it. The package format is documented at
-[rpc.novalabs.app/PackageDev](https://rpc.novalabs.app/PackageDev).
+[rpc.phylaxlabs.app/PackageDev](https://rpc.phylaxlabs.app/PackageDev).
 
 ## Problems and contributions
 
