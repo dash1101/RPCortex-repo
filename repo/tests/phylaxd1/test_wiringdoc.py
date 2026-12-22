@@ -2,7 +2,7 @@
 # they're in sync, because the hand-maintained version DID drift: it had the status LED
 # on GPIO 42 while the code used 48, and documented registry keys that never existed.
 #
-# The doc lives in the NovaLabs repo, so this skips cleanly when only this repo is
+# The doc lives in the site repo (checked out as phylax-site), so this skips cleanly when only this repo is
 # checked out rather than failing for the wrong reason.
 import os
 import sys
@@ -16,12 +16,12 @@ t = T('test_wiringdoc')
 _HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.normpath(os.path.join(_HERE, '..', '..', 'tools', 'phylaxd1', 'gen_wiring.py'))
 DOC = os.path.normpath(os.path.join(_HERE, '..', '..', '..', '..',
-                                    'NovaLabs', 'docs', 'novad1-wiring.md'))
+                                    'phylax-site', 'docs', 'phylaxd1-wiring.md'))
 
 t.ok(os.path.exists(GEN), 'the generator exists')
 
 if not os.path.exists(DOC):
-    print('  (skipped: NovaLabs/docs/novad1-wiring.md not present)')
+    print('  (skipped: phylax-site/docs/phylaxd1-wiring.md not present)')
     sys.exit(t.done())
 
 r = subprocess.run([sys.executable, GEN, '--check'],

@@ -1,5 +1,5 @@
 # The browser simulator fetches a HARDCODED list of module filenames (const MODS in
-# NovaLabs/d1-sim.html). A module missing from that list is fatal at load if anything
+# phylax-site/d1-sim.html). A module missing from that list is fatal at load if anything
 # imports it at TOP LEVEL — which is exactly what happened to novafont5x7: novacanvas
 # imports it unconditionally, it was never added to MODS, and the sim died on start.
 #
@@ -17,7 +17,7 @@ t = T('test_simmods')
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.normpath(os.path.join(HERE, '..', '..', 'packages', 'phylaxd1'))
 SIM = os.path.normpath(os.path.join(
-    HERE, '..', '..', '..', '..', 'NovaLabs', 'd1-sim.html'))
+    HERE, '..', '..', '..', '..', 'phylax-site', 'd1-sim.html'))
 
 if not os.path.exists(SIM):
     t.ok(True, 'sim not present in this checkout — skipped')

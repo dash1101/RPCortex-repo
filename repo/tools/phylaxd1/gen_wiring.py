@@ -16,7 +16,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(_HERE, '..', '..', 'packages', 'phylaxd1'))
 
 DOC = os.path.normpath(os.path.join(_HERE, '..', '..', '..', '..',
-                                    'NovaLabs', 'docs', 'novad1-wiring.md'))
+                                    'phylax-site', 'docs', 'phylaxd1-wiring.md'))
 BEGIN = '<!-- BEGIN GENERATED PINMAPS -->'
 END = '<!-- END GENERATED PINMAPS -->'
 

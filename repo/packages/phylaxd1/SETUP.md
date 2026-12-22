@@ -191,6 +191,6 @@ compare the `override` rows against how the device is actually wired.
 |---|---|
 | Board profiles, pin resolution | `phylaxboard.py` |
 | Display backends | `display.py` |
-| Wiring reference (ESP32-S3) | `docs/novad1-wiring.md`, in the NovaLabs repository |
+| Wiring reference (ESP32-S3) | `docs/phylaxd1-wiring.md`, in the site repository |
 | Module layering + invariants | `ARCHITECTURE.md` |
 | UI design notes | `DESIGN.md` |
