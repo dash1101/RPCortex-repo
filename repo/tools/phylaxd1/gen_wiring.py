@@ -7,6 +7,9 @@
 # truth, and this only rewrites the block between the GENERATED markers. Everything
 # outside them is hand-written prose and is left alone.
 #
+# One exception, CPP_PINS below: on the Pico 2 W the C++ package is the standard, and
+# this suite's profile has the screen and GPS pairs the other way round.
+#
 #   python3 gen_wiring.py            # rewrite the doc in place
 #   python3 gen_wiring.py --check    # exit 1 if the doc is out of date (no write)
 import os
@@ -51,10 +54,16 @@ WHAT = {
     'battery': 'Battery ADC (via divider)', 'vbus': 'USB-power sense',
 }
 
+# Where the C++ package (RPCortex-v2/os/apps/phylaxd1/phylaxboard.cpp) and this suite's
+# profile disagree, the guide gives the C++ pins. Both boards share the one map there.
+_CPP_RP2350 = {'sda': 0, 'scl': 1, 'gps_tx': 4, 'gps_rx': 5}
+CPP_PINS = {'pico2w': _CPP_RP2350, 'picoplus2w': _CPP_RP2350}
+
 
 def _table(board_id, nb):
     prof = nb.profile(board_id)
-    pins = prof.get('pins', {})
+    pins = dict(prof.get('pins', {}))
+    pins.update(CPP_PINS.get(board_id, {}))
     used, nres = nb.usable_pins(board_id)
     out = []
     out.append('### {}  <code>{}</code>'.format(prof.get('name', board_id), board_id))
@@ -99,8 +108,7 @@ def build():
     import phylaxboard as nb
     out = []
     out.append('')
-    out.append('*Generated from the board profiles in `phylaxboard.py`. The code is the '
-               'source of truth, so these cannot drift. Regenerate with '
+    out.append('*These tables are generated from the board profiles in the code, with '
                '`repo/tools/phylaxd1/gen_wiring.py`.*')
     out.append('')
     # V1 targets the Pico 2 W, so its table leads; the other supported boards follow.
