@@ -16,12 +16,12 @@ t = T('test_wiringdoc')
 _HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.normpath(os.path.join(_HERE, '..', '..', 'tools', 'phylaxd1', 'gen_wiring.py'))
 DOC = os.path.normpath(os.path.join(_HERE, '..', '..', '..', '..',
-                                    'phylax-site', 'docs', 'phylaxd1-wiring.md'))
+                                    'phylax-site', 'docs', 'd1', 'wiring.md'))
 
 t.ok(os.path.exists(GEN), 'the generator exists')
 
 if not os.path.exists(DOC):
-    print('  (skipped: phylax-site/docs/phylaxd1-wiring.md not present)')
+    print('  (skipped: phylax-site/docs/d1/wiring.md not present)')
     sys.exit(t.done())
 
 r = subprocess.run([sys.executable, GEN, '--check'],
