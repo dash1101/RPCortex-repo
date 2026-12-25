@@ -134,20 +134,6 @@
       "desc": "Find information from the shell - DuckDuckGo instant answers + Wikipedia summaries (search / wiki)",
       "author": "dash1101",
       "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo/packages/websearch.pkg"
-    },
-    {
-      "name": "PhylaxD1",
-      "ver": "0.88.0",
-      "desc": "Phylax D1 multi-tool (formerly Nova D1): board profiles (ESP32-S3 / Pico 2 W / Pico Plus 2 W, auto-detected) + pins editor, app system (folders home, app store, manager), Clock, scripting (nova API + button grids), Flipper .ir/.sub/.nfc/.rfid, IR (NEC/Sony/RC5/RC6)/Sub-GHz/LoRa/BLE/NFC/GPS, SH1106/SSD1306/SSD1309 panels, web panel.",
-      "author": "dash1101",
-      "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo/packages/phylaxd1.pkg"
-    },
-    {
-      "name": "NovaD1",
-      "ver": "0.88.0",
-      "desc": "Nova D1 is now Phylax D1. Installing or upgrading this installs PhylaxD1 (settings carry over; novad1 and d1 still work).",
-      "author": "dash1101",
-      "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo/packages/phylaxd1.pkg"
     }
   ]
 }
